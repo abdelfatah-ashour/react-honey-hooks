@@ -227,6 +227,38 @@ describe("useFocusTrap", () => {
     confirm.remove();
   });
 
+  it("traps the ref's element once it mounts, after the trap turned on", () => {
+    const ref = refTo(null);
+    const { rerender } = renderHook(() => {
+      useFocusTrap(ref);
+    });
+    expect(document.activeElement).toBe(opener);
+
+    ref.current = dialog;
+    rerender();
+
+    expect(document.activeElement).toBe(first);
+  });
+
+  it("moves to the ref's new element when the ref moves", () => {
+    const other = document.createElement("div");
+    const inside = document.createElement("input");
+    other.append(inside);
+    document.body.append(other);
+    const ref = refTo(dialog);
+    const { rerender } = renderHook(() => {
+      useFocusTrap(ref);
+    });
+    expect(document.activeElement).toBe(first);
+
+    ref.current = other;
+    rerender();
+    expect(document.activeElement).toBe(inside);
+    last.focus();
+    expect(document.activeElement).toBe(inside);
+    other.remove();
+  });
+
   it("renders on the server without touching the DOM", () => {
     function Probe() {
       useFocusTrap(refTo(null));

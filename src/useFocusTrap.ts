@@ -1,4 +1,5 @@
 import { useEffect, useRef, type RefObject } from "react";
+import { useRefTarget } from "./useRefTarget";
 
 const FOCUSABLE =
   'a[href], area[href], button, input:not([type="hidden"]), select, textarea, iframe, audio[controls], video[controls], [contenteditable]:not([contenteditable="false"]), [tabindex]';
@@ -43,7 +44,8 @@ export interface FocusTrapOptions {
  * container itself), unless focus is already inside. Tab and Shift+Tab wrap around at the ends,
  * and focus moving outside, for example by a click, is brought back. Disabled, hidden and inert
  * elements are skipped. When it stops or unmounts, focus returns to where it was before, unless
- * `restoreFocus` is false. With several active traps, only the newest acts.
+ * `restoreFocus` is false. With several active traps, only the newest acts. It follows the ref
+ * after a render, so it traps an element that mounts later, or a new element the ref moves to.
  */
 export function useFocusTrap(
   ref: RefObject<HTMLElement | null>,
@@ -55,57 +57,59 @@ export function useFocusTrap(
     restore.current = restoreFocus;
   });
 
-  useEffect(() => {
-    const container = ref.current;
-    if (!active || !container) return;
-    const previous = document.activeElement;
-    let lastInside: HTMLElement | null = null;
-    const token = {};
-    const isNewest = () => traps[traps.length - 1] === token;
-    // With nothing focusable inside, the container itself takes focus.
-    const addedTabIndex = !container.hasAttribute("tabindex");
-    if (addedTabIndex) container.tabIndex = -1;
+  useRefTarget(
+    () => (active ? ref.current : null),
+    [],
+    (container) => {
+      const previous = document.activeElement;
+      let lastInside: HTMLElement | null = null;
+      const token = {};
+      const isNewest = () => traps[traps.length - 1] === token;
+      // With nothing focusable inside, the container itself takes focus.
+      const addedTabIndex = !container.hasAttribute("tabindex");
+      if (addedTabIndex) container.tabIndex = -1;
 
-    const focusFirst = () => {
-      (tabbables(container)[0] ?? container).focus();
-    };
-    // Every Tab moves focus here rather than in the browser: some browsers' own rules, such as
-    // Safari skipping buttons by default, would otherwise move focus out of the page.
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Tab" || !isNewest()) return;
-      event.preventDefault();
-      const elements = tabbables(container);
-      const index = elements.indexOf(document.activeElement as HTMLElement);
-      const step = event.shiftKey ? -1 : 1;
-      // From outside the list (the container itself), Tab goes to the first, Shift+Tab the last.
-      const start = index === -1 ? (event.shiftKey ? 0 : -1) : index;
-      const next = elements[(start + step + elements.length) % elements.length];
-      (next ?? container).focus();
-    };
-    const onFocusIn = (event: FocusEvent) => {
-      if (!isNewest()) return;
-      if (event.target instanceof HTMLElement && container.contains(event.target)) {
-        lastInside = event.target;
-        return;
-      }
-      if (lastInside?.isConnected && container.contains(lastInside)) lastInside.focus();
-      else focusFirst();
-    };
+      const focusFirst = () => {
+        (tabbables(container)[0] ?? container).focus();
+      };
+      // Every Tab moves focus here rather than in the browser: some browsers' own rules, such as
+      // Safari skipping buttons by default, would otherwise move focus out of the page.
+      const onKeyDown = (event: KeyboardEvent) => {
+        if (event.key !== "Tab" || !isNewest()) return;
+        event.preventDefault();
+        const elements = tabbables(container);
+        const index = elements.indexOf(document.activeElement as HTMLElement);
+        const step = event.shiftKey ? -1 : 1;
+        // From outside the list (the container itself), Tab goes to the first, Shift+Tab the last.
+        const start = index === -1 ? (event.shiftKey ? 0 : -1) : index;
+        const next = elements[(start + step + elements.length) % elements.length];
+        (next ?? container).focus();
+      };
+      const onFocusIn = (event: FocusEvent) => {
+        if (!isNewest()) return;
+        if (event.target instanceof HTMLElement && container.contains(event.target)) {
+          lastInside = event.target;
+          return;
+        }
+        if (lastInside?.isConnected && container.contains(lastInside)) lastInside.focus();
+        else focusFirst();
+      };
 
-    // On the stack before focus moves in, so the trap below ignores that move.
-    traps.push(token);
-    if (!container.contains(document.activeElement)) focusFirst();
-    lastInside = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    document.addEventListener("keydown", onKeyDown, true);
-    document.addEventListener("focusin", onFocusIn, true);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown, true);
-      document.removeEventListener("focusin", onFocusIn, true);
-      traps.splice(traps.indexOf(token), 1);
-      if (addedTabIndex) container.removeAttribute("tabindex");
-      if (restore.current && previous instanceof HTMLElement && previous.isConnected) {
-        previous.focus();
-      }
-    };
-  }, [ref, active]);
+      // On the stack before focus moves in, so the trap below ignores that move.
+      traps.push(token);
+      if (!container.contains(document.activeElement)) focusFirst();
+      lastInside = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      document.addEventListener("keydown", onKeyDown, true);
+      document.addEventListener("focusin", onFocusIn, true);
+      return () => {
+        document.removeEventListener("keydown", onKeyDown, true);
+        document.removeEventListener("focusin", onFocusIn, true);
+        traps.splice(traps.indexOf(token), 1);
+        if (addedTabIndex) container.removeAttribute("tabindex");
+        if (restore.current && previous instanceof HTMLElement && previous.isConnected) {
+          previous.focus();
+        }
+      };
+    },
+  );
 }

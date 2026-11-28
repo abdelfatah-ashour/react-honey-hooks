@@ -290,4 +290,46 @@ describe("useInfiniteScroll", () => {
     expect(result.current.status).toBe("idle");
     expect(loadPage).toHaveBeenCalledTimes(1);
   });
+
+  it("watches a sentinel that mounts after the first page has loaded", async () => {
+    const sentinel = document.createElement("div");
+    const ref: { current: Element | null } = { current: null };
+    const loadPage = numbers(3);
+    const { result, rerender } = renderHook(() => useInfiniteScroll(loadPage, { sentinel: ref }));
+    await waitFor(() => {
+      expect(result.current.status).toBe("idle");
+    });
+    setVisible(sentinel, true);
+
+    ref.current = sentinel;
+    rerender();
+
+    await waitFor(() => {
+      expect(loadPage).toHaveBeenCalledTimes(2);
+    });
+  });
+
+  it("moves to a new sentinel when the ref moves, and stops watching the old one", async () => {
+    const before = document.createElement("div");
+    const after = document.createElement("div");
+    const ref: { current: Element | null } = { current: before };
+    const loadPage = numbers(3);
+    const { result, rerender } = renderHook(() => useInfiniteScroll(loadPage, { sentinel: ref }));
+    await waitFor(() => {
+      expect(result.current.status).toBe("idle");
+    });
+
+    ref.current = after;
+    rerender();
+    setVisible(before, true);
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    });
+    expect(loadPage).toHaveBeenCalledTimes(1);
+
+    setVisible(after, true);
+    await waitFor(() => {
+      expect(loadPage).toHaveBeenCalledTimes(2);
+    });
+  });
 });

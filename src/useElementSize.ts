@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useState, type RefObject } from "react";
+import { useRefTarget } from "./useRefTarget";
 
 export interface ElementSize {
   readonly width: number;
@@ -24,12 +25,6 @@ function measure(entry: ResizeObserverEntry, box: ElementSizeOptions["box"]): El
   return { width: entry.contentRect.width, height: entry.contentRect.height };
 }
 
-interface Observed {
-  element: Element;
-  box: NonNullable<ElementSizeOptions["box"]>;
-  observer: ResizeObserver;
-}
-
 /**
  * Returns the `{ width, height }` of the element held by `ref`, in CSS pixels, and re-renders
  * when it changes, using a `ResizeObserver`. Measures the content box by default, or the border
@@ -44,39 +39,24 @@ export function useElementSize(
   { box = "content-box" }: ElementSizeOptions = {},
 ): ElementSize {
   const [size, setSize] = useState<ElementSize>({ width: 0, height: 0 });
-  const observed = useRef<Observed | null>(null);
-
-  // Runs after every render because a ref's element can change without anything else changing.
-  useEffect(() => {
-    const element = ref.current;
-    const current = observed.current;
-    if (current?.element === element && current.box === box) return;
-    disconnect(observed);
-    if (!element || typeof ResizeObserver === "undefined") return;
-
-    const observer = new ResizeObserver((entries) => {
-      const entry = entries[entries.length - 1];
-      if (!entry) return;
-      const { width, height } = measure(entry, box);
-      setSize((previous) =>
-        previous.width === width && previous.height === height ? previous : { width, height },
-      );
-    });
-    observer.observe(element, { box });
-    observed.current = { element, box, observer };
-  });
-
-  useEffect(
-    () => () => {
-      disconnect(observed);
+  useRefTarget(
+    () => (typeof ResizeObserver === "undefined" ? null : ref.current),
+    [box],
+    (element) => {
+      const observer = new ResizeObserver((entries) => {
+        const entry = entries[entries.length - 1];
+        if (!entry) return;
+        const { width, height } = measure(entry, box);
+        setSize((previous) =>
+          previous.width === width && previous.height === height ? previous : { width, height },
+        );
+      });
+      observer.observe(element, { box });
+      return () => {
+        observer.disconnect();
+      };
     },
-    [],
   );
 
   return size;
-}
-
-function disconnect(observed: RefObject<Observed | null>): void {
-  observed.current?.observer.disconnect();
-  observed.current = null;
 }

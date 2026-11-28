@@ -1,10 +1,5 @@
 import { useEffect, useRef, type RefObject } from "react";
-
-interface Observed {
-  element: Element;
-  key: string;
-  observer: MutationObserver;
-}
+import { useRefTarget } from "./useRefTarget";
 
 const DEFAULT_OPTIONS: MutationObserverInit = { childList: true, subtree: true };
 
@@ -22,37 +17,23 @@ export function useMutationObserver(
   options: MutationObserverInit = DEFAULT_OPTIONS,
 ): void {
   const latest = useRef(callback);
-  const observed = useRef<Observed | null>(null);
 
   useEffect(() => {
     latest.current = callback;
   });
 
-  // Runs after every render because a ref's element can change without anything else changing.
   // Options are compared by value, so a new object with the same options doesn't re-observe.
-  useEffect(() => {
-    const element = ref.current;
-    const key = JSON.stringify(options);
-    const current = observed.current;
-    if (current?.element === element && current.key === key) return;
-    disconnect(observed);
-    if (!element) return;
-    const observer = new MutationObserver((mutations, self) => {
-      latest.current(mutations, self);
-    });
-    observer.observe(element, options);
-    observed.current = { element, key, observer };
-  });
-
-  useEffect(
-    () => () => {
-      disconnect(observed);
+  useRefTarget(
+    () => ref.current,
+    [JSON.stringify(options)],
+    (element) => {
+      const observer = new MutationObserver((mutations, self) => {
+        latest.current(mutations, self);
+      });
+      observer.observe(element, options);
+      return () => {
+        observer.disconnect();
+      };
     },
-    [],
   );
-}
-
-function disconnect(observed: RefObject<Observed | null>): void {
-  observed.current?.observer.disconnect();
-  observed.current = null;
 }

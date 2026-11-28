@@ -1,5 +1,6 @@
 import { type DependencyList, type RefObject, useEffect, useRef, useState } from "react";
 import { useLatest } from "./useLatest";
+import { useRefTarget } from "./useRefTarget";
 
 /** One page of results, and the cursor for the page after it (`undefined` on the last page). */
 export interface Page<T, C> {
@@ -49,8 +50,9 @@ export interface InfiniteScrollOptions {
  * loads the page at `cursor` (`undefined` for the first) and returns its `items` and the `next`
  * cursor, which is `undefined` on the last page. The first page loads on mount. With a
  * `sentinel` (an element after the list), the next page loads while it is within `rootMargin` of
- * view, page after page until it leaves view; `loadMore` loads one too. Only one page loads at
- * a time. If a page fails, the items so far are kept, `status` is `"error"`, and `loadMore`
+ * view, page after page until it leaves view. It follows the sentinel ref after a render, so a
+ * sentinel that mounts later works. `loadMore` loads one too, and is the only way to load more
+ * in browsers without `IntersectionObserver`. Only one page loads at a time. If a page fails, the items so far are kept, `status` is `"error"`, and `loadMore`
  * tries that page again. `reload`, or a change in `deps`, aborts any load in progress, drops
  * the items and starts from the first page; unmounting aborts it too, and a stale page is
  * ignored. The latest `loadPage` is always called, and the functions keep their identity. On the
@@ -124,20 +126,22 @@ export function useInfiniteScroll<T, C>(
   // after each load reports where the sentinel is now, after the new items' layout: a short page
   // that leaves it in view loads the next one, and a stale "in view" from before can't.
   const idle = state.status === "idle" && state.hasMore;
-  useEffect(() => {
-    const element = sentinel?.current;
-    if (!idle || !element || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) loadMore();
-      },
-      { rootMargin },
-    );
-    observer.observe(element);
-    return () => {
-      observer.disconnect();
-    };
-  }, [idle, loadMore, rootMargin, sentinel]);
+  useRefTarget(
+    () => (idle && typeof IntersectionObserver !== "undefined" ? sentinel?.current : null),
+    [rootMargin],
+    (element) => {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) loadMore();
+        },
+        { rootMargin },
+      );
+      observer.observe(element);
+      return () => {
+        observer.disconnect();
+      };
+    },
+  );
 
   const [reload] = useState(() => () => {
     load(true);

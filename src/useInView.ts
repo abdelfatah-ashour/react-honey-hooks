@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
+import { useRef, useState, useSyncExternalStore, type RefObject } from "react";
+import { useRefTarget } from "./useRefTarget";
 
 export interface InViewOptions {
   /** Stay `true` once the element has been in view, and stop observing it. */
@@ -9,13 +10,6 @@ export interface InViewOptions {
   rootMargin?: string;
   /** How much of the element must be visible: 0 (any pixel, the default) to 1 (all of it). */
   threshold?: number | readonly number[];
-}
-
-interface Observed {
-  element: Element;
-  root: Element | Document | null;
-  key: string;
-  observer: IntersectionObserver;
 }
 
 /**
@@ -32,43 +26,30 @@ export function useInView(
 ): boolean {
   const [inView, setInView] = useState(false);
   const supported = useSyncExternalStore(subscribeToNothing, isSupported, isSupportedOnServer);
-  const observed = useRef<Observed | null>(null);
   const seen = useRef(false);
 
-  // Runs after every render because a ref's element can change without anything else changing.
-  useEffect(() => {
-    const element = once && seen.current ? null : ref.current;
-    const thresholds = typeof threshold === "number" ? [threshold] : [...threshold];
-    const key = JSON.stringify([rootMargin, thresholds, once]);
-    const current = observed.current;
-    if (current?.element === element && current.key === key && current.root === root) {
-      return;
-    }
-    disconnect(observed);
-    if (!element) return;
-    if (!supported) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[entries.length - 1];
-        if (!entry) return;
-        setInView(entry.isIntersecting);
-        if (once && entry.isIntersecting) {
-          seen.current = true;
-          disconnect(observed);
-        }
-      },
-      { root, rootMargin, threshold: thresholds },
-    );
-    observer.observe(element);
-    observed.current = { element, root, key, observer };
-  });
-
-  useEffect(
-    () => () => {
-      disconnect(observed);
+  const thresholds = typeof threshold === "number" ? [threshold] : [...threshold];
+  useRefTarget(
+    () => (!supported || (once && seen.current) ? null : ref.current),
+    [JSON.stringify([rootMargin, thresholds, once]), root],
+    (element) => {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[entries.length - 1];
+          if (!entry) return;
+          setInView(entry.isIntersecting);
+          if (once && entry.isIntersecting) {
+            seen.current = true;
+            observer.disconnect();
+          }
+        },
+        { root, rootMargin, threshold: thresholds },
+      );
+      observer.observe(element);
+      return () => {
+        observer.disconnect();
+      };
     },
-    [],
   );
 
   // Without the API we can't tell, so show the content rather than hide it forever.
@@ -86,9 +67,4 @@ function isSupported(): boolean {
 /** Assume support on the server, so it renders `false` like a supporting browser's first render. */
 function isSupportedOnServer(): boolean {
   return true;
-}
-
-function disconnect(observed: RefObject<Observed | null>): void {
-  observed.current?.observer.disconnect();
-  observed.current = null;
 }

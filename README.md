@@ -2359,6 +2359,8 @@ users can't Tab out of an open modal into the page behind it.
   button that opened the dialog, unless `restoreFocus` is false.
 - With a dialog open over another, only the newest trap acts; closing it hands focus back to
   the one below.
+- It follows the ref after a render, so it traps a dialog that mounts after `active` turns
+  true, or a new element the ref moves to.
 
 Close the dialog on Escape with [`useHotkey`](#usehotkey), and pair it with
 [`useScrollLock`](#usescrolllock). A native `<dialog>` opened with `showModal()` traps focus
@@ -2493,8 +2495,9 @@ Loads a list page by page, such as a feed that grows as you scroll. `loadPage(cu
 loads the page at `cursor` (`undefined` for the first) and returns its `items` and the `next`
 cursor, which is `undefined` on the last page. The first page loads on mount. With a
 `sentinel`, an element after the list, the next page loads while the sentinel is within
-`rootMargin` of view, page after page until it leaves view. `loadMore` loads the next page too.
-Only one page loads at a time.
+`rootMargin` of view, page after page until it leaves view. It follows the sentinel ref after a
+render, so a sentinel that mounts later works. `loadMore` loads the next page too, and is the
+only way to load more in browsers without `IntersectionObserver`. Only one page loads at a time.
 
 If a page fails, the items so far are kept, `status` is `"error"`, and `loadMore` tries that
 page again. `reload`, or a change in `deps`, aborts any load in progress, drops the items and
