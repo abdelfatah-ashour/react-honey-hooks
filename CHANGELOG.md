@@ -6,6 +6,14 @@ All notable changes to react-honey-hooks are recorded here. The project follows
 
 ## Unreleased
 
+### Added
+
+- **Offline-first hooks**, for apps that keep working without a connection:
+  `useOnReconnect`, `useOfflineQueue` (an outbox for work done offline, sent in order once
+  online, with retries and Web Locks across tabs), `useOfflineData` (stale-while-revalidate
+  data saved for offline use), `useDraft` (autosaved form drafts), `useDatabase` (a typed
+  IndexedDB database), `usePersistentStorage` and `useServiceWorker`.
+
 ### Changed
 
 - **Docs:** the README is now a short introduction and a list of the hooks, each linking to
