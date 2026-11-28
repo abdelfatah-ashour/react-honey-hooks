@@ -7,6 +7,8 @@ import { type Dispatch, type SetStateAction, useRef, useState } from "react";
  * dependencies or a third-party listener) never read a stale value. Functional updates are
  * applied to that latest value. `initial` can be a function, called once. `setState` and
  * `getState` never change.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useGetState
  */
 export function useGetState<T>(
   initial: T | (() => T),

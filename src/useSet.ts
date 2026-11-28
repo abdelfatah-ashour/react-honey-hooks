@@ -21,6 +21,8 @@ export interface SetActions<T> {
  * missing one) keeps the same set and doesn't re-render. `reset` goes back to the values from
  * the first render; later `values` are ignored. The actions object and its functions never
  * change.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useSet
  */
 export function useSet<T>(values?: Iterable<T>): readonly [ReadonlySet<T>, SetActions<T>] {
   // Copied once, so `reset` works even when `values` is a one-shot iterator.

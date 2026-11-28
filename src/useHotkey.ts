@@ -83,6 +83,8 @@ export interface HotkeyOptions {
  * `plus` (or a trailing `++`) name those keys. Presses while typing in a form field or
  * editable content are ignored unless `ignoreInputs` is `false`. An invalid hotkey never
  * fires. The latest `handler` is always called, so it does not need to be memoised.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useHotkey
  */
 export function useHotkey(
   keys: string,

@@ -33,6 +33,8 @@ function measure(entry: ResizeObserverEntry, box: ElementSizeOptions["box"]): El
  * last size while the ref holds no element, and returns the same object while the size is
  * unchanged. The observer follows the ref to a new element after a render, and is
  * disconnected when the component unmounts.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useElementSize
  */
 export function useElementSize(
   ref: RefObject<Element | null>,

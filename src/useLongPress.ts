@@ -50,6 +50,8 @@ interface Press {
  * click and a long-press action. Keyboard presses are not long presses. A delay that isn't a
  * finite number of 0 or more never fires. The latest `handler` is always called, so it does not
  * need to be memoised; listeners follow the ref to a new element and are removed on unmount.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useLongPress
  */
 export function useLongPress(
   ref: RefObject<HTMLElement | null>,

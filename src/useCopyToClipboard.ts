@@ -23,6 +23,8 @@ interface State {
  * `Infinity` keeps it `true` until the next copy).
  * If the API is missing (an insecure `http:` page or an old browser) or the browser refuses the
  * write, it resolves `false` and sets `error` instead of throwing. `copy` keeps its identity.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useCopyToClipboard
  */
 export function useCopyToClipboard(resetMs = 2000): CopyToClipboard {
   const [state, setState] = useState<State>({ copied: false, copies: 0, error: null });

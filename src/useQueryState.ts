@@ -57,6 +57,8 @@ function applyUpdates(current: URLSearchParams, updates: QueryUpdates): URLSearc
  * `{ mode: "push" }` to add one so Back undoes it. Every `useQuery` and `useQueryState` on the
  * page re-renders. An update that changes nothing writes nothing. `history.state` is kept, so
  * routers that store data there are not disturbed. `setQuery` keeps its identity.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useQueryState
  */
 export function useQueryState<K extends string = string>(): readonly [Query<K>, SetQuery<K>] {
   const query = useQuery<K>();

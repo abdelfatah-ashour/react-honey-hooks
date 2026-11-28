@@ -12,6 +12,8 @@ import { useUpdateEffect } from "./useUpdateEffect";
  * next run and on unmount, and a pending run is dropped on unmount. With `ms` of 0 or less (or
  * `NaN`) it runs on every change with no delay, and with `Infinity` it runs the first change and
  * then no more.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useThrottledEffect
  */
 export function useThrottledEffect(effect: EffectCallback, deps: DependencyList, ms: number): void {
   const latest = useLatest(effect);

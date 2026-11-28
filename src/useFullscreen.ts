@@ -35,6 +35,8 @@ function isSupported(): boolean {
  * leaves fullscreen if this element is the one shown. `supported` is false without the API and
  * where elements can't go fullscreen, such as iPhone Safari. During server rendering
  * `isFullscreen` is false.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useFullscreen
  */
 export function useFullscreen(ref: RefObject<Element | null>): Fullscreen {
   const supported = useSupported(isSupported);

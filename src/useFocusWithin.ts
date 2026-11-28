@@ -40,6 +40,8 @@ function focusedElement(): Element | null {
  * `:focus-within`, and re-renders when focus moves in or out. It is right from the first render
  * when focus starts inside, follows the ref to a new element, stays `true` while focus moves
  * between elements inside it, and is `false` during server rendering.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useFocusWithin
  */
 export function useFocusWithin(ref: RefObject<Element | null>): boolean {
   return useSyncExternalStore(

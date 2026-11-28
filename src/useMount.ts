@@ -5,6 +5,8 @@ import { useEffect } from "react";
  * with a different `fn`. `fn` can be async, and what it returns is ignored rather than treated
  * as a cleanup (use `useUnmount` for that). Like any effect, it doesn't run on the server, and
  * React's development Strict Mode runs it twice.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useMount
  */
 export function useMount(fn: () => unknown): void {
   useEffect(() => {

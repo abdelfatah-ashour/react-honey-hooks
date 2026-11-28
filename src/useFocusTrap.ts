@@ -47,6 +47,8 @@ export interface FocusTrapOptions {
  * elements are skipped. When it stops or unmounts, focus returns to where it was before, unless
  * `restoreFocus` is false. With several active traps, only the newest acts. It follows the ref
  * after a render, so it traps an element that mounts later, or a new element the ref moves to.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useFocusTrap
  */
 export function useFocusTrap(
   ref: RefObject<HTMLElement | null>,

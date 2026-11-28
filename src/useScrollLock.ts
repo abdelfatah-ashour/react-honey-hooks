@@ -32,6 +32,8 @@ function unlock(): void {
  * content doesn't shift sideways. Locks from several components are counted, and the page's
  * own inline styles are restored when the last one is released or unmounts. Scrolling inside
  * an element with its own overflow, such as the modal, still works.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useScrollLock
  */
 export function useScrollLock(locked = true): void {
   useEffect(() => {

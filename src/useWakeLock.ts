@@ -27,6 +27,8 @@ function isSupported(): boolean {
  * otherwise. A refusal is reported in `error` and not retried. Browsers
  * release the lock when the tab is hidden, so it is taken again when the tab is visible, until
  * `release()` is called. It is released when the component unmounts.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useWakeLock
  */
 export function useWakeLock(): WakeLock {
   const supported = useSupported(isSupported);

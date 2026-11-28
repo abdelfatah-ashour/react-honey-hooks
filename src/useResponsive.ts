@@ -48,6 +48,8 @@ function createStore<B extends Breakpoints>(entries: [string, number][]): Store<
  * breakpoint, and returns the same object until it does. `breakpoints` can be a new object on
  * every render; it is compared by its contents. Every breakpoint is `false` on the server and
  * while hydrating, so there is no hydration mismatch.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useResponsive
  */
 export function useResponsive(): Responsive<typeof DEFAULT_BREAKPOINTS>;
 export function useResponsive<B extends Breakpoints>(breakpoints: B): Responsive<B>;

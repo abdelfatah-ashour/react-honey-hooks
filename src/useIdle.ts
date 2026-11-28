@@ -9,6 +9,8 @@ const ACTIVITY = ["pointermove", "pointerdown", "keydown", "wheel", "touchstart"
  * activity anywhere on the page, and `false` again on the next activity or when the tab becomes
  * visible again. It starts `false`, is `false` during server rendering, and a new `ms` restarts
  * the wait. A delay that isn't a positive, finite number never goes idle.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useIdle
  */
 export function useIdle(ms: number): boolean {
   const [idle, setIdle] = useState(false);

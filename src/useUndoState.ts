@@ -66,6 +66,8 @@ function reducer<T>(history: History<T>, action: Action<T>): History<T> {
  * oldest dropped first; a limit of 0 keeps none. `initial` and `set` work as in `useState`,
  * including updater and initializer functions. `set`, `undo`, `redo` and `clearHistory` keep
  * their identity for the component's lifetime.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useUndoState
  */
 export function useUndoState<T>(
   initial: T | (() => T),

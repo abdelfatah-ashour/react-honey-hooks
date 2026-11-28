@@ -78,6 +78,8 @@ function wait(ms: number, signal: AbortSignal): Promise<void> {
  * or failing) is followed `pollMs` later by another with the same arguments; while the tab is
  * hidden it waits for it to be shown, unless `pollWhenHidden`. A new `run` restarts the wait,
  * and `cancel` and unmounting stop polling. Without options it neither retries nor polls.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useAsync
  */
 export function useAsync<A extends unknown[], R>(
   fn: (signal: AbortSignal, ...args: A) => Promise<R>,

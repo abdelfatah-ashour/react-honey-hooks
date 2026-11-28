@@ -38,6 +38,8 @@ function clamp(value: number, min = -Infinity, max = Infinity): number {
  * range, and if the limits change the count moves into the new range. `NaN` is ignored, whether
  * as the initial value (which then means 0), a delta or a value to set. The actions object and
  * its functions never change, and always use the latest `min` and `max`.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useCounter
  */
 export function useCounter(
   initial = 0,

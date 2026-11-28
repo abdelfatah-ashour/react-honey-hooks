@@ -21,6 +21,8 @@ export interface MapActions<K, V> {
  * by `Object.is`, or removing a missing key) keeps the same map and doesn't re-render. `reset`
  * goes back to the entries from the first render; later `entries` are ignored. The actions
  * object and its functions never change.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useMap
  */
 export function useMap<K, V>(
   entries?: Iterable<readonly [K, V]>,

@@ -32,6 +32,8 @@ function readField(target: EventTarget | null): FieldValue | undefined {
  * or a checkbox's `checked` state, and `transform` (if given) maps it to the value to keep, such
  * as text to a number. `reset` goes back to `initialValue`. Events from elements with no value
  * are ignored. `onChange` and `reset` never change, and the latest `transform` is always used.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useEventTarget
  */
 export function useEventTarget<T>(
   options: EventTargetOptions<T> & { transform: (value: FieldValue) => T },

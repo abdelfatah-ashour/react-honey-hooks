@@ -49,6 +49,8 @@ function readSelection(element: Element | null | undefined): TextSelection {
  * of the selection inside that element counts, so a selection elsewhere gives no text. It is
  * `{ text: "", rect: null }` when nothing is selected and on the server, and it stops listening
  * on unmount.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useTextSelection
  */
 export function useTextSelection(ref?: RefObject<Element | null>): TextSelection {
   const [selection, setSelection] = useState<TextSelection>(NONE);

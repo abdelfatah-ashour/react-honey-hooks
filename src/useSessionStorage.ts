@@ -10,6 +10,8 @@ const store = /* @__PURE__ */ createStorageStore(() => sessionStorage);
  * during server rendering and on the first render while hydrating. Every hook using the same
  * key in this tab stays in sync. If storage refuses a write, the new value is kept in memory for
  * this page instead of throwing. `set` and `remove` keep their identity while `key` is unchanged.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useSessionStorage
  */
 export function useSessionStorage<T>(
   key: string,

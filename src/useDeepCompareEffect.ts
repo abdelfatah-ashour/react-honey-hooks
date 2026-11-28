@@ -49,6 +49,8 @@ function deepEqual(a: unknown, b: unknown): boolean {
  * members. Other objects, such as class instances, must be the same object. The cleanup runs
  * before each re-run and on unmount, as with `useEffect`. Comparing walks the whole of `deps`
  * on every render, so keep them to plain, modest data without cycles.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useDeepCompareEffect
  */
 export function useDeepCompareEffect(effect: EffectCallback, deps: DependencyList): void {
   // Only replaced when the contents change, so its identity is what the effect depends on.

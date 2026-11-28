@@ -11,6 +11,8 @@ import { useUpdateEffect } from "./useUpdateEffect";
  * it runs, it uses the latest `effect`. The cleanup `effect` returns runs before its next run
  * and on unmount, and a pending run is dropped on unmount. With `ms` of 0 or less (or `NaN`) it
  * runs on every change with no delay, and with `Infinity` it never runs.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useDebouncedEffect
  */
 export function useDebouncedEffect(effect: EffectCallback, deps: DependencyList, ms: number): void {
   const latest = useLatest(effect);

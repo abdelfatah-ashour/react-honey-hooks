@@ -24,6 +24,8 @@ export type SetControllableValue<T, Current = T> = (next: T | ((current: Current
  * called on every `setValue`, even with the same value. If the parent stops controlling the
  * value, it stays at the last controlled value. The latest `onChange` is always used, and
  * `setValue` never changes.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useControllableValue
  */
 export function useControllableValue<T>(
   props: ControllableValueProps<T> & ({ value: T } | { defaultValue: T }),

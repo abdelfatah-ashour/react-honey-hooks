@@ -10,6 +10,8 @@ import { repeatDelay } from "./delay";
  * `null` to pause; 0, a negative, `NaN` or an infinite `ms` also pauses. Resuming or changing
  * `ms` counts from zero again. The latest `callback` is always called without restarting, so it
  * need not be memoised. Nothing runs on the server.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useRafInterval
  */
 export function useRafInterval(callback: () => void, ms: number | null): void {
   const latest = useLatest(callback);

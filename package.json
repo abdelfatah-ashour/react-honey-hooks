@@ -109,7 +109,6 @@
     "format:check": "prettier --check .",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run test:e2e && npm run test:bundle && npm run test:docs",
     "prepublishOnly": "npm run check && npm run build",
-    "docs:scaffold": "jiti docs/scripts/scaffold.ts",
     "docs:start": "npm --prefix docs start",
     "docs:build": "npm --prefix docs run build",
     "test:docs": "npm run docs:build && vitest run --project docs-site"

@@ -44,6 +44,8 @@ const identity = (item: unknown) => item;
  * is selected again if it comes back. The flags are worked out from `items`, so with no items
  * `allSelected` is `false`. The actions never change and always use the latest `items` and
  * `getKey`.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useSelections
  */
 export function useSelections<T>(
   items: readonly T[],

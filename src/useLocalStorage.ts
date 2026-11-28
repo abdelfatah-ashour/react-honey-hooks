@@ -12,6 +12,8 @@ const store = /* @__PURE__ */ createStorageStore(() => localStorage);
  * using the same key stays in sync, in this page and across tabs. If storage refuses a write,
  * the new value is kept in memory for this page instead of throwing. `set` and `remove` keep
  * their identity while `key` is unchanged.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useLocalStorage
  */
 export function useLocalStorage<T>(
   key: string,

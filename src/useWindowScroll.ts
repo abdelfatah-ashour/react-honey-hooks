@@ -38,6 +38,8 @@ const SERVER_SCROLL: WindowScroll = { x: 0, y: 0 };
  * most once per animation frame however many scroll events arrive. During server rendering and
  * on the first render while hydrating it is `{ x: 0, y: 0 }`, so hydration matches. It returns the
  * same object while the position is unchanged.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useWindowScroll
  */
 export function useWindowScroll(): WindowScroll {
   return useSyncExternalStore(subscribe, getSnapshot, () => SERVER_SCROLL);

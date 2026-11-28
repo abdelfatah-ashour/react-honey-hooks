@@ -9,6 +9,8 @@ function getServerOnline(): boolean {
 /**
  * Returns whether the browser has a network connection (`navigator.onLine`), updating on the
  * `online` and `offline` events. It returns `true` during server rendering and hydration.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useOnlineStatus
  */
 export function useOnlineStatus(): boolean {
   return useSyncExternalStore(onlineStore.subscribe, isOnline, getServerOnline);

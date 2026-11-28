@@ -58,6 +58,8 @@ export interface InfiniteScrollOptions {
  * the items and starts from the first page; unmounting aborts it too, and a stale page is
  * ignored. The latest `loadPage` is always called, and the functions keep their identity. On the
  * server it is loading with no items.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useInfiniteScroll
  */
 export function useInfiniteScroll<T, C>(
   loadPage: (cursor: C | undefined, signal: AbortSignal) => Promise<Page<T, C>>,

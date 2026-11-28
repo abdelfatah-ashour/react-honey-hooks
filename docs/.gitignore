@@ -2,3 +2,7 @@ node_modules
 build
 .docusaurus
 .cache-loader
+
+# Generated from README.md and src/<hook>.md by scripts/generate.ts: edit those instead.
+/docs/hooks/
+/docs/intro.mdx

@@ -2,9 +2,11 @@ import { readdirSync } from "node:fs";
 import { basename } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { generateHookDocs } from "../scripts/generateHookDocs";
+import { readHookDocsInput } from "../scripts/readHookDocsInput";
 import { hooksAwaitingDemo } from "./hooksAwaitingDemo";
 
-const hooksDir = fileURLToPath(new URL("../docs/hooks", import.meta.url));
+const root = fileURLToPath(new URL("../..", import.meta.url));
 const demosDir = fileURLToPath(new URL("../src/demos", import.meta.url));
 
 /** Every hook the package exports. */
@@ -26,10 +28,14 @@ function namesOf(dir: string, extension: string): string[] {
 }
 
 describe("docs coverage", () => {
-  it("has a docs page for every exported hook", () => {
-    const pages = new Set(namesOf(hooksDir, ".mdx"));
+  // The generator refuses a listed hook with no src/<hook>.md, a file the list leaves out, a
+  // broken link and so on, so this also checks the README's hook list and every hook's file.
+  it("generates a docs page for exactly the exported hooks", () => {
+    const pages = generateHookDocs(readHookDocsInput(root))
+      .map((file) => /^hooks\/[\w-]+\/(use\w+)\.mdx$/.exec(file.path)?.[1])
+      .filter((hook) => hook !== undefined);
 
-    expect(exportedHooks.filter((hook) => !pages.has(hook))).toEqual([]);
+    expect([...pages].sort()).toEqual([...exportedHooks].sort());
   });
 
   it("has a live demo for every exported hook, or lists it as awaiting one", () => {

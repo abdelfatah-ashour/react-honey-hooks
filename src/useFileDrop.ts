@@ -52,6 +52,8 @@ function sort(files: File[], { accept, multiple = true }: FileDropOptions) {
  * doesn't make `isOver` flicker. Drags without files, such as text or links, are ignored, and a
  * dropped file isn't opened by the browser. The latest `onDrop` is always called; listeners
  * follow the ref to a new element and are removed on unmount or while `enabled` is false.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useFileDrop
  */
 export function useFileDrop(
   ref: RefObject<HTMLElement | null>,

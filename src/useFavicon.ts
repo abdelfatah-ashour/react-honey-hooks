@@ -30,6 +30,8 @@ function setAttribute(element: Element, name: string, value: string | null | und
  * file extension (none for an unknown one), or one is added when there are none. When `href`
  * becomes `null` or the component unmounts, the links go back to what they were, and an added
  * link is removed. Nothing happens on the server.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useFavicon
  */
 export function useFavicon(href: string | null): void {
   useEffect(() => {

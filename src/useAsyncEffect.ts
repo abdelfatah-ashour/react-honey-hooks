@@ -28,6 +28,8 @@ function report(error: unknown): void {
  * reported like an uncaught exception, except for an `AbortError` or the signal's own abort
  * reason, which are expected after cancelling. With no `deps`, it runs after every render, as
  * `useEffect` does.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useAsyncEffect
  */
 export function useAsyncEffect(
   effect: (signal: AbortSignal) => Promise<unknown>,

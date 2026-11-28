@@ -20,6 +20,8 @@ export interface EventEmitter<T> {
  * Each emit reaches the subscribers there were when it started: one added during it waits for
  * the next emit, and one removed during it still gets this one. Subscribing a function twice
  * calls it twice, and each unsubscribe removes one subscription.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useEventEmitter
  */
 export function useEventEmitter<T = void>(): EventEmitter<T> {
   const [emitter] = useState<EventEmitter<T>>(() => {

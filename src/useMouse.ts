@@ -31,6 +31,8 @@ export interface MouseState {
  * as it moves, at most once per animation frame. Given a `ref`, it also returns the position
  * within that element and the element's size, measured on each update. It is `null` on the
  * server and until the mouse first moves over the page, and stops listening on unmount.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useMouse
  */
 export function useMouse(ref?: RefObject<Element | null>): MouseState | null {
   const [state, setState] = useState<MouseState | null>(null);

@@ -4,6 +4,16 @@ All notable changes to react-honey-hooks are recorded here. The project follows
 [Semantic Versioning](https://semver.org/). Releases before 3.2.0 are described on the
 [GitHub releases page](https://github.com/abdelfatah-ashour/react-honey-hooks/releases).
 
+## Unreleased
+
+### Changed
+
+- **Docs:** the README is now a short introduction and a list of the hooks, each linking to
+  its page on the [docs site](https://abdelfatah-ashour.github.io/react-honey-hooks/). Each
+  hook's full description and example moved to its docs page, and "Using with Next.js" and
+  the migration guides moved to pages of their own. Links to sections of the README, such as
+  `README.md#usetoggle`, no longer work; the docs pages' addresses are unchanged.
+
 ## 3.2.0 - 2026-11-28
 
 35 new hooks (80 in all), retry and polling for `useAsync`, a docs site with live demos, and

@@ -27,6 +27,8 @@ function getSnapshot(): WindowSize {
  * re-renders when the window is resized. During server rendering and on the first render while
  * hydrating it returns `serverSize` (`0 × 0` by default), so the client's first render matches
  * the server's HTML. It returns the same object while the size is unchanged.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useWindowSize
  */
 export function useWindowSize(serverSize: WindowSize = { width: 0, height: 0 }): WindowSize {
   const { width, height } = serverSize;
