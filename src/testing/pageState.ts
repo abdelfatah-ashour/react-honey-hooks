@@ -18,3 +18,11 @@ export function changeVisibility(state: DocumentVisibilityState): void {
 export function setOnline(online: boolean): void {
   vi.spyOn(navigator, "onLine", "get").mockReturnValue(online);
 }
+
+/** Goes offline or back online, as the network does: sets `navigator.onLine` and fires the event. */
+export function changeOnline(online: boolean): void {
+  act(() => {
+    setOnline(online);
+    window.dispatchEvent(new Event(online ? "online" : "offline"));
+  });
+}

@@ -39,11 +39,28 @@ export {
   type CounterOptions,
   type CounterStep,
 } from "./useCounter";
+export {
+  useDatabase,
+  type DatabaseHandle,
+  type DatabaseRecords,
+  type DatabaseState,
+  type DatabaseStatus,
+} from "./useDatabase";
+export type {
+  DatabaseSchema,
+  Key,
+  KeyOf,
+  Table,
+  TableQuery,
+  TableSchema,
+  TableWhere,
+} from "./indexedDatabase";
 export { useDebouncedCallback, type DebouncedFunction } from "./useDebouncedCallback";
 export { useDebouncedEffect } from "./useDebouncedEffect";
 export { useDebouncedValue } from "./useDebouncedValue";
 export { useDeepCompareEffect } from "./useDeepCompareEffect";
 export { useDocumentTitle, type DocumentTitleOptions } from "./useDocumentTitle";
+export { useDraft, type DraftOptions, type DraftState, type SetDraft } from "./useDraft";
 export { useDrop, type Drop, type DropOptions } from "./useDrop";
 export { useDynamicList, type DynamicList } from "./useDynamicList";
 export { useElementSize, type ElementSize, type ElementSizeOptions } from "./useElementSize";
@@ -94,9 +111,25 @@ export { useMount } from "./useMount";
 export { useMouse, type MouseElementPosition, type MouseState } from "./useMouse";
 export { useMutationObserver } from "./useMutationObserver";
 export { useNetwork, type NetworkState } from "./useNetwork";
+export {
+  useOfflineData,
+  type OfflineData,
+  type OfflineDataOptions,
+  type OfflineDataStatus,
+} from "./useOfflineData";
+export {
+  useOfflineQueue,
+  type OfflineQueue,
+  type OfflineQueueOptions,
+  type OfflineQueueStatus,
+  type QueuedItem,
+  type SendContext,
+} from "./useOfflineQueue";
 export { useOnlineStatus } from "./useOnlineStatus";
+export { useOnReconnect, type OnReconnectOptions } from "./useOnReconnect";
 export { usePageVisibility } from "./usePageVisibility";
 export { usePermission, type PermissionValue } from "./usePermission";
+export { usePersistentStorage, type PersistentStorage } from "./usePersistentStorage";
 export { usePrefersColorScheme, type ColorScheme } from "./usePrefersColorScheme";
 export { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 export { usePrevious } from "./usePrevious";
@@ -115,6 +148,11 @@ export { useScript, type ScriptStatus } from "./useScript";
 export { useScroll, type ScrollPosition } from "./useScroll";
 export { useScrollLock } from "./useScrollLock";
 export { useSelections, type Selections, type SelectionsOptions } from "./useSelections";
+export {
+  useServiceWorker,
+  type ServiceWorkerOptions,
+  type ServiceWorkerStatus,
+} from "./useServiceWorker";
 export { useSessionStorage } from "./useSessionStorage";
 export { useSet, type SetActions } from "./useSet";
 export { useSetState, type SetMergedState, type StatePatch } from "./useSetState";

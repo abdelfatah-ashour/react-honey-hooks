@@ -150,9 +150,21 @@ const emulateMedia: BrowserCommand<[preferences: MediaPreferences]> = async (
  * Browser tests that need the browser to themselves, so they run one file at a time, after the
  * others, in browsers of their own. Test files otherwise share one tab and one set of
  * permissions: Firefox only grants fullscreen to a focused document, and parallel files keep
- * moving focus, and permission tests would see grants made by other files.
+ * moving focus, and permission tests would see grants made by other files. Files that cut the
+ * network with `goOfflineFor` cut it for every file sharing the browser, and one file's network
+ * coming back ends another's outage early.
  */
-const EXCLUSIVE_E2E = ["e2e/useFullscreen.test.tsx", "e2e/usePermission.test.tsx"];
+const EXCLUSIVE_E2E = [
+  "e2e/useFullscreen.test.tsx",
+  "e2e/usePermission.test.tsx",
+  "e2e/useNetwork.test.tsx",
+  "e2e/useOfflineData.test.tsx",
+  "e2e/useOfflineQueue.test.tsx",
+  "e2e/useOnlineStatus.test.tsx",
+  "e2e/useOnReconnect.test.tsx",
+  "docs/src/demos/useOnlineStatus.test.tsx",
+  "docs/src/demos/useOnReconnect.test.tsx",
+];
 
 /** A project running files from `e2e/` in real browsers against the built bundle. */
 function e2eProject(test: {

@@ -1,9 +1,7 @@
-import { createStorageStore, useStoredValue, type SetStoredValue } from "./storage";
+import { localStorageStore } from "./localStorageStore";
+import { useStoredValue, type SetStoredValue } from "./storage";
 
 export type { SetStoredValue } from "./storage";
-
-// Marked pure so bundlers drop it from apps that never import this hook.
-const store = /* @__PURE__ */ createStorageStore(() => localStorage);
 
 /**
  * Keeps a JSON-serialisable value in `localStorage` under `key`, like `useState` that survives
@@ -19,5 +17,5 @@ export function useLocalStorage<T>(
   key: string,
   initialValue: T,
 ): readonly [T, SetStoredValue<T>, () => void] {
-  return useStoredValue(store, key, initialValue);
+  return useStoredValue(localStorageStore, key, initialValue);
 }
