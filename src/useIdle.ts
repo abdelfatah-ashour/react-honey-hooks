@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { repeatDelay } from "./delay";
 
 const ACTIVITY = ["pointermove", "pointerdown", "keydown", "wheel", "touchstart", "scroll"];
 
@@ -18,7 +19,8 @@ export function useIdle(ms: number): boolean {
   }
 
   useEffect(() => {
-    if (!(ms > 0 && Number.isFinite(ms))) return;
+    const delay = repeatDelay(ms);
+    if (delay === null) return;
     let last = Date.now();
     let isIdle = false;
     let timer: ReturnType<typeof setTimeout>;
@@ -26,7 +28,7 @@ export function useIdle(ms: number): boolean {
     // Activity only records the time, so frequent events like pointermove stay cheap; the timer
     // waits out whatever is left of `ms` since the last activity.
     const check = () => {
-      const remaining = last + ms - Date.now();
+      const remaining = last + delay - Date.now();
       if (remaining > 0) {
         timer = setTimeout(check, remaining);
         return;
@@ -39,14 +41,14 @@ export function useIdle(ms: number): boolean {
       if (!isIdle) return;
       isIdle = false;
       setIdle(false);
-      timer = setTimeout(check, ms);
+      timer = setTimeout(check, delay);
     };
 
     const onVisibilityChange = () => {
       if (document.visibilityState === "visible") onActivity();
     };
 
-    timer = setTimeout(check, ms);
+    timer = setTimeout(check, delay);
     document.addEventListener("visibilitychange", onVisibilityChange);
     // Capture, so scrolling any element counts although `scroll` doesn't bubble.
     const options = { capture: true, passive: true };

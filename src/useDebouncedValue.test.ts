@@ -39,6 +39,33 @@ describe("useDebouncedValue", () => {
     expect(result.current).toBe("hon");
   });
 
+  it("keeps the first value with an Infinity delay", () => {
+    const { result, rerender } = renderHook(({ value }) => useDebouncedValue(value, Infinity), {
+      initialProps: { value: 1 },
+    });
+
+    rerender({ value: 2 });
+    act(() => {
+      vi.advanceTimersByTime(60 * 60 * 1000);
+    });
+
+    expect(result.current).toBe(1);
+  });
+
+  it.each([0, -5, NaN])("with a delay of %s, follows the value after the current task", (delay) => {
+    const { result, rerender } = renderHook(({ value }) => useDebouncedValue(value, delay), {
+      initialProps: { value: 1 },
+    });
+
+    rerender({ value: 2 });
+    expect(result.current).toBe(1);
+    act(() => {
+      vi.advanceTimersByTime(0);
+    });
+
+    expect(result.current).toBe(2);
+  });
+
   it("restarts the wait with the new delay when delayMs changes", () => {
     const { result, rerender } = renderHook(({ value, delay }) => useDebouncedValue(value, delay), {
       initialProps: { value: 1, delay: 300 },

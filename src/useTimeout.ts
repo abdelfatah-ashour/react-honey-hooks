@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { oneShotDelay } from "./delay";
 
 /**
  * Calls `callback` once, `delayMs` milliseconds after mounting. Changing `delayMs` starts the
@@ -13,10 +14,11 @@ export function useTimeout(callback: () => void, delayMs: number | null): void {
   });
 
   useEffect(() => {
-    if (delayMs === null || !(delayMs >= 0 && Number.isFinite(delayMs))) return;
+    const delay = oneShotDelay(delayMs);
+    if (delay === null) return;
     const id = setTimeout(() => {
       latest.current();
-    }, delayMs);
+    }, delay);
     return () => {
       clearTimeout(id);
     };

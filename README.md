@@ -1369,8 +1369,9 @@ function useDebouncedValue<T>(value: T, delayMs: number): T;
 ```
 
 Returns `value`, but only updates once `value` has stopped changing for `delayMs`. The first
-render returns `value` straight away, and changing `delayMs` restarts the wait. Use it to
-derive expensive work (a fetch, a filter over a big list) from fast-changing input.
+render returns `value` straight away, and changing `delayMs` restarts the wait. A delay of 0
+or less (or `NaN`) follows `value` after the current task, and `Infinity` keeps the first value.
+Use it to derive expensive work (a fetch, a filter over a big list) from fast-changing input.
 
 ```tsx
 import { useState } from "react";
@@ -1413,8 +1414,8 @@ interface DebouncedFunction<A extends unknown[]> {
 ```
 
 Returns a function that, however often it is called, runs `fn` once with the last arguments
-after `delayMs` without further calls. A delay of 0 still collapses calls made in the same
-task. The latest `fn` is always used, so inline functions are fine, and the returned function
+after `delayMs` without further calls. A delay of 0 or less (or `NaN`) still collapses calls
+made in the same task, and with `Infinity` the call waits for `flush` or `cancel`. The latest `fn` is always used, so inline functions are fine, and the returned function
 keeps its identity for the component's lifetime. A pending call keeps the delay it was
 scheduled with, and is dropped when the component unmounts.
 
@@ -1448,7 +1449,7 @@ changing for `ms`, such as a search request after the user stops typing. It does
 mount, only after `deps` change. Each change restarts the wait, and so does changing `ms`.
 When it runs, it uses the latest `effect`. The cleanup `effect` returns runs before the next
 run and on unmount, and a pending run is dropped on unmount. With `ms` of 0 or less (or `NaN`)
-it runs on every change with no delay.
+it runs on every change with no delay, and with `Infinity` it never runs.
 
 ```tsx
 import { useState } from "react";
@@ -1572,7 +1573,8 @@ scroll position. It doesn't run on mount, only after `deps` change. The first ch
 once and starts a wait. Changes during the wait collapse into one run, with the latest
 `effect`, when it ends, and that run starts a new wait. The cleanup `effect` returns runs
 before the next run and on unmount, and a pending run is dropped on unmount. With `ms` of 0 or
-less (or `NaN`) it runs on every change with no delay.
+less (or `NaN`) it runs on every change with no delay, and with `Infinity` it runs the first
+change and then no more.
 
 ```tsx
 import { useThrottledEffect, useWindowScroll } from "react-honey-hooks";

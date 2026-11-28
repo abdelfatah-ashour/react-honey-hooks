@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLatest } from "./useLatest";
+import { repeatDelay } from "./delay";
 
 /**
  * `useInterval` timed with animation frames: calls `callback` on the first frame each time `ms`
@@ -13,10 +14,11 @@ import { useLatest } from "./useLatest";
 export function useRafInterval(callback: () => void, ms: number | null): void {
   const latest = useLatest(callback);
   useEffect(() => {
-    if (ms === null || !(ms > 0 && Number.isFinite(ms))) return;
+    const delay = repeatDelay(ms);
+    if (delay === null) return;
     let last = performance.now();
     let frame = requestAnimationFrame(function tick(now) {
-      if (now - last >= ms) {
+      if (now - last >= delay) {
         last = now;
         latest.current();
       }

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { repeatDelay } from "./delay";
 
 export type AsyncStatus = "idle" | "pending" | "success" | "error";
 
@@ -134,7 +135,8 @@ export function useAsync<A extends unknown[], R>(
       /** Schedules the next poll, if polling, once this call has settled. */
       const pollAgain = () => {
         const { pollMs, pollWhenHidden = false } = latestOptions.current;
-        if (pollMs === undefined || !(pollMs > 0 && Number.isFinite(pollMs))) return;
+        const delay = repeatDelay(pollMs);
+        if (delay === null) return;
         const id = setTimeout(() => {
           if (pollWhenHidden || !document.hidden) {
             cancelPoll.current = undefined;
@@ -151,7 +153,7 @@ export function useAsync<A extends unknown[], R>(
           cancelPoll.current = () => {
             document.removeEventListener("visibilitychange", onVisible);
           };
-        }, pollMs);
+        }, delay);
         cancelPoll.current = () => {
           clearTimeout(id);
         };

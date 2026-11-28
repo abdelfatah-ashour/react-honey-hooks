@@ -1,5 +1,6 @@
 import { useEffect, useRef, type RefObject } from "react";
 import { useEventListener } from "./useEventListener";
+import { oneShotDelay } from "./delay";
 
 export interface LongPressOptions {
   /** How long the pointer must be held down, in milliseconds. Defaults to 500. */
@@ -76,7 +77,8 @@ export function useLongPress(
     (event) => {
       // Only the main button, or the first finger of a touch.
       if (event.button !== 0 || !event.isPrimary) return;
-      if (!(delayMs >= 0 && Number.isFinite(delayMs))) return;
+      const delay = oneShotDelay(delayMs);
+      if (delay === null) return;
       cancel();
       press.current = {
         pointerId: event.pointerId,
@@ -87,7 +89,7 @@ export function useLongPress(
           stopSuppressing.current?.();
           stopSuppressing.current = suppressNextClick();
           latest.current(event);
-        }, delayMs),
+        }, delay),
       };
     },
     { target: ref, enabled },
