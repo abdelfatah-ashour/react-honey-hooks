@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLatest } from "./useLatest";
+import { oneShotDelay } from "./delay";
 
 /**
  * `useTimeout` timed with animation frames: calls `callback` once, on the first frame at least
@@ -12,10 +13,11 @@ import { useLatest } from "./useLatest";
 export function useRafTimeout(callback: () => void, ms: number | null): void {
   const latest = useLatest(callback);
   useEffect(() => {
-    if (ms === null || !(ms >= 0 && Number.isFinite(ms))) return;
+    const delay = oneShotDelay(ms);
+    if (delay === null) return;
     const start = performance.now();
     let frame = requestAnimationFrame(function tick(now) {
-      if (now - start >= ms) latest.current();
+      if (now - start >= delay) latest.current();
       else frame = requestAnimationFrame(tick);
     });
     return () => {

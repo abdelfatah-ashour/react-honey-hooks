@@ -2,10 +2,7 @@ import { act, renderHook } from "@testing-library/react";
 import { createElement } from "react";
 import { renderOnServer } from "./testing/renderOnServer";
 import { useOnlineStatus } from "./useOnlineStatus";
-
-function setOnline(online: boolean) {
-  vi.spyOn(navigator, "onLine", "get").mockReturnValue(online);
-}
+import { setOnline } from "./testing/pageState";
 
 describe("useOnlineStatus", () => {
   it("returns false when the browser is offline as it mounts", () => {

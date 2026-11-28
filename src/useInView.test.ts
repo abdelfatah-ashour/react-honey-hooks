@@ -1,56 +1,17 @@
-import { act, renderHook } from "@testing-library/react";
+import { renderHook } from "@testing-library/react";
 import { createElement, type RefObject } from "react";
+import { installIntersectionObserver } from "./testing/installIntersectionObserver";
 import { renderOnServer } from "./testing/renderOnServer";
 import { useInView } from "./useInView";
-
-/**
- * jsdom has no IntersectionObserver, so this stands in for the browser API. Each observer is
- * recorded, and `intersect` reports an element entering or leaving like scrolling would.
- */
-class FakeIntersectionObserver {
-  static instances: FakeIntersectionObserver[] = [];
-  readonly elements = new Set<Element>();
-  disconnected = false;
-
-  constructor(
-    readonly callback: IntersectionObserverCallback,
-    readonly options: IntersectionObserverInit = {},
-  ) {
-    FakeIntersectionObserver.instances.push(this);
-  }
-
-  observe(element: Element) {
-    this.elements.add(element);
-  }
-  unobserve(element: Element) {
-    this.elements.delete(element);
-  }
-  disconnect() {
-    this.elements.clear();
-    this.disconnected = true;
-  }
-  takeRecords(): IntersectionObserverEntry[] {
-    return [];
-  }
-}
-
-function intersect(element: Element, isIntersecting: boolean) {
-  act(() => {
-    for (const observer of FakeIntersectionObserver.instances) {
-      if (!observer.elements.has(element)) continue;
-      const entry = { target: element, isIntersecting } as IntersectionObserverEntry;
-      observer.callback([entry], observer as unknown as IntersectionObserver);
-    }
-  });
-}
 
 function refTo(element: Element | null): RefObject<Element | null> {
   return { current: element };
 }
 
+let observers: ReturnType<typeof installIntersectionObserver>;
+
 beforeEach(() => {
-  FakeIntersectionObserver.instances = [];
-  vi.stubGlobal("IntersectionObserver", FakeIntersectionObserver);
+  observers = installIntersectionObserver();
 });
 
 afterEach(() => {
@@ -63,10 +24,10 @@ describe("useInView", () => {
     const { result } = renderHook(() => useInView(refTo(element)));
     expect(result.current).toBe(false);
 
-    intersect(element, true);
+    observers.setVisible(element, true);
     expect(result.current).toBe(true);
 
-    intersect(element, false);
+    observers.setVisible(element, false);
     expect(result.current).toBe(false);
   });
 
@@ -74,18 +35,18 @@ describe("useInView", () => {
     const element = document.createElement("div");
     const { result } = renderHook(() => useInView(refTo(element), { once: true }));
 
-    intersect(element, true);
-    intersect(element, false);
+    observers.setVisible(element, true);
+    observers.setVisible(element, false);
 
     expect(result.current).toBe(true);
-    expect(FakeIntersectionObserver.instances.every((o) => o.elements.size === 0)).toBe(true);
+    expect(observers.instances.every((o) => o.elements.size === 0)).toBe(true);
   });
 
   it("observes nothing while the ref holds no element", () => {
     const { result } = renderHook(() => useInView(refTo(null)));
 
     expect(result.current).toBe(false);
-    expect(FakeIntersectionObserver.instances).toHaveLength(0);
+    expect(observers.instances).toHaveLength(0);
   });
 
   it("moves to the ref's new element after a re-render", () => {
@@ -96,10 +57,10 @@ describe("useInView", () => {
 
     ref.current = second;
     rerender();
-    intersect(first, true);
+    observers.setVisible(first, true);
     expect(result.current).toBe(false);
 
-    intersect(second, true);
+    observers.setVisible(second, true);
     expect(result.current).toBe(true);
   });
 
@@ -109,15 +70,15 @@ describe("useInView", () => {
       ({ margin }) => useInView(refTo(element), { rootMargin: margin, threshold: [0, 0.5] }),
       { initialProps: { margin: "0px" } },
     );
-    expect(FakeIntersectionObserver.instances).toHaveLength(1);
+    expect(observers.instances).toHaveLength(1);
 
     rerender({ margin: "0px" });
-    expect(FakeIntersectionObserver.instances).toHaveLength(1);
+    expect(observers.instances).toHaveLength(1);
 
     rerender({ margin: "200px" });
-    expect(FakeIntersectionObserver.instances).toHaveLength(2);
-    expect(FakeIntersectionObserver.instances[0]?.disconnected).toBe(true);
-    expect(FakeIntersectionObserver.instances[1]?.options).toEqual(
+    expect(observers.instances).toHaveLength(2);
+    expect(observers.instances[0]?.disconnected).toBe(true);
+    expect(observers.instances[1]?.options).toEqual(
       expect.objectContaining({ rootMargin: "200px", threshold: [0, 0.5] }),
     );
   });
@@ -128,7 +89,7 @@ describe("useInView", () => {
 
     unmount();
 
-    expect(FakeIntersectionObserver.instances[0]?.disconnected).toBe(true);
+    expect(observers.instances[0]?.disconnected).toBe(true);
   });
 
   it("renders on the server as not in view", () => {

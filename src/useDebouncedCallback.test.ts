@@ -86,16 +86,31 @@ describe("useDebouncedCallback", () => {
     expect(vi.getTimerCount()).toBe(0);
   });
 
-  it("with a delay of 0, still waits for the current task so a burst becomes one call", () => {
+  it.each([0, -5, NaN])(
+    "with a delay of %s, still waits for the current task so a burst becomes one call",
+    (delay) => {
+      const save = vi.fn<(n: number) => void>();
+      const { result } = renderHook(() => useDebouncedCallback(save, delay));
+
+      result.current(1);
+      result.current(2);
+      expect(save).not.toHaveBeenCalled();
+
+      vi.advanceTimersByTime(0);
+      expect(save).toHaveBeenCalledExactlyOnceWith(2);
+    },
+  );
+
+  it("with an Infinity delay, waits for flush rather than firing", () => {
     const save = vi.fn<(n: number) => void>();
-    const { result } = renderHook(() => useDebouncedCallback(save, 0));
+    const { result } = renderHook(() => useDebouncedCallback(save, Infinity));
 
     result.current(1);
-    result.current(2);
+    vi.advanceTimersByTime(60 * 60 * 1000);
     expect(save).not.toHaveBeenCalled();
 
-    vi.advanceTimersByTime(0);
-    expect(save).toHaveBeenCalledExactlyOnceWith(2);
+    result.current.flush();
+    expect(save).toHaveBeenCalledExactlyOnceWith(1);
   });
 
   it("keeps a pending call's delay when delayMs changes, and uses the new delay for the next call", () => {

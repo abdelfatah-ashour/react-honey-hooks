@@ -12,7 +12,8 @@ scroll position. It doesn't run on mount, only after `deps` change. The first ch
 once and starts a wait. Changes during the wait collapse into one run, with the latest
 `effect`, when it ends, and that run starts a new wait. The cleanup `effect` returns runs
 before the next run and on unmount, and a pending run is dropped on unmount. With `ms` of 0 or
-less (or `NaN`) it runs on every change with no delay.
+less (or `NaN`) it runs on every change with no delay, and with `Infinity` it runs the first
+change and then no more.
 
 ```tsx
 import { useThrottledEffect, useWindowScroll } from "react-honey-hooks";

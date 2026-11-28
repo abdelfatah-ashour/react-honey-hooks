@@ -1,5 +1,7 @@
-import { type DependencyList, type RefObject, useEffect, useRef, useState } from "react";
+import { type DependencyList, type RefObject, useEffect, useState } from "react";
 import { useLatest } from "./useLatest";
+import { useRefTarget } from "./useRefTarget";
+import { attempt, createRuns, toError } from "./run";
 
 /** One page of results, and the cursor for the page after it (`undefined` on the last page). */
 export interface Page<T, C> {
@@ -49,8 +51,9 @@ export interface InfiniteScrollOptions {
  * loads the page at `cursor` (`undefined` for the first) and returns its `items` and the `next`
  * cursor, which is `undefined` on the last page. The first page loads on mount. With a
  * `sentinel` (an element after the list), the next page loads while it is within `rootMargin` of
- * view, page after page until it leaves view; `loadMore` loads one too. Only one page loads at
- * a time. If a page fails, the items so far are kept, `status` is `"error"`, and `loadMore`
+ * view, page after page until it leaves view. It follows the sentinel ref after a render, so a
+ * sentinel that mounts later works. `loadMore` loads one too, and is the only way to load more
+ * in browsers without `IntersectionObserver`. Only one page loads at a time. If a page fails, the items so far are kept, `status` is `"error"`, and `loadMore`
  * tries that page again. `reload`, or a change in `deps`, aborts any load in progress, drops
  * the items and starts from the first page; unmounting aborts it too, and a stale page is
  * ignored. The latest `loadPage` is always called, and the functions keep their identity. On the
@@ -69,25 +72,19 @@ export function useInfiniteScroll<T, C>(
   });
   const latestLoad = useLatest(loadPage);
   const latestState = useLatest(state);
-  const inFlight = useRef<AbortController | null>(null);
+  const [runs] = useState(createRuns);
 
   const [load] = useState(() => (first: boolean) => {
-    inFlight.current?.abort();
-    const controller = new AbortController();
-    inFlight.current = controller;
+    const run = runs.start();
     const cursor = first ? undefined : latestState.current.cursor;
     setState((previous) => ({
       ...previous,
       items: first ? [] : previous.items,
       status: first ? "loading" : "loadingMore",
     }));
-    // Inside a promise, so a loadPage that throws instead of rejecting is handled the same.
-    new Promise<Page<T, C>>((resolve) => {
-      resolve(latestLoad.current(cursor, controller.signal));
-    }).then(
+    attempt(() => latestLoad.current(cursor, run.signal)).then(
       (page) => {
-        if (inFlight.current !== controller) return;
-        inFlight.current = null;
+        if (!run.finish()) return;
         setState((previous) => ({
           items: [...previous.items, ...page.items],
           cursor: page.next,
@@ -97,9 +94,8 @@ export function useInfiniteScroll<T, C>(
         }));
       },
       (thrown: unknown) => {
-        if (inFlight.current !== controller) return;
-        inFlight.current = null;
-        const error = thrown instanceof Error ? thrown : new Error(String(thrown));
+        if (!run.finish()) return;
+        const error = toError(thrown);
         // The cursor stays at the page that failed, so loadMore tries it again.
         setState((previous) => ({ ...previous, status: "error", error }));
       },
@@ -109,14 +105,13 @@ export function useInfiniteScroll<T, C>(
   useEffect(() => {
     load(true);
     return () => {
-      inFlight.current?.abort();
-      inFlight.current = null;
+      runs.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- reloads when the caller's deps change.
   }, deps);
 
   const [loadMore] = useState(() => () => {
-    if (inFlight.current || !latestState.current.hasMore) return;
+    if (runs.busy() || !latestState.current.hasMore) return;
     load(false);
   });
 
@@ -124,20 +119,22 @@ export function useInfiniteScroll<T, C>(
   // after each load reports where the sentinel is now, after the new items' layout: a short page
   // that leaves it in view loads the next one, and a stale "in view" from before can't.
   const idle = state.status === "idle" && state.hasMore;
-  useEffect(() => {
-    const element = sentinel?.current;
-    if (!idle || !element || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) loadMore();
-      },
-      { rootMargin },
-    );
-    observer.observe(element);
-    return () => {
-      observer.disconnect();
-    };
-  }, [idle, loadMore, rootMargin, sentinel]);
+  useRefTarget(
+    () => (idle && typeof IntersectionObserver !== "undefined" ? sentinel?.current : null),
+    [rootMargin],
+    (element) => {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) loadMore();
+        },
+        { rootMargin },
+      );
+      observer.observe(element);
+      return () => {
+        observer.disconnect();
+      };
+    },
+  );
 
   const [reload] = useState(() => () => {
     load(true);

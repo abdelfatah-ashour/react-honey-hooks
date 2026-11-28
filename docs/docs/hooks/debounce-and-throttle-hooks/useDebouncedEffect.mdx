@@ -15,7 +15,7 @@ changing for `ms`, such as a search request after the user stops typing. It does
 mount, only after `deps` change. Each change restarts the wait, and so does changing `ms`.
 When it runs, it uses the latest `effect`. The cleanup `effect` returns runs before the next
 run and on unmount, and a pending run is dropped on unmount. With `ms` of 0 or less (or `NaN`)
-it runs on every change with no delay.
+it runs on every change with no delay, and with `Infinity` it never runs.
 
 ## Live demo
 

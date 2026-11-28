@@ -19,6 +19,9 @@ Every change that adds or edits a hook or any other behaviour must follow TDD:
    - cleanup on unmount: no leaked listeners or timers
    - the latest callback being used after a re-render
    - server rendering (`renderToString`) for anything that touches `window` or `document`
+   - for page-wide listeners: two instances of the hook, where one unmounts and the other
+     keeps working
+   - for a ref target: an element that mounts after the hook, and the ref moving to a new one
 4. **Test through the public interface only.** Use `renderHook` and real DOM events. Don't test
    internals, mock React or assert values recomputed the way the code computes them.
 5. **Refactor only when green**, as a separate step, and keep the tests passing.
@@ -41,6 +44,32 @@ A bug fix starts with a failing test that reproduces the bug.
 - Hooks must be SSR-safe and must not need memoised callbacks from callers.
 - Add a JSDoc comment to each exported hook and document it in `README.md` (TypeScript
   examples only).
+
+## Shared internal modules
+
+These modules are internal: never export them from `src/index.ts`. A new or edited hook uses
+them instead of writing its own copy; `GLOSSARY.md` names the ideas behind them.
+
+- **Latest values:** keep a callback or option that effects, timers or listeners read later in
+  `useLatest` (`src/useLatest.ts`), never in `useRef` plus a passive effect that copies it.
+- **Delays:** take any delay through `src/delay.ts`: `oneShotDelay` for timeouts,
+  `repeatDelay` for intervals and polling, and `createDebounced` / `createThrottled` (with
+  their rate-limit rule) for debouncing and throttling. Don't re-decide what 0, negative, `NaN`
+  or `Infinity` mean, and never pass `Infinity` to `setTimeout`.
+- **Ref targets:** observe or listen to a ref's element with `useRefTarget`
+  (`src/useRefTarget.ts`), so the hook follows an element that mounts later or changes.
+- **Page-wide state:** read window or document state through a store made with
+  `createPageStore` (`src/pageStore.ts`), one store per file, created at module level with
+  `/* @__PURE__ */`. Reuse `visibilityStore`, `onlineStore` and the others rather than adding
+  listeners for the same events. Check browser support with `useSupported`.
+  Export a store's functions as function declarations, not `export const x = store.method`,
+  which bundlers can't drop.
+- **Async calls:** run them through `src/run.ts`: `createRuns` so only the latest call
+  settles, `attempt` so a synchronous throw is a rejection, and `toError` for what was thrown.
+- **Test fakes:** stub browser APIs with the helpers in `src/testing/`
+  (`installMatchMedia`, `installIntersectionObserver`, `installResizeObserver`,
+  `setVisibility` / `changeVisibility`, `setOnline`), and add a new helper there rather than
+  stubbing globals in one test file. Shared e2e helpers live in `e2e/testing/`.
 
 ## Docs site
 

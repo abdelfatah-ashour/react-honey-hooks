@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
+import { useLatest } from "./useLatest";
 
 export interface DocumentTitleOptions {
   /** Put back the title from before the component mounted when it unmounts. Defaults to `false`. */
@@ -16,18 +17,17 @@ export function useDocumentTitle(
   title: string,
   { restoreOnUnmount = false }: DocumentTitleOptions = {},
 ): void {
-  const restore = useRef(restoreOnUnmount);
-  useEffect(() => {
-    restore.current = restoreOnUnmount;
-  });
+  const restore = useLatest(restoreOnUnmount);
 
   // Declared before the effect that sets the title, so it records the title from before.
   useEffect(() => {
     const previous = document.title;
     return () => {
+      // The latest `restoreOnUnmount` at unmount decides, so this reads the ref here on purpose.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
       if (restore.current) document.title = previous;
     };
-  }, []);
+  }, [restore]);
 
   useEffect(() => {
     document.title = title;

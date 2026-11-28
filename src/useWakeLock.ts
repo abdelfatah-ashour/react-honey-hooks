@@ -1,10 +1,7 @@
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-
-/** Keeps Errors and DOMExceptions (not Errors in every environment) as they are. */
-function toError(thrown: unknown): Error {
-  if (thrown instanceof Error || thrown instanceof DOMException) return thrown;
-  return new Error(String(thrown));
-}
+import { useCallback, useEffect, useRef, useState } from "react";
+import { isPageVisible, visibilityStore } from "./visibilityStore";
+import { useSupported } from "./useSupported";
+import { toError } from "./run";
 
 export interface WakeLock {
   /** Whether the screen is being kept on now. */
@@ -19,17 +16,8 @@ export interface WakeLock {
   readonly release: () => Promise<void>;
 }
 
-function subscribeToNothing(): () => void {
-  return () => undefined;
-}
-
 function isSupported(): boolean {
   return typeof navigator !== "undefined" && "wakeLock" in navigator;
-}
-
-/** Assume support on the server, so it renders like a supporting browser's first render. */
-function isSupportedOnServer(): boolean {
-  return true;
 }
 
 /**
@@ -41,7 +29,7 @@ function isSupportedOnServer(): boolean {
  * `release()` is called. It is released when the component unmounts.
  */
 export function useWakeLock(): WakeLock {
-  const supported = useSyncExternalStore(subscribeToNothing, isSupported, isSupportedOnServer);
+  const supported = useSupported(isSupported);
   const [active, setActive] = useState(false);
   const [error, setError] = useState<Error | null>(null);
   const sentinel = useRef<WakeLockSentinel | null>(null);
@@ -86,12 +74,9 @@ export function useWakeLock(): WakeLock {
   // The browser releases the lock when the tab is hidden; take it again when it is visible.
   useEffect(() => {
     const onVisibilityChange = () => {
-      if (document.visibilityState === "visible" && wanted.current) void acquire();
+      if (isPageVisible() && wanted.current) void acquire();
     };
-    document.addEventListener("visibilitychange", onVisibilityChange);
-    return () => {
-      document.removeEventListener("visibilitychange", onVisibilityChange);
-    };
+    return visibilityStore.subscribe(onVisibilityChange);
   }, [acquire]);
 
   useEffect(() => {

@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useState } from "react";
+import { useLatest } from "./useLatest";
 
 export interface StepOptions {
   /** The step to start at, counted from 0. Defaults to 0. */
@@ -33,17 +34,17 @@ function clamp(step: number, count: number): number {
  */
 export function useStep(count: number, { initial = 0 }: StepOptions = {}): Steps {
   const [stored, setStored] = useState(() => clamp(Number.isNaN(initial) ? 0 : initial, count));
-  const latestCount = useRef(count);
-  useEffect(() => {
-    latestCount.current = count;
-  });
+  const latestCount = useLatest(count);
 
-  const move = useCallback((to: (step: number) => number) => {
-    setStored((current) => {
-      const target = to(clamp(current, latestCount.current));
-      return Number.isNaN(target) ? current : clamp(target, latestCount.current);
-    });
-  }, []);
+  const move = useCallback(
+    (to: (step: number) => number) => {
+      setStored((current) => {
+        const target = to(clamp(current, latestCount.current));
+        return Number.isNaN(target) ? current : clamp(target, latestCount.current);
+      });
+    },
+    [latestCount],
+  );
   const next = useCallback(() => {
     move((step) => step + 1);
   }, [move]);

@@ -1,15 +1,5 @@
 import { useSyncExternalStore } from "react";
-
-function subscribe(onChange: () => void): () => void {
-  document.addEventListener("visibilitychange", onChange);
-  return () => {
-    document.removeEventListener("visibilitychange", onChange);
-  };
-}
-
-function getVisible(): boolean {
-  return document.visibilityState === "visible";
-}
+import { isPageVisible, visibilityStore } from "./visibilityStore";
 
 /** A page being rendered is about to be shown, so the server assumes it is visible. */
 function getServerVisible(): boolean {
@@ -22,5 +12,5 @@ function getServerVisible(): boolean {
  * during server rendering and hydration.
  */
 export function usePageVisibility(): boolean {
-  return useSyncExternalStore(subscribe, getVisible, getServerVisible);
+  return useSyncExternalStore(visibilityStore.subscribe, isPageVisible, getServerVisible);
 }

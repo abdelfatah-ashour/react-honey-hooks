@@ -1,5 +1,6 @@
-import { act, renderHook } from "@testing-library/react";
-import { createElement, type RefObject } from "react";
+import { act, render, renderHook } from "@testing-library/react";
+import { createElement, useRef, useState, type RefObject } from "react";
+import { flushSync } from "react-dom";
 import { renderOnServer } from "./testing/renderOnServer";
 import { useFocusWithin } from "./useFocusWithin";
 
@@ -74,6 +75,51 @@ describe("useFocusWithin", () => {
     rerender();
 
     expect(result.current).toBe(true);
+  });
+
+  it("stays true while focus moves inside after another instance unmounts", () => {
+    const rendered: boolean[] = [];
+    function Other({ target }: { target: RefObject<HTMLElement | null> }) {
+      useFocusWithin(target);
+      return null;
+    }
+    // Re-renders while focus is between the two fields, as a draft-saving field does on blur.
+    function Search({ withOther }: { withOther: boolean }) {
+      const ref = useRef<HTMLDivElement>(null);
+      const focused = useFocusWithin(ref);
+      const [, setBlurs] = useState(0);
+      rendered.push(focused);
+      return createElement(
+        "div",
+        { ref },
+        createElement("input", {
+          "aria-label": "first",
+          ref: (input: HTMLInputElement | null) => {
+            // Renders during focusout, while focus is on <body>, as a browser may before focusin.
+            input?.addEventListener("focusout", () => {
+              flushSync(() => {
+                setBlurs((count) => count + 1);
+              });
+            });
+          },
+        }),
+        createElement("input", { "aria-label": "second" }),
+        withOther && createElement(Other, { target: ref }),
+      );
+    }
+    const screen = render(createElement(Search, { withOther: true }));
+    screen.rerender(createElement(Search, { withOther: false }));
+    act(() => {
+      screen.getByLabelText("first").focus();
+    });
+    rendered.length = 0;
+
+    act(() => {
+      screen.getByLabelText("second").focus();
+    });
+
+    expect(rendered.length).toBeGreaterThan(0);
+    expect(rendered).not.toContain(false);
   });
 
   it("stops listening when it unmounts", () => {

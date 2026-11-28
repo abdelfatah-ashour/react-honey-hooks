@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { useLatest } from "./useLatest";
 
 /** The props of a component whose value can be controlled by its parent or kept inside it. */
 export interface ControllableValueProps<T> {
@@ -45,10 +46,7 @@ export function useControllableValue<T>({
   if (controlled && !Object.is(internal, value)) setInternal(() => value);
   const current = controlled ? value : internal;
 
-  const latest = useRef({ controlled, current, onChange });
-  useEffect(() => {
-    latest.current = { controlled, current, onChange };
-  });
+  const latest = useLatest({ controlled, current, onChange });
 
   const [set] = useState(() => (next: T | ((current: T | undefined) => T)) => {
     const resolved =

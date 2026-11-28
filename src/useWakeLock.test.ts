@@ -2,6 +2,7 @@ import { act, renderHook } from "@testing-library/react";
 import { createElement } from "react";
 import { renderOnServer } from "./testing/renderOnServer";
 import { useWakeLock } from "./useWakeLock";
+import { setVisibility } from "./testing/pageState";
 
 /** Stands in for a WakeLockSentinel: `release` fires when it is released, by us or the browser. */
 class FakeSentinel extends EventTarget {
@@ -40,7 +41,7 @@ function installWakeLock() {
 
 /** Hides or shows the tab; the browser releases wake locks when it is hidden. */
 async function setTabVisible(visible: boolean) {
-  vi.spyOn(document, "visibilityState", "get").mockReturnValue(visible ? "visible" : "hidden");
+  setVisibility(visible ? "visible" : "hidden");
   await act(async () => {
     if (!visible) for (const sentinel of sentinels) await sentinel.release();
     document.dispatchEvent(new Event("visibilitychange"));

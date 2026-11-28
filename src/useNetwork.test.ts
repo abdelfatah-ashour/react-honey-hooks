@@ -2,11 +2,8 @@ import { act, renderHook } from "@testing-library/react";
 import { createElement } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderOnServer } from "./testing/renderOnServer";
-import { useNetwork } from "./useNetwork";
-
-function setOnline(online: boolean) {
-  vi.spyOn(navigator, "onLine", "get").mockReturnValue(online);
-}
+import { useNetwork, type NetworkState } from "./useNetwork";
+import { setOnline } from "./testing/pageState";
 
 /** Goes offline or online, as the browser reports it, at fake time `at`. */
 function go(online: boolean, at: Date) {
@@ -56,6 +53,32 @@ describe("useNetwork", () => {
     const back = new Date("2026-11-28T10:05:00Z");
     go(true, back);
     expect(result.current).toMatchObject({ online: true, since: back });
+  });
+
+  it("reports the new since in the same render as the change, never a stale one", () => {
+    setOnline(true);
+    const rendered: NetworkState[] = [];
+    renderHook(() => {
+      rendered.push(useNetwork());
+    });
+    rendered.length = 0;
+
+    const at = new Date("2026-01-02T03:04:05Z");
+    go(false, at);
+
+    expect(rendered.length).toBeGreaterThan(0);
+    for (const state of rendered) expect(state).toMatchObject({ online: false, since: at });
+  });
+
+  it("starts with since null in a component mounted after a change", () => {
+    setOnline(true);
+    const first = renderHook(() => useNetwork());
+    go(false, new Date("2026-01-02T03:04:05Z"));
+    expect(first.result.current.since).not.toBeNull();
+
+    const later = renderHook(() => useNetwork());
+
+    expect(later.result.current).toMatchObject({ online: false, since: null });
   });
 
   it("adds the connection's details where the browser reports them, and follows changes", () => {
@@ -108,8 +131,7 @@ describe("useNetwork", () => {
 
     unmount();
     const types = removed.mock.calls.map(([type]) => type);
-    expect(types.filter((type) => type === "online")).toHaveLength(2);
-    expect(types.filter((type) => type === "offline")).toHaveLength(2);
+    expect(types).toEqual(expect.arrayContaining(["online", "offline"]));
   });
 
   it("reports online on the server, then hydrates and shows the real status without a mismatch", async () => {

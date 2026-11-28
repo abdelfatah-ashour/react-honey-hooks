@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { useLatest } from "./useLatest";
 
 export interface SelectionsOptions<T> {
   /** The items selected at first. */
@@ -51,10 +52,7 @@ export function useSelections<T>(
   const [keys, setKeys] = useState<ReadonlySet<unknown>>(
     () => new Set(defaultSelected.map(getKey)),
   );
-  const latest = useRef({ items, getKey });
-  useEffect(() => {
-    latest.current = { items, getKey };
-  });
+  const latest = useLatest({ items, getKey });
 
   const [actions] = useState(() => {
     const keyOf = (item: T) => latest.current.getKey(item);

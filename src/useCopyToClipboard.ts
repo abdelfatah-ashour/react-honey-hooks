@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { toError } from "./run";
 
 export interface CopyToClipboard {
   /** Copies `text`; resolves `true` on success and `false` (setting `error`) on failure. */
@@ -14,12 +15,6 @@ interface State {
   /** Counts successful copies, so each one restarts the reset timer. */
   copies: number;
   error: Error | null;
-}
-
-/** Browsers reject with a `DOMException` such as `NotAllowedError`; keep it as it is. */
-function toError(reason: unknown): Error {
-  if (reason instanceof Error || reason instanceof DOMException) return reason;
-  return new Error(String(reason));
 }
 
 /**

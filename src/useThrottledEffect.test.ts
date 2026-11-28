@@ -88,6 +88,21 @@ describe("useThrottledEffect", () => {
     expect(effect.mock.calls).toEqual([[1]]);
   });
 
+  it("with an Infinity ms, runs the first change and then no more", () => {
+    const effect = vi.fn();
+    const { rerender } = setup(effect, Infinity);
+
+    rerender({ y: 1 });
+    rerender({ y: 2 });
+    act(() => {
+      vi.advanceTimersByTime(60 * 60 * 1000);
+    });
+    rerender({ y: 3 });
+
+    expect(effect.mock.calls).toEqual([[1]]);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
   it("runs on every change with no delay when ms is 0, negative or NaN", () => {
     for (const ms of [0, -1, Number.NaN]) {
       const effect = vi.fn();

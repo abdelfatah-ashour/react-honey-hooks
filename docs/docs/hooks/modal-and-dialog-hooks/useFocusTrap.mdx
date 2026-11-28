@@ -30,6 +30,8 @@ users can't Tab out of an open modal into the page behind it.
   button that opened the dialog, unless `restoreFocus` is false.
 - With a dialog open over another, only the newest trap acts; closing it hands focus back to
   the one below.
+- It follows the ref after a render, so it traps a dialog that mounts after `active` turns
+  true, or a new element the ref moves to.
 
 Close the dialog on Escape with [`useHotkey`](/docs/hooks/useHotkey), and pair it with
 [`useScrollLock`](/docs/hooks/useScrollLock). A native `<dialog>` opened with `showModal()` traps focus

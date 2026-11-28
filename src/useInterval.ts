@@ -1,4 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
+import { repeatDelay } from "./delay";
+import { useLatest } from "./useLatest";
 
 /**
  * Calls `callback` every `delayMs` milliseconds. Pass `null` to pause; any delay that is not a
@@ -7,18 +9,16 @@ import { useEffect, useRef } from "react";
  * called without restarting it, so it does not need to be memoised.
  */
 export function useInterval(callback: () => void, delayMs: number | null): void {
-  const latest = useRef(callback);
-  useEffect(() => {
-    latest.current = callback;
-  });
+  const latest = useLatest(callback);
 
   useEffect(() => {
-    if (delayMs === null || !(delayMs > 0 && Number.isFinite(delayMs))) return;
+    const delay = repeatDelay(delayMs);
+    if (delay === null) return;
     const id = setInterval(() => {
       latest.current();
-    }, delayMs);
+    }, delay);
     return () => {
       clearInterval(id);
     };
-  }, [delayMs]);
+  }, [delayMs, latest]);
 }

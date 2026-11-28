@@ -1,4 +1,6 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { type RefObject } from "react";
+import { useLatest } from "./useLatest";
+import { useRefTarget } from "./useRefTarget";
 
 export interface EventListenerHookOptions {
   /** Set to `false` to stop listening. Defaults to `true`. */
@@ -13,15 +15,6 @@ export interface EventListenerHookOptions {
 
 /** Where to listen: `window` (the default), `document`, or the element held by a ref. */
 export type EventListenerTarget = Window | Document | RefObject<HTMLElement | null>;
-
-interface Attached {
-  node: EventTarget;
-  type: string;
-  capture: boolean;
-  passive: boolean | undefined;
-  once: boolean;
-  listener: (event: Event) => void;
-}
 
 function resolve(target: EventListenerTarget | undefined): EventTarget | null {
   if (target === undefined) return window;
@@ -56,51 +49,24 @@ export function useEventListener(
   options: EventListenerHookOptions & { target?: EventListenerTarget } = {},
 ): void {
   const { target, enabled = true, capture = false, passive, once = false } = options;
-  const latest = useRef(handler);
-  const attached = useRef<Attached | null>(null);
+  const latest = useLatest(handler);
 
-  useEffect(() => {
-    latest.current = handler;
-  });
-
-  // Runs after every render because a ref's element can change without anything else changing.
-  useEffect(() => {
-    const node = enabled ? resolve(target) : null;
-    const current = attached.current;
-    if (
-      current?.node === node &&
-      current.type === type &&
-      current.capture === capture &&
-      current.passive === passive &&
-      current.once === once
-    ) {
-      return;
-    }
-    detach(attached);
-    if (!node) return;
-    const listener = (event: Event) => {
-      latest.current(event);
-    };
-    // Leave `passive` out when unset so the browser keeps its default for the event type.
-    node.addEventListener(type, listener, {
-      capture,
-      once,
-      ...(passive === undefined ? {} : { passive }),
-    });
-    attached.current = { node, type, capture, passive, once, listener };
-  });
-
-  useEffect(
-    () => () => {
-      detach(attached);
+  useRefTarget(
+    () => (enabled ? resolve(target) : null),
+    [type, capture, passive, once],
+    (node) => {
+      const listener = (event: Event) => {
+        latest.current(event);
+      };
+      // Leave `passive` out when unset so the browser keeps its default for the event type.
+      node.addEventListener(type, listener, {
+        capture,
+        once,
+        ...(passive === undefined ? {} : { passive }),
+      });
+      return () => {
+        node.removeEventListener(type, listener, { capture });
+      };
     },
-    [],
   );
-}
-
-function detach(attached: RefObject<Attached | null>): void {
-  const current = attached.current;
-  if (!current) return;
-  current.node.removeEventListener(current.type, current.listener, { capture: current.capture });
-  attached.current = null;
 }

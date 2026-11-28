@@ -1,4 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { repeatDelay } from "./delay";
+import { isPageVisible, visibilityStore } from "./visibilityStore";
+import { createRuns, toError } from "./run";
+import { useLatest } from "./useLatest";
 
 export type AsyncStatus = "idle" | "pending" | "success" | "error";
 
@@ -43,10 +47,6 @@ interface State<R> extends AsyncState<R> {
   settled: AsyncStatus;
 }
 
-function toError(thrown: unknown): Error {
-  return thrown instanceof Error ? thrown : new Error(String(thrown));
-}
-
 /** Waits `ms`, or rejects as soon as `signal` aborts. */
 function wait(ms: number, signal: AbortSignal): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -89,33 +89,31 @@ export function useAsync<A extends unknown[], R>(
     data: undefined,
     error: undefined,
   });
-  /** The controller of the call in progress; a call's result only counts while it is this one. */
-  const current = useRef<AbortController | null>(null);
-  const latest = useRef(fn);
-  const latestOptions = useRef(options);
-
-  useEffect(() => {
-    latest.current = fn;
-    latestOptions.current = options;
-  });
+  /** The calls so far; only the latest one's result counts. */
+  const [runs] = useState(createRuns);
+  const latest = useLatest(fn);
+  const latestOptions = useLatest(options);
 
   /** Calls `fn`, retrying failures as `retry` says, until it succeeds or gives up. */
-  const attempt = useCallback(async (signal: AbortSignal, args: A): Promise<R> => {
-    for (let retries = 0; ; retries++) {
-      try {
-        // Inside the try, so a function that throws instead of rejecting is caught too.
-        return await latest.current(signal, ...args);
-      } catch (thrown) {
-        const { retry } = latestOptions.current;
-        if (!retry || signal.aborted) throw thrown;
-        const { count = 3, delayMs = 1000, shouldRetry } = retry;
-        if (retries >= count || (shouldRetry && !shouldRetry(toError(thrown), retries))) {
-          throw thrown;
+  const attempt = useCallback(
+    async (signal: AbortSignal, args: A): Promise<R> => {
+      for (let retries = 0; ; retries++) {
+        try {
+          // Inside the try, so a function that throws instead of rejecting is caught too.
+          return await latest.current(signal, ...args);
+        } catch (thrown) {
+          const { retry } = latestOptions.current;
+          if (!retry || signal.aborted) throw thrown;
+          const { count = 3, delayMs = 1000, shouldRetry } = retry;
+          if (retries >= count || (shouldRetry && !shouldRetry(toError(thrown), retries))) {
+            throw thrown;
+          }
+          await wait(delayMs * 2 ** retries, signal);
         }
-        await wait(delayMs * 2 ** retries, signal);
       }
-    }
-  }, []);
+    },
+    [latest, latestOptions],
+  );
 
   /** Cancels the poll that is waiting (for its timer, or for the tab to be shown), if any. */
   const cancelPoll = useRef<(() => void) | undefined>(undefined);
@@ -127,69 +125,61 @@ export function useAsync<A extends unknown[], R>(
   const run = useCallback(
     async function start(...args: A): Promise<R | undefined> {
       stopPolling();
-      current.current?.abort();
-      const controller = new AbortController();
-      current.current = controller;
+      const call = runs.start();
       setState((previous) => ({ ...previous, status: "pending" }));
       /** Schedules the next poll, if polling, once this call has settled. */
       const pollAgain = () => {
         const { pollMs, pollWhenHidden = false } = latestOptions.current;
-        if (pollMs === undefined || !(pollMs > 0 && Number.isFinite(pollMs))) return;
+        const delay = repeatDelay(pollMs);
+        if (delay === null) return;
         const id = setTimeout(() => {
-          if (pollWhenHidden || !document.hidden) {
+          if (pollWhenHidden || isPageVisible()) {
             cancelPoll.current = undefined;
             void start(...args);
             return;
           }
           // Hidden: poll as soon as the tab is shown again.
-          const onVisible = () => {
-            if (document.hidden) return;
+          cancelPoll.current = visibilityStore.subscribe(() => {
+            if (!isPageVisible()) return;
             stopPolling();
             void start(...args);
-          };
-          document.addEventListener("visibilitychange", onVisible);
-          cancelPoll.current = () => {
-            document.removeEventListener("visibilitychange", onVisible);
-          };
-        }, pollMs);
+          });
+        }, delay);
         cancelPoll.current = () => {
           clearTimeout(id);
         };
       };
       try {
-        const data = await attempt(controller.signal, args);
-        if (current.current !== controller) return undefined;
+        const data = await attempt(call.signal, args);
+        if (!call.isLatest()) return undefined;
         setState({ status: "success", settled: "success", data, error: undefined });
         pollAgain();
         return data;
       } catch (thrown) {
-        if (current.current !== controller) return undefined;
+        if (!call.isLatest()) return undefined;
         const error = toError(thrown);
         setState((previous) => ({ ...previous, status: "error", settled: "error", error }));
         pollAgain();
         return undefined;
       } finally {
-        if (current.current === controller) current.current = null;
+        call.finish();
       }
     },
-    [attempt],
+    [attempt, runs, latestOptions],
   );
 
   const cancel = useCallback(() => {
     stopPolling();
-    if (!current.current) return;
-    current.current.abort();
-    current.current = null;
+    if (!runs.abort()) return;
     setState((previous) => ({ ...previous, status: previous.settled }));
-  }, []);
+  }, [runs]);
 
   useEffect(
     () => () => {
       stopPolling();
-      current.current?.abort();
-      current.current = null;
+      runs.abort();
     },
-    [],
+    [runs],
   );
 
   return { status: state.status, data: state.data, error: state.error, run, cancel };

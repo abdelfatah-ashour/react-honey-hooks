@@ -1,4 +1,5 @@
 import { type DependencyList, useEffect } from "react";
+import { attempt } from "./run";
 
 /** Whether `error` comes from cancelling the run, which is expected rather than a failure. */
 function isAbort(error: unknown, signal: AbortSignal): boolean {
@@ -35,10 +36,8 @@ export function useAsyncEffect(
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
-    // Run inside a promise, so an effect that throws before returning one is reported the same.
-    new Promise((resolve) => {
-      resolve(effect(signal));
-    }).catch((error: unknown) => {
+    // An effect that throws before returning a promise is reported the same.
+    attempt(() => effect(signal)).catch((error: unknown) => {
       if (!isAbort(error, signal)) report(error);
     });
     return () => {

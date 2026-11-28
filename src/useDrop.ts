@@ -1,4 +1,4 @@
-import { type RefObject, useRef, useState } from "react";
+import { type RefObject, useEffect, useRef, useState } from "react";
 import { useEventListener } from "./useEventListener";
 
 /**
@@ -12,6 +12,8 @@ export interface DropOptions {
   onUri?: ((uri: string, event: DragEvent) => void) | undefined;
   /** Called with dropped text, such as a selection dragged from a page. */
   onText?: ((text: string, event: DragEvent) => void) | undefined;
+  /** Set to `false` to stop handling drags and drops. Defaults to `true`. */
+  enabled?: boolean | undefined;
 }
 
 export interface Drop {
@@ -71,8 +73,8 @@ function handles(event: DragEvent, options: DropOptions): boolean {
  * `onUri` with the first URL of a link, otherwise `onText`. Other drags are ignored, left to the
  * browser. Moving across the element's children doesn't make `isOver` flicker, and a handled
  * drop isn't opened by the browser. The latest callbacks are always used; listeners follow the
- * ref to a new element and are removed on unmount. For files filtered by type, use
- * `useFileDrop`.
+ * ref to a new element and are removed on unmount or while `enabled` is false, and disabling it
+ * ends any drag in progress. For files filtered by type, use `useFileDrop`.
  */
 export function useDrop(ref: RefObject<HTMLElement | null>, options: DropOptions): Drop {
   const [isOver, setIsOver] = useState(false);
@@ -81,6 +83,13 @@ export function useDrop(ref: RefObject<HTMLElement | null>, options: DropOptions
    * counting keeps `isOver` from flickering.
    */
   const depth = useRef(0);
+  const enabled = options.enabled ?? true;
+
+  // Disabling ends any drag in progress, so re-enabling doesn't bring back a stale isOver.
+  if (!enabled && isOver) setIsOver(false);
+  useEffect(() => {
+    if (!enabled) depth.current = 0;
+  }, [enabled]);
 
   useEventListener(
     "dragenter",
@@ -89,7 +98,7 @@ export function useDrop(ref: RefObject<HTMLElement | null>, options: DropOptions
       depth.current++;
       setIsOver(true);
     },
-    { target: ref },
+    { target: ref, enabled },
   );
   useEventListener(
     "dragleave",
@@ -98,7 +107,7 @@ export function useDrop(ref: RefObject<HTMLElement | null>, options: DropOptions
       depth.current = Math.max(depth.current - 1, 0);
       if (depth.current === 0) setIsOver(false);
     },
-    { target: ref },
+    { target: ref, enabled },
   );
   useEventListener(
     "dragover",
@@ -106,7 +115,7 @@ export function useDrop(ref: RefObject<HTMLElement | null>, options: DropOptions
       // Cancelling dragover is what allows a drop here.
       if (handles(event, options)) event.preventDefault();
     },
-    { target: ref },
+    { target: ref, enabled },
   );
   useEventListener(
     "drop",
@@ -118,7 +127,7 @@ export function useDrop(ref: RefObject<HTMLElement | null>, options: DropOptions
       setIsOver(false);
       deliver(event, options);
     },
-    { target: ref },
+    { target: ref, enabled },
   );
   return { isOver };
 }

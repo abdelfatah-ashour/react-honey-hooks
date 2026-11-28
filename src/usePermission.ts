@@ -1,19 +1,12 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
+import { useSupported } from "./useSupported";
+import { attempt } from "./run";
 
 /** A permission's state, `"pending"` while the browser is asked, or `"unsupported"`. */
 export type PermissionValue = PermissionState | "pending" | "unsupported";
 
-function subscribeToNothing(): () => void {
-  return () => undefined;
-}
-
 function isSupported(): boolean {
   return typeof navigator !== "undefined" && "permissions" in navigator;
-}
-
-/** Assume support on the server, so it renders "pending" like a supporting browser's first render. */
-function isSupportedOnServer(): boolean {
-  return true;
 }
 
 /**
@@ -29,7 +22,7 @@ export function usePermission(
 ): PermissionValue {
   // Keyed by name, so after `name` changes the old answer reads as "pending".
   const [answered, setAnswered] = useState<{ name: string; value: PermissionValue } | null>(null);
-  const supported = useSyncExternalStore(subscribeToNothing, isSupported, isSupportedOnServer);
+  const supported = useSupported(isSupported);
 
   useEffect(() => {
     if (!supported) return;
@@ -41,10 +34,8 @@ export function usePermission(
     const onChange = () => {
       if (status) setValue(status.state);
     };
-    // Wrapped, so a query that throws instead of rejecting is handled the same way.
-    new Promise<PermissionStatus>((resolve) => {
-      resolve(navigator.permissions.query({ name } as PermissionDescriptor));
-    }).then(
+    // A query that throws instead of rejecting is handled the same way.
+    attempt(() => navigator.permissions.query({ name } as PermissionDescriptor)).then(
       (answer) => {
         if (!current) return;
         status = answer;

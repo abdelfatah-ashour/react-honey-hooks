@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useLatest } from "./useLatest";
 
 // Plain literals, not products such as `60 * SECOND`: bundlers can't prove a product is free of
 // side effects, so they would keep it in apps that never import this hook.
@@ -58,16 +59,13 @@ export function useCountdown(
 
   const isExpired = state.remaining === 0;
 
-  const onExpireRef = useRef(onExpire);
-  useEffect(() => {
-    onExpireRef.current = onExpire;
-  });
+  const onExpireRef = useLatest(onExpire);
 
   const wasExpired = useRef(isExpired);
   useEffect(() => {
     if (isExpired && !wasExpired.current) onExpireRef.current?.();
     wasExpired.current = isExpired;
-  }, [isExpired]);
+  }, [isExpired, onExpireRef]);
 
   useEffect(() => {
     if (isExpired) return;

@@ -1,9 +1,32 @@
-import { renderHook } from "@testing-library/react";
-import { createElement, useRef, type RefObject } from "react";
+import { render, renderHook } from "@testing-library/react";
+import { createElement, useEffect, useRef, type RefObject } from "react";
 import { renderOnServer } from "./testing/renderOnServer";
 import { useEventListener } from "./useEventListener";
 
 describe("useEventListener", () => {
+  it("calls the latest handler for an event a child's effect fires after a re-render", () => {
+    const calls: string[] = [];
+    // Child effects run before the parent's, so this fires before the parent's effects.
+    function Child({ label }: { label: string }) {
+      useEffect(() => {
+        window.dispatchEvent(new Event("resize"));
+      }, [label]);
+      return null;
+    }
+    function Parent({ label }: { label: string }) {
+      useEventListener("resize", () => {
+        calls.push(label);
+      });
+      return createElement(Child, { label });
+    }
+    const { rerender } = render(createElement(Parent, { label: "first" }));
+    calls.length = 0;
+
+    rerender(createElement(Parent, { label: "second" }));
+
+    expect(calls).toEqual(["second"]);
+  });
+
   it("listens on window by default and passes the event to the handler", () => {
     const onResize = vi.fn();
     renderHook(() => {
