@@ -2045,6 +2045,7 @@ interface DropOptions {
   onFiles?: ((files: File[], event: DragEvent) => void) | undefined;
   onUri?: ((uri: string, event: DragEvent) => void) | undefined;
   onText?: ((text: string, event: DragEvent) => void) | undefined;
+  enabled?: boolean | undefined; // default true
 }
 
 interface Drop {
@@ -2058,7 +2059,8 @@ handled, and each drop goes to one callback: `onFiles` if it carries files, othe
 with the first URL of a link, otherwise `onText`. Other drags are ignored and left to the
 browser. Moving across the element's children doesn't make `isOver` flicker, and a handled drop
 isn't opened by the browser. The latest callbacks are always used; listeners follow the ref to a
-new element and are removed on unmount. To accept only some file types, use
+new element and are removed on unmount or while `enabled` is false. Disabling it ends any drag
+in progress. To accept only some file types, use
 [`useFileDrop`](#usefiledrop).
 
 ```tsx

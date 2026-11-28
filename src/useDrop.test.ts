@@ -141,6 +141,38 @@ describe("useDrop", () => {
     expect(onUri).toHaveBeenCalledOnce();
   });
 
+  it("handles nothing while enabled is false, and disabling clears isOver", () => {
+    const onText = vi.fn();
+    const { result, rerender } = renderHook(
+      ({ enabled }) => useDrop(refTo(zone), { onText, enabled }),
+      { initialProps: { enabled: true } },
+    );
+    drag("dragenter", zone, TEXT);
+
+    rerender({ enabled: false });
+    expect(result.current.isOver).toBe(false);
+
+    expect(drag("dragover", zone, TEXT).defaultPrevented).toBe(false);
+    expect(drag("drop", zone, TEXT).defaultPrevented).toBe(false);
+    expect(onText).not.toHaveBeenCalled();
+  });
+
+  it("starts a new drag from scratch after being disabled mid-drag and enabled again", () => {
+    const { result, rerender } = renderHook(
+      ({ enabled }) => useDrop(refTo(zone), { onText: () => undefined, enabled }),
+      { initialProps: { enabled: true } },
+    );
+    drag("dragenter", zone, TEXT);
+    rerender({ enabled: false });
+    rerender({ enabled: true });
+
+    drag("dragenter", zone, TEXT);
+    expect(result.current.isOver).toBe(true);
+    drag("dragleave", zone, TEXT);
+
+    expect(result.current.isOver).toBe(false);
+  });
+
   it("stops handling drops when it unmounts", () => {
     const onText = vi.fn();
     const { unmount } = renderHook(() => useDrop(refTo(zone), { onText }));

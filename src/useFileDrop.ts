@@ -1,10 +1,5 @@
-import { useEffect, useRef, useState, type RefObject } from "react";
-import { useEventListener } from "./useEventListener";
-
-/** Whether the drag carries files, rather than text or a link. */
-function hasFiles(event: DragEvent): boolean {
-  return [...(event.dataTransfer?.types ?? [])].includes("Files");
-}
+import { type RefObject } from "react";
+import { useDrop } from "./useDrop";
 
 export interface FileDropOptions {
   /**
@@ -63,59 +58,12 @@ export function useFileDrop(
   onDrop: (accepted: File[], rejected: File[]) => void,
   options: FileDropOptions = {},
 ): FileDrop {
-  const [isOver, setIsOver] = useState(false);
-  /**
-   * Entered minus left: moving onto a child fires its dragenter before the zone's dragleave, so
-   * counting keeps `isOver` from flickering.
-   */
-  const depth = useRef(0);
-  const enabled = options.enabled ?? true;
-
-  // Disabling ends any drag in progress, so re-enabling doesn't bring back a stale isOver.
-  if (!enabled && isOver) setIsOver(false);
-  useEffect(() => {
-    if (!enabled) depth.current = 0;
-  }, [enabled]);
-
-  useEventListener(
-    "dragenter",
-    (event) => {
-      if (!hasFiles(event)) return;
-      depth.current++;
-      setIsOver(true);
-    },
-    { target: ref, enabled },
-  );
-  useEventListener(
-    "dragleave",
-    (event) => {
-      if (!hasFiles(event)) return;
-      depth.current = Math.max(depth.current - 1, 0);
-      if (depth.current === 0) setIsOver(false);
-    },
-    { target: ref, enabled },
-  );
-  useEventListener(
-    "dragover",
-    (event) => {
-      // Cancelling dragover is what allows a drop here.
-      if (hasFiles(event)) event.preventDefault();
-    },
-    { target: ref, enabled },
-  );
-  useEventListener(
-    "drop",
-    (event) => {
-      if (!hasFiles(event)) return;
-      // Stops the browser opening the file in place of the page.
-      event.preventDefault();
-      depth.current = 0;
-      setIsOver(false);
-      const { accepted, rejected } = sort([...(event.dataTransfer?.files ?? [])], options);
+  // `useDrop` with only `onFiles` handles drags that carry files and ignores the rest.
+  return useDrop(ref, {
+    enabled: options.enabled,
+    onFiles(files) {
+      const { accepted, rejected } = sort(files, options);
       onDrop(accepted, rejected);
     },
-    { target: ref, enabled },
-  );
-
-  return { isOver };
+  });
 }
