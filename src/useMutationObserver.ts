@@ -1,5 +1,6 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { type RefObject } from "react";
 import { useRefTarget } from "./useRefTarget";
+import { useLatest } from "./useLatest";
 
 const DEFAULT_OPTIONS: MutationObserverInit = { childList: true, subtree: true };
 
@@ -16,11 +17,7 @@ export function useMutationObserver(
   callback: MutationCallback,
   options: MutationObserverInit = DEFAULT_OPTIONS,
 ): void {
-  const latest = useRef(callback);
-
-  useEffect(() => {
-    latest.current = callback;
-  });
+  const latest = useLatest(callback);
 
   // Options are compared by value, so a new object with the same options doesn't re-observe.
   useRefTarget(

@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
+import { useCallback, useMemo, useReducer } from "react";
+import { useLatest } from "./useLatest";
 
 /** Sets a new value, or the result of calling it with the current value. */
 export type SetUndoState<T> = (value: T | ((previous: T) => T)) => void;
@@ -75,14 +76,14 @@ export function useUndoState<T>(
     present: value instanceof Function ? value() : value,
     future: [],
   }));
-  const latestLimit = useRef(limit);
-  useEffect(() => {
-    latestLimit.current = limit;
-  });
+  const latestLimit = useLatest(limit);
 
-  const set = useCallback<SetUndoState<T>>((next) => {
-    dispatch({ type: "set", next, limit: latestLimit.current });
-  }, []);
+  const set = useCallback<SetUndoState<T>>(
+    (next) => {
+      dispatch({ type: "set", next, limit: latestLimit.current });
+    },
+    [latestLimit],
+  );
   const undo = useCallback(() => {
     dispatch({ type: "undo" });
   }, []);

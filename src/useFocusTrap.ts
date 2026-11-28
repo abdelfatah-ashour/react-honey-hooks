@@ -1,5 +1,6 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { type RefObject } from "react";
 import { useRefTarget } from "./useRefTarget";
+import { useLatest } from "./useLatest";
 
 const FOCUSABLE =
   'a[href], area[href], button, input:not([type="hidden"]), select, textarea, iframe, audio[controls], video[controls], [contenteditable]:not([contenteditable="false"]), [tabindex]';
@@ -52,10 +53,7 @@ export function useFocusTrap(
   active = true,
   { restoreFocus = true }: FocusTrapOptions = {},
 ): void {
-  const restore = useRef(restoreFocus);
-  useEffect(() => {
-    restore.current = restoreFocus;
-  });
+  const restore = useLatest(restoreFocus);
 
   useRefTarget(
     () => (active ? ref.current : null),

@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { createPageStore } from "./pageStore";
+import { useLatest } from "./useLatest";
 
 /** The attributes a cookie is written with. */
 export interface CookieOptions {
@@ -117,10 +118,7 @@ export function useCookieState(
     getServerCookie,
   );
 
-  const latest = useRef({ name, defaultValue, cookieOptions });
-  useEffect(() => {
-    latest.current = { name, defaultValue, cookieOptions };
-  });
+  const latest = useLatest({ name, defaultValue, cookieOptions });
   const [set] = useState(() => {
     const setCookie: SetCookieState = (next, options) => {
       const { name, defaultValue, cookieOptions } = latest.current;

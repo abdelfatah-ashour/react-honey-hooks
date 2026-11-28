@@ -1,4 +1,5 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, type RefObject } from "react";
+import { useLatest } from "./useLatest";
 
 export type ClickOutsideEvent = MouseEvent | TouchEvent;
 
@@ -34,11 +35,7 @@ export function useClickOutside(
   handler: (event: ClickOutsideEvent) => void,
   { enabled = true }: ClickOutsideOptions = {},
 ): void {
-  const latest = useRef({ refs, handler });
-
-  useEffect(() => {
-    latest.current = { refs, handler };
-  });
+  const latest = useLatest({ refs, handler });
 
   useEffect(() => {
     if (!enabled) return;
@@ -50,5 +47,5 @@ export function useClickOutside(
     return () => {
       for (const type of EVENTS) document.removeEventListener(type, listener);
     };
-  }, [enabled]);
+  }, [enabled, latest]);
 }

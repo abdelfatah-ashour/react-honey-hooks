@@ -1,4 +1,5 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { type RefObject } from "react";
+import { useLatest } from "./useLatest";
 import { useRefTarget } from "./useRefTarget";
 
 export interface EventListenerHookOptions {
@@ -48,11 +49,7 @@ export function useEventListener(
   options: EventListenerHookOptions & { target?: EventListenerTarget } = {},
 ): void {
   const { target, enabled = true, capture = false, passive, once = false } = options;
-  const latest = useRef(handler);
-
-  useEffect(() => {
-    latest.current = handler;
-  });
+  const latest = useLatest(handler);
 
   useRefTarget(
     () => (enabled ? resolve(target) : null),

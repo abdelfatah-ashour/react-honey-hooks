@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { useCallback, useMemo, useSyncExternalStore } from "react";
 import { createPageStore } from "./pageStore";
+import { useLatest } from "./useLatest";
 
 /** Stores `value`, or the result of calling it with the current value. */
 export type SetStoredValue<T> = (value: T | ((previous: T) => T)) => void;
@@ -86,10 +87,7 @@ export function useStoredValue<T>(
   const parsed = useMemo(() => parse(raw), [raw]);
   const value = orFallback(parsed, initialValue);
 
-  const initialRef = useRef(initialValue);
-  useEffect(() => {
-    initialRef.current = initialValue;
-  });
+  const initialRef = useLatest(initialValue);
 
   const set = useCallback<SetStoredValue<T>>(
     (next) => {
@@ -99,7 +97,7 @@ export function useStoredValue<T>(
           : next;
       store.write(key, JSON.stringify(resolved));
     },
-    [store, key],
+    [store, key, initialRef],
   );
 
   const remove = useCallback(() => {

@@ -1,6 +1,7 @@
 import { useEffect, useRef, type RefObject } from "react";
 import { useEventListener } from "./useEventListener";
 import { oneShotDelay } from "./delay";
+import { useLatest } from "./useLatest";
 
 export interface LongPressOptions {
   /** How long the pointer must be held down, in milliseconds. Defaults to 500. */
@@ -57,11 +58,7 @@ export function useLongPress(
 ): void {
   const press = useRef<Press | null>(null);
   const stopSuppressing = useRef<(() => void) | null>(null);
-  const latest = useRef(handler);
-
-  useEffect(() => {
-    latest.current = handler;
-  });
+  const latest = useLatest(handler);
 
   const cancel = () => {
     if (press.current) clearTimeout(press.current.timer);

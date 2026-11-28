@@ -1,5 +1,5 @@
-import { fireEvent, renderHook } from "@testing-library/react";
-import { createElement } from "react";
+import { fireEvent, render, renderHook } from "@testing-library/react";
+import { createElement, useEffect } from "react";
 import { renderOnServer } from "./testing/renderOnServer";
 import { useClickOutside, type ClickOutsideRefs } from "./useClickOutside";
 
@@ -31,6 +31,30 @@ describe("useClickOutside", () => {
     fireEvent.mouseDown(outside);
     expect(handler).toHaveBeenCalledTimes(1);
     expect(handler).toHaveBeenCalledWith(expect.objectContaining({ type: "mousedown" }));
+  });
+
+  it("calls the latest handler for a click a child's effect makes after a re-render", () => {
+    const { outside, ref } = setupDom();
+    const calls: string[] = [];
+    // Child effects run before the parent's, so this clicks before the parent's effects.
+    function Child({ label }: { label: string }) {
+      useEffect(() => {
+        fireEvent.mouseDown(outside);
+      }, [label]);
+      return null;
+    }
+    function Parent({ label }: { label: string }) {
+      useClickOutside(ref, () => {
+        calls.push(label);
+      });
+      return createElement(Child, { label });
+    }
+    const { rerender } = render(createElement(Parent, { label: "first" }));
+    calls.length = 0;
+
+    rerender(createElement(Parent, { label: "second" }));
+
+    expect(calls).toEqual(["second"]);
   });
 
   it("calls the handler for a touch outside the element, not inside it", () => {

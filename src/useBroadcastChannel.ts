@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useLatest } from "./useLatest";
 
 /**
  * Sends and receives messages on the `BroadcastChannel` called `name`, which links every tab,
@@ -13,12 +14,8 @@ export function useBroadcastChannel<T>(
   name: string,
   onMessage?: (message: T) => void,
 ): (message: T) => void {
-  const latest = useRef(onMessage);
+  const latest = useLatest(onMessage);
   const channel = useRef<BroadcastChannel | null>(null);
-
-  useEffect(() => {
-    latest.current = onMessage;
-  });
 
   useEffect(() => {
     if (typeof BroadcastChannel === "undefined") return;
@@ -31,7 +28,7 @@ export function useBroadcastChannel<T>(
       opened.close();
       if (channel.current === opened) channel.current = null;
     };
-  }, [name]);
+  }, [name, latest]);
 
   const [post] = useState(() => (message: T) => {
     channel.current?.postMessage(message);

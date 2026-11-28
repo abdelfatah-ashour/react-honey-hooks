@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { useLatest } from "./useLatest";
 
 export interface CounterOptions {
   /** The lowest the count can go. No limit unless given. */
@@ -43,10 +44,7 @@ export function useCounter(
   { min, max }: CounterOptions = {},
 ): readonly [number, CounterActions] {
   const [stored, setStored] = useState(() => (Number.isNaN(initial) ? 0 : initial));
-  const limits = useRef({ min, max });
-  useEffect(() => {
-    limits.current = { min, max };
-  });
+  const limits = useLatest({ min, max });
 
   const [actions] = useState<CounterActions>(() => {
     const update = (to: (current: number) => number) => {

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { repeatDelay } from "./delay";
 import { isPageVisible, visibilityStore } from "./visibilityStore";
 import { createRuns, toError } from "./run";
+import { useLatest } from "./useLatest";
 
 export type AsyncStatus = "idle" | "pending" | "success" | "error";
 
@@ -90,31 +91,29 @@ export function useAsync<A extends unknown[], R>(
   });
   /** The calls so far; only the latest one's result counts. */
   const [runs] = useState(createRuns);
-  const latest = useRef(fn);
-  const latestOptions = useRef(options);
-
-  useEffect(() => {
-    latest.current = fn;
-    latestOptions.current = options;
-  });
+  const latest = useLatest(fn);
+  const latestOptions = useLatest(options);
 
   /** Calls `fn`, retrying failures as `retry` says, until it succeeds or gives up. */
-  const attempt = useCallback(async (signal: AbortSignal, args: A): Promise<R> => {
-    for (let retries = 0; ; retries++) {
-      try {
-        // Inside the try, so a function that throws instead of rejecting is caught too.
-        return await latest.current(signal, ...args);
-      } catch (thrown) {
-        const { retry } = latestOptions.current;
-        if (!retry || signal.aborted) throw thrown;
-        const { count = 3, delayMs = 1000, shouldRetry } = retry;
-        if (retries >= count || (shouldRetry && !shouldRetry(toError(thrown), retries))) {
-          throw thrown;
+  const attempt = useCallback(
+    async (signal: AbortSignal, args: A): Promise<R> => {
+      for (let retries = 0; ; retries++) {
+        try {
+          // Inside the try, so a function that throws instead of rejecting is caught too.
+          return await latest.current(signal, ...args);
+        } catch (thrown) {
+          const { retry } = latestOptions.current;
+          if (!retry || signal.aborted) throw thrown;
+          const { count = 3, delayMs = 1000, shouldRetry } = retry;
+          if (retries >= count || (shouldRetry && !shouldRetry(toError(thrown), retries))) {
+            throw thrown;
+          }
+          await wait(delayMs * 2 ** retries, signal);
         }
-        await wait(delayMs * 2 ** retries, signal);
       }
-    }
-  }, []);
+    },
+    [latest, latestOptions],
+  );
 
   /** Cancels the poll that is waiting (for its timer, or for the tab to be shown), if any. */
   const cancelPoll = useRef<(() => void) | undefined>(undefined);
@@ -166,7 +165,7 @@ export function useAsync<A extends unknown[], R>(
         call.finish();
       }
     },
-    [attempt, runs],
+    [attempt, runs, latestOptions],
   );
 
   const cancel = useCallback(() => {
