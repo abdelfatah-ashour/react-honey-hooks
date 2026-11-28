@@ -1,6 +1,7 @@
-import { type DependencyList, type RefObject, useEffect, useRef, useState } from "react";
+import { type DependencyList, type RefObject, useEffect, useState } from "react";
 import { useLatest } from "./useLatest";
 import { useRefTarget } from "./useRefTarget";
+import { attempt, createRuns, toError } from "./run";
 
 /** One page of results, and the cursor for the page after it (`undefined` on the last page). */
 export interface Page<T, C> {
@@ -71,25 +72,19 @@ export function useInfiniteScroll<T, C>(
   });
   const latestLoad = useLatest(loadPage);
   const latestState = useLatest(state);
-  const inFlight = useRef<AbortController | null>(null);
+  const [runs] = useState(createRuns);
 
   const [load] = useState(() => (first: boolean) => {
-    inFlight.current?.abort();
-    const controller = new AbortController();
-    inFlight.current = controller;
+    const run = runs.start();
     const cursor = first ? undefined : latestState.current.cursor;
     setState((previous) => ({
       ...previous,
       items: first ? [] : previous.items,
       status: first ? "loading" : "loadingMore",
     }));
-    // Inside a promise, so a loadPage that throws instead of rejecting is handled the same.
-    new Promise<Page<T, C>>((resolve) => {
-      resolve(latestLoad.current(cursor, controller.signal));
-    }).then(
+    attempt(() => latestLoad.current(cursor, run.signal)).then(
       (page) => {
-        if (inFlight.current !== controller) return;
-        inFlight.current = null;
+        if (!run.finish()) return;
         setState((previous) => ({
           items: [...previous.items, ...page.items],
           cursor: page.next,
@@ -99,9 +94,8 @@ export function useInfiniteScroll<T, C>(
         }));
       },
       (thrown: unknown) => {
-        if (inFlight.current !== controller) return;
-        inFlight.current = null;
-        const error = thrown instanceof Error ? thrown : new Error(String(thrown));
+        if (!run.finish()) return;
+        const error = toError(thrown);
         // The cursor stays at the page that failed, so loadMore tries it again.
         setState((previous) => ({ ...previous, status: "error", error }));
       },
@@ -111,14 +105,13 @@ export function useInfiniteScroll<T, C>(
   useEffect(() => {
     load(true);
     return () => {
-      inFlight.current?.abort();
-      inFlight.current = null;
+      runs.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- reloads when the caller's deps change.
   }, deps);
 
   const [loadMore] = useState(() => () => {
-    if (inFlight.current || !latestState.current.hasMore) return;
+    if (runs.busy() || !latestState.current.hasMore) return;
     load(false);
   });
 

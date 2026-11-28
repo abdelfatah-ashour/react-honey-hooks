@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSupported } from "./useSupported";
+import { attempt } from "./run";
 
 /** A permission's state, `"pending"` while the browser is asked, or `"unsupported"`. */
 export type PermissionValue = PermissionState | "pending" | "unsupported";
@@ -33,10 +34,8 @@ export function usePermission(
     const onChange = () => {
       if (status) setValue(status.state);
     };
-    // Wrapped, so a query that throws instead of rejecting is handled the same way.
-    new Promise<PermissionStatus>((resolve) => {
-      resolve(navigator.permissions.query({ name } as PermissionDescriptor));
-    }).then(
+    // A query that throws instead of rejecting is handled the same way.
+    attempt(() => navigator.permissions.query({ name } as PermissionDescriptor)).then(
       (answer) => {
         if (!current) return;
         status = answer;

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { repeatDelay } from "./delay";
 import { isPageVisible, visibilityStore } from "./visibilityStore";
+import { createRuns, toError } from "./run";
 
 export type AsyncStatus = "idle" | "pending" | "success" | "error";
 
@@ -45,10 +46,6 @@ interface State<R> extends AsyncState<R> {
   settled: AsyncStatus;
 }
 
-function toError(thrown: unknown): Error {
-  return thrown instanceof Error ? thrown : new Error(String(thrown));
-}
-
 /** Waits `ms`, or rejects as soon as `signal` aborts. */
 function wait(ms: number, signal: AbortSignal): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -91,8 +88,8 @@ export function useAsync<A extends unknown[], R>(
     data: undefined,
     error: undefined,
   });
-  /** The controller of the call in progress; a call's result only counts while it is this one. */
-  const current = useRef<AbortController | null>(null);
+  /** The calls so far; only the latest one's result counts. */
+  const [runs] = useState(createRuns);
   const latest = useRef(fn);
   const latestOptions = useRef(options);
 
@@ -129,9 +126,7 @@ export function useAsync<A extends unknown[], R>(
   const run = useCallback(
     async function start(...args: A): Promise<R | undefined> {
       stopPolling();
-      current.current?.abort();
-      const controller = new AbortController();
-      current.current = controller;
+      const call = runs.start();
       setState((previous) => ({ ...previous, status: "pending" }));
       /** Schedules the next poll, if polling, once this call has settled. */
       const pollAgain = () => {
@@ -156,39 +151,36 @@ export function useAsync<A extends unknown[], R>(
         };
       };
       try {
-        const data = await attempt(controller.signal, args);
-        if (current.current !== controller) return undefined;
+        const data = await attempt(call.signal, args);
+        if (!call.isLatest()) return undefined;
         setState({ status: "success", settled: "success", data, error: undefined });
         pollAgain();
         return data;
       } catch (thrown) {
-        if (current.current !== controller) return undefined;
+        if (!call.isLatest()) return undefined;
         const error = toError(thrown);
         setState((previous) => ({ ...previous, status: "error", settled: "error", error }));
         pollAgain();
         return undefined;
       } finally {
-        if (current.current === controller) current.current = null;
+        call.finish();
       }
     },
-    [attempt],
+    [attempt, runs],
   );
 
   const cancel = useCallback(() => {
     stopPolling();
-    if (!current.current) return;
-    current.current.abort();
-    current.current = null;
+    if (!runs.abort()) return;
     setState((previous) => ({ ...previous, status: previous.settled }));
-  }, []);
+  }, [runs]);
 
   useEffect(
     () => () => {
       stopPolling();
-      current.current?.abort();
-      current.current = null;
+      runs.abort();
     },
-    [],
+    [runs],
   );
 
   return { status: state.status, data: state.data, error: state.error, run, cancel };

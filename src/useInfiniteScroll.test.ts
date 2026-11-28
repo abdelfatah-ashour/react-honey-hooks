@@ -139,6 +139,17 @@ describe("useInfiniteScroll", () => {
     expect(loadPage.mock.calls.map(([cursor]) => cursor)).toEqual([undefined, 1, 1]);
   });
 
+  it("keeps a DOMException a page fails with as it is", async () => {
+    const refused = new DOMException("Not allowed", "NotAllowedError");
+    const { result } = renderHook(() => useInfiniteScroll(() => Promise.reject(refused)));
+
+    await waitFor(() => {
+      expect(result.current.status).toBe("error");
+    });
+
+    expect(result.current.error).toBe(refused);
+  });
+
   it("reload starts again from the first page, dropping the loaded items", async () => {
     const loadPage = numbers();
     const { result } = renderHook(() => useInfiniteScroll(loadPage));

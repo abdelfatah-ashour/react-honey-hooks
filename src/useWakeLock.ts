@@ -1,12 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { isPageVisible, visibilityStore } from "./visibilityStore";
 import { useSupported } from "./useSupported";
-
-/** Keeps Errors and DOMExceptions (not Errors in every environment) as they are. */
-function toError(thrown: unknown): Error {
-  if (thrown instanceof Error || thrown instanceof DOMException) return thrown;
-  return new Error(String(thrown));
-}
+import { toError } from "./run";
 
 export interface WakeLock {
   /** Whether the screen is being kept on now. */

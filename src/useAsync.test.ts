@@ -73,6 +73,17 @@ describe("useAsync", () => {
     expect(result.current.error).toEqual(new Error("plain string"));
   });
 
+  it("keeps a DOMException the browser rejects with as it is", async () => {
+    const refused = new DOMException("Not allowed", "NotAllowedError");
+    const { result } = renderHook(() => useAsync(() => Promise.reject(refused)));
+
+    await act(async () => {
+      await result.current.run();
+    });
+
+    expect(result.current.error).toBe(refused);
+  });
+
   it("aborts an older call when a newer one starts, and ignores its late result", async () => {
     const requests = new Map<string, ReturnType<typeof deferred<string>>>();
     const signals = new Map<string, AbortSignal>();
