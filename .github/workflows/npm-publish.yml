@@ -56,6 +56,10 @@ jobs:
       - if: steps.version.outputs.publish == 'true'
         run: npm ci
 
+      # `npm run check` typechecks, builds and tests the docs site, which has its own packages.
+      - if: steps.version.outputs.publish == 'true'
+        run: npm ci --prefix docs
+
       - if: steps.version.outputs.publish == 'true'
         run: npx playwright install --with-deps chromium firefox webkit
 
