@@ -29,6 +29,8 @@ function isOutside(refs: ClickOutsideRefs, target: Node): boolean {
  * Presses on those elements or their descendants are ignored, as is everything while no
  * ref is attached. The latest `refs` and `handler` are always used, so neither needs to be
  * memoised. Pass `{ enabled: false }` to pause listening.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useClickOutside
  */
 export function useClickOutside(
   refs: ClickOutsideRefs,

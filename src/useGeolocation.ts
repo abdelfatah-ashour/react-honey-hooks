@@ -37,6 +37,8 @@ function isSupported(): boolean {
  * with no position yet, and `"unsupported"` without the API. The last position is kept after a
  * later error and when disabled. Watching stops when disabled or unmounted. During server
  * rendering it is `"pending"`, or `"idle"` when disabled.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useGeolocation
  */
 export function useGeolocation({
   enabled = true,

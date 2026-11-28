@@ -40,6 +40,8 @@ function isIndex(index: number, length: number): boolean {
  * whole number within the list is ignored, as are `pop` and `shift` on an empty list; the list
  * then stays the same array. Updates in one event apply in turn. The functions other than
  * `getKey` never change.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useDynamicList
  */
 export function useDynamicList<T>(initial: readonly T[] = []): DynamicList<T> {
   const [entries, setEntries] = useState<readonly Entry<T>[]>(() =>

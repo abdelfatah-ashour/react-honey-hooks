@@ -9,6 +9,8 @@ import { oneShotDelay } from "./delay";
  * again from now; `null` (or a negative, `NaN` or infinite `ms`) cancels it until a valid one is
  * given, and 0 calls it on the next frame. The latest `callback` is always called, so it need
  * not be memoised. Nothing runs on the server.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useRafTimeout
  */
 export function useRafTimeout(callback: () => void, ms: number | null): void {
   const latest = useLatest(callback);

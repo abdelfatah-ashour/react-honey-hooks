@@ -35,6 +35,8 @@ function isMode(value: unknown): value is ThemeMode {
  * apply `theme` yourself, such as with a class on `<html>`. On the server and while hydrating it
  * is `{ mode: "system", theme: "light" }`. `setMode` never changes, and writes under the
  * latest `storageKey`.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useTheme
  */
 export function useTheme({ storageKey = "theme" }: ThemeOptions = {}): Theme {
   const [stored, setStored] = useLocalStorage<unknown>(storageKey, "system");

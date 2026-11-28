@@ -12,6 +12,8 @@ const useBeforeEffects = typeof document === "undefined" ? useEffect : useLayout
  * without listing it as a dependency. The ref is the same object on every render, and is
  * updated once a render commits, before any effects run (including children's), so read it
  * there rather than while rendering.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useLatest
  */
 export function useLatest<T>(value: T): RefObject<T> {
   const ref = useRef(value);

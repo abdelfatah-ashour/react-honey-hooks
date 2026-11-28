@@ -17,6 +17,8 @@ function onServer(): boolean {
  * after that, or from the first render in an app without server rendering. Use it to render
  * browser-only content without a hydration mismatch, and without the extra render an effect
  * would cost when there was no server rendering.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useIsClient
  */
 export function useIsClient(): boolean {
   return useSyncExternalStore(subscribeToNothing, onClient, onServer);

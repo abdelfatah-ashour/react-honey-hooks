@@ -7,6 +7,8 @@ import { useLatest } from "./useLatest";
  * to `undefined`. Once it settles, the lock is released, whether it resolved or failed, and a
  * failure is passed on to its caller. The returned function keeps its identity for the
  * component's lifetime and always calls the latest `fn`.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useLockFn
  */
 export function useLockFn<A extends unknown[], R>(
   fn: (...args: A) => Promise<R>,

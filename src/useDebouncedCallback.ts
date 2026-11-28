@@ -10,6 +10,8 @@ export type { DebouncedFunction } from "./delay";
  * for `flush` or `cancel`. The latest `fn` is always called, so it does not need to be memoised, and the
  * returned function keeps its identity for the component's lifetime. A pending call keeps the
  * delay it was scheduled with, and is dropped when the component unmounts.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useDebouncedCallback
  */
 export function useDebouncedCallback<A extends unknown[]>(
   fn: (...args: A) => void,

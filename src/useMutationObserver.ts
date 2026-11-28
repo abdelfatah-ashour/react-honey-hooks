@@ -11,6 +11,8 @@ const DEFAULT_OPTIONS: MutationObserverInit = { childList: true, subtree: true }
  * doesn't need to be memoised; options are compared by value. The observer follows the ref to a
  * new element after a render and disconnects on unmount. Options that watch nothing throw the
  * browser's `TypeError`.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useMutationObserver
  */
 export function useMutationObserver(
   ref: RefObject<Element | null>,

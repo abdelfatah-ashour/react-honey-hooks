@@ -13,6 +13,8 @@ export interface Query<K extends string = string> {
 
 /**
  * Reads the current URL's query string, re-reading it on back/forward navigation.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useQuery
  */
 export function useQuery<K extends string = string>(): Query<K> {
   const search = useSyncExternalStore(subscribeToSearch, getSearch, getServerSearch);

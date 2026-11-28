@@ -42,6 +42,8 @@ function remainingUntil(targetTime: number): number {
  * Counts down to `target`, updating once per second until it is reached.
  * Remaining time never goes below zero; `isExpired` becomes `true` at zero, and
  * `onExpire` is called then.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useCountdown
  */
 export function useCountdown(
   target: CountdownTarget,

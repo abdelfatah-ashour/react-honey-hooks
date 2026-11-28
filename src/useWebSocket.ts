@@ -60,6 +60,8 @@ const NO_CONTROLS: Controls = {
  * connection and opens one to the new url. Unmounting closes the connection and cancels any
  * pending reconnect. The latest callbacks are always called, without reconnecting, and the
  * functions keep their identity. On the server it is closed and sends nothing.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useWebSocket
  */
 export function useWebSocket(
   url: string | null,

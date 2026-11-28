@@ -7,6 +7,8 @@ import { useLatest } from "./useLatest";
  * wait again from now; `null` (or a negative or non-finite delay) cancels it until a valid delay
  * is given. A delay of 0 calls it after the current task. The latest `callback` is always
  * called, so it does not need to be memoised.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useTimeout
  */
 export function useTimeout(callback: () => void, delayMs: number | null): void {
   const latest = useLatest(callback);

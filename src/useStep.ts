@@ -31,6 +31,8 @@ function clamp(step: number, count: number): number {
  * range: `next` on the last step and `prev` on the first do nothing, `goTo` keeps its target in
  * range, and if `count` shrinks the step moves to the new last step. A `count` below 1 means a
  * single step. `next`, `prev` and `goTo` keep their identity.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useStep
  */
 export function useStep(count: number, { initial = 0 }: StepOptions = {}): Steps {
   const [stored, setStored] = useState(() => clamp(Number.isNaN(initial) ? 0 : initial, count));

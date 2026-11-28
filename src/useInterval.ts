@@ -7,6 +7,8 @@ import { useLatest } from "./useLatest";
  * positive, finite number also pauses, because a 0 ms interval would run as fast as the
  * browser allows. Changing `delayMs` restarts the interval. The latest `callback` is always
  * called without restarting it, so it does not need to be memoised.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useInterval
  */
 export function useInterval(callback: () => void, delayMs: number | null): void {
   const latest = useLatest(callback);

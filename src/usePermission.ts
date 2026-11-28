@@ -16,6 +16,8 @@ function isSupported(): boolean {
  * asked, during server rendering and on the first render while hydrating, and `"unsupported"`
  * when the browser has no Permissions API or does not know `name`. When `name` changes it is
  * `"pending"` again until the new answer, and answers for the old name are ignored.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/usePermission
  */
 export function usePermission(
   name: PermissionName | (string & NonNullable<unknown>),

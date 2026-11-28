@@ -99,6 +99,8 @@ function writeCookie(name: string, value: string | undefined, options: CookieOpt
  * server, and while hydrating, `value` is `defaultValue`, so there is no hydration mismatch.
  * Where the page may not use cookies (a sandboxed iframe), `value` stays `defaultValue` and
  * writes do nothing. `setValue` never changes and always uses the latest name and options.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useCookieState
  */
 export function useCookieState(
   name: string,

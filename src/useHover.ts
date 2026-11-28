@@ -7,6 +7,8 @@ import { useEventListener } from "./useEventListener";
  * rendering, and when the pointer leaves the window. It checks the ref's current element on
  * every pointer movement, so it follows the ref to a new element; listeners are removed on
  * unmount.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useHover
  */
 export function useHover(ref: RefObject<Element | null>): boolean {
   const [hovered, setHovered] = useState(false);

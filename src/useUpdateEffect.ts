@@ -5,6 +5,8 @@ import { type DependencyList, type EffectCallback, useEffect, useRef } from "rea
  * (or after every later render, with no `deps`). Its cleanup runs before the next run and on
  * unmount, as with `useEffect`. React's development Strict Mode, which mounts, unmounts and
  * mounts again, doesn't count as an update.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useUpdateEffect
  */
 export function useUpdateEffect(effect: EffectCallback, deps?: DependencyList): void {
   const mounted = useRef(false);

@@ -20,6 +20,8 @@ export interface InViewOptions {
  * after the element first comes into view. The observer
  * is replaced after a render that changes the ref's element or the options (thresholds are
  * compared by value), and disconnected when the component unmounts.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useInView
  */
 export function useInView(
   ref: RefObject<Element | null>,

@@ -7,6 +7,8 @@ import { useUpdateEffect } from "./useUpdateEffect";
  * render returns `value` straight away. Changing `delayMs` restarts the wait with the new delay.
  * A delay of 0 or less (or `NaN`) follows `value` after the current task, and with `Infinity` it
  * keeps the first value. A pending update is dropped when the component unmounts.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useDebouncedValue
  */
 export function useDebouncedValue<T>(value: T, delayMs: number): T {
   const [debounced, setDebounced] = useState(value);

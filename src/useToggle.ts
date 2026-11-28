@@ -17,6 +17,8 @@ export interface ToggleActions {
  * The actions object and its functions never change, so they are safe in effect dependencies
  * and memoised children, and `toggle` can be passed straight to `onClick` (it ignores its
  * arguments).
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useToggle
  */
 export function useToggle(initial = false): readonly [boolean, ToggleActions] {
   const [value, setValue] = useState(initial);

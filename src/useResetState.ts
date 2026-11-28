@@ -5,6 +5,8 @@ import { type Dispatch, type SetStateAction, useState } from "react";
  * setState, reset]`. `initial` can be a function, called once; `reset` reuses its result rather
  * than calling it again. `reset` always goes back to the first render's value: later values of
  * `initial` are ignored, as with `useState`. `setState` and `reset` never change.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useResetState
  */
 export function useResetState<T>(
   initial: T | (() => T),

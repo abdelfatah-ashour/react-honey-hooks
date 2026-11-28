@@ -75,6 +75,8 @@ function handles(event: DragEvent, options: DropOptions): boolean {
  * drop isn't opened by the browser. The latest callbacks are always used; listeners follow the
  * ref to a new element and are removed on unmount or while `enabled` is false, and disabling it
  * ends any drag in progress. For files filtered by type, use `useFileDrop`.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useDrop
  */
 export function useDrop(ref: RefObject<HTMLElement | null>, options: DropOptions): Drop {
   const [isOver, setIsOver] = useState(false);

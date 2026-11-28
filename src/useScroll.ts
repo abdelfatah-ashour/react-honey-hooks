@@ -15,6 +15,8 @@ export interface ScrollPosition {
  * the last position while the ref holds no element, and returns the same object while the
  * position is unchanged. It follows the ref to a new element after a render, and stops listening
  * when the component unmounts.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useScroll
  */
 export function useScroll(ref: RefObject<Element | null>): ScrollPosition {
   const [position, setPosition] = useState<ScrollPosition>({ x: 0, y: 0 });

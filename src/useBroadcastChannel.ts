@@ -9,6 +9,8 @@ import { useLatest } from "./useLatest";
  * it. Messages are copied with the structured clone algorithm and are not type-checked: `T` is
  * what you expect other tabs to send. On the server, before mount, after unmount, and in
  * browsers without `BroadcastChannel`, `post` does nothing.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useBroadcastChannel
  */
 export function useBroadcastChannel<T>(
   name: string,

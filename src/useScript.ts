@@ -41,6 +41,8 @@ function load(src: string): Entry {
  * component asking for it; a tag the page already has for src is treated as ready. The tag stays
  * when components unmount, and a failed src stays failed until the page reloads. During server
  * rendering it is `"loading"`, or `"idle"` for `null`.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useScript
  */
 export function useScript(src: string | null): ScriptStatus {
   const subscribe = useCallback(

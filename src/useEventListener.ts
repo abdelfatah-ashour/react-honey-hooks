@@ -27,6 +27,8 @@ function resolve(target: EventListenerTarget | undefined): EventTarget | null {
  * type. The latest `handler` is always called without re-subscribing, so it does not need to
  * be memoised. The listener is re-attached after a render that changes the target element,
  * `type` or options, and removed when the component unmounts.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useEventListener
  */
 export function useEventListener<K extends keyof WindowEventMap>(
   type: K,

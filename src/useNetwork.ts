@@ -90,6 +90,8 @@ const SERVER_STATUS: Snapshot = {
  * changes, and returns the same object while nothing has. The details are `undefined` where the
  * browser doesn't report them. On the server and while hydrating it reports online, with no
  * details.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useNetwork
  */
 export function useNetwork(): NetworkState {
   const snapshot = useSyncExternalStore(subscribe, getSnapshot, () => SERVER_STATUS);

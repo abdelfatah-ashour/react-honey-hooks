@@ -20,8 +20,9 @@ function Address() {
 }
 
 /**
- * The README's search box: suggestions render only while focus is inside it. They are list items
- * with `tabIndex`, which every browser tabs to (Safari's Tab skips buttons by default).
+ * The search box from src/useFocusWithin.md: suggestions render only while focus is inside it.
+ * They are list items with `tabIndex`, which every browser tabs to (Safari's Tab skips buttons
+ * by default).
  */
 function SearchBox() {
   const ref = useRef<HTMLDivElement>(null);

@@ -12,6 +12,8 @@ export type { ThrottledFunction, ThrottleOptions } from "./delay";
  * `fn` and options are always used, so they do not need to be memoised, and the returned
  * function keeps its identity for the component's lifetime. A pending call is dropped when the
  * component unmounts.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useThrottledCallback
  */
 export function useThrottledCallback<A extends unknown[]>(
   fn: (...args: A) => void,

@@ -2,7 +2,10 @@
   "name": "react-honey-hooks-docs",
   "private": true,
   "scripts": {
+    "generate": "node scripts/generate.ts",
+    "prestart": "npm run generate",
     "start": "docusaurus start",
+    "prebuild": "npm run generate",
     "build": "docusaurus build",
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
