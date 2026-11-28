@@ -147,6 +147,8 @@ function getServerOnline(): boolean {
  * within the page. Going offline, unmounting and changing `key` abort the send in progress
  * through `signal`, keeping its item; `send` should stop when it aborts. The latest `send` and
  * options are always used. During server rendering the queue is empty and idle.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useOfflineQueue
  */
 export function useOfflineQueue<T>(
   key: string,

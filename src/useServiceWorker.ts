@@ -44,6 +44,8 @@ function isSupported(): boolean {
  * new version took over, after `update()` here or in another tab. The latest `onUpdate` is
  * used, and listeners are removed on unmount. During server rendering and hydration `supported`
  * is `true` and the rest `false`.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useServiceWorker
  */
 export function useServiceWorker(options: ServiceWorkerOptions = {}): ServiceWorkerStatus {
   const supported = useSupported(isSupported);

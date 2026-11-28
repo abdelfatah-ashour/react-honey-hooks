@@ -188,6 +188,16 @@ live demo.
 - [`useStableCallback`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useStableCallback): a callback that never changes but calls the latest code
 - [`useEventEmitter`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useEventEmitter): an event channel between components
 
+### Offline-first hooks
+
+- [`useOnReconnect`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useOnReconnect): run something when the connection comes back
+- [`useOfflineQueue`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useOfflineQueue): an outbox that sends work done offline once back online
+- [`useOfflineData`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useOfflineData): show the saved copy of server data offline, and refresh it online
+- [`useDraft`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useDraft): autosave a form draft so a reload or closed tab doesn't lose it
+- [`useDatabase`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useDatabase): a typed IndexedDB database for offline data
+- [`usePersistentStorage`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/usePersistentStorage): keep offline data from being cleared by the browser
+- [`useServiceWorker`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useServiceWorker): know when the app works offline and when an update is ready
+
 ## License
 
 MIT

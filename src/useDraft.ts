@@ -62,6 +62,8 @@ function getServerRaw(): null {
  * is left or hidden, `key` changes or the component unmounts. Invalid saved text counts as no
  * draft. `setDraft` and `clear` keep their identity. During server rendering the draft is
  * `initialValue` and not restored.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useDraft
  */
 export function useDraft<T>(
   key: string,

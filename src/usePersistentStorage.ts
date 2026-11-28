@@ -36,6 +36,8 @@ interface Status {
  * or whether it is installed, and some ask the user, so call it from a user action such as
  * turning on offline mode. It resolves `false` where the Storage API is missing or the request
  * fails. During server rendering and hydration `supported` is `true` and the rest unknown.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/usePersistentStorage
  */
 export function usePersistentStorage(): PersistentStorage {
   const supported = useSupported(isSupported);

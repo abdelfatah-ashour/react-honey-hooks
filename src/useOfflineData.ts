@@ -92,6 +92,8 @@ function getServerOnline(): boolean {
  * Every hook with the same `key` shows the same copy, in this page and across tabs, so the data
  * must be JSON-serialisable. Invalid saved text counts as nothing saved. The latest `fetcher`
  * is always used. During server rendering there is no data and `status` is `"fetching"`.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useOfflineData
  */
 export function useOfflineData<T>(
   key: string,

@@ -17,6 +17,8 @@ export interface OnReconnectOptions {
  * that didn't follow an `offline` one. With `whenVisible`, a reconnection while the tab is
  * hidden waits until the tab is shown. The latest `callback` and options are always used, and
  * nothing runs during server rendering.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useOnReconnect
  */
 export function useOnReconnect(
   callback: (offlineMs: number) => void,

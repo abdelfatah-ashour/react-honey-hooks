@@ -62,6 +62,8 @@ function getServerBlocked(): boolean {
  * objects, and the schema is read once, so passing an inline object each render is fine.
  * Tables can be used before the database is open: calls wait for it. During server rendering
  * `status` is `"opening"`.
+ *
+ * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useDatabase
  */
 export function useDatabase<R extends DatabaseRecords>(
   schema: DatabaseSchema<R>,
