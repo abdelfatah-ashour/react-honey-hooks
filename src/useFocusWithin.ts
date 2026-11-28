@@ -15,17 +15,24 @@ function onFocusIn(): void {
   incoming = null;
 }
 
+/** How many hooks are subscribed; the shared listeners stay until the last one leaves. */
+let subscribers = 0;
+
 function subscribe(onChange: () => void): () => void {
   // Capture, so `incoming` is up to date before any subscriber's `onChange` reads it.
-  window.addEventListener("focusout", onFocusOut, true);
-  window.addEventListener("focusin", onFocusIn, true);
+  if (subscribers++ === 0) {
+    window.addEventListener("focusout", onFocusOut, true);
+    window.addEventListener("focusin", onFocusIn, true);
+  }
   window.addEventListener("focusin", onChange);
   window.addEventListener("focusout", onChange);
   return () => {
-    window.removeEventListener("focusout", onFocusOut, true);
-    window.removeEventListener("focusin", onFocusIn, true);
     window.removeEventListener("focusin", onChange);
     window.removeEventListener("focusout", onChange);
+    if (--subscribers === 0) {
+      window.removeEventListener("focusout", onFocusOut, true);
+      window.removeEventListener("focusin", onFocusIn, true);
+    }
   };
 }
 
