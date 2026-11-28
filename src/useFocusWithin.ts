@@ -1,4 +1,5 @@
 import { useSyncExternalStore, type RefObject } from "react";
+import { createPageStore } from "./pageStore";
 
 /**
  * Where focus is going while it moves between two elements. Browsers fire `focusout` first,
@@ -15,26 +16,19 @@ function onFocusIn(): void {
   incoming = null;
 }
 
-/** How many hooks are subscribed; the shared listeners stay until the last one leaves. */
-let subscribers = 0;
-
-function subscribe(onChange: () => void): () => void {
-  // Capture, so `incoming` is up to date before any subscriber's `onChange` reads it.
-  if (subscribers++ === 0) {
-    window.addEventListener("focusout", onFocusOut, true);
-    window.addEventListener("focusin", onFocusIn, true);
-  }
-  window.addEventListener("focusin", onChange);
-  window.addEventListener("focusout", onChange);
+const focusStore = /* @__PURE__ */ createPageStore((notify) => {
+  // Capture, so `incoming` is up to date before any subscriber reads it.
+  window.addEventListener("focusout", onFocusOut, true);
+  window.addEventListener("focusin", onFocusIn, true);
+  window.addEventListener("focusin", notify);
+  window.addEventListener("focusout", notify);
   return () => {
-    window.removeEventListener("focusin", onChange);
-    window.removeEventListener("focusout", onChange);
-    if (--subscribers === 0) {
-      window.removeEventListener("focusout", onFocusOut, true);
-      window.removeEventListener("focusin", onFocusIn, true);
-    }
+    window.removeEventListener("focusout", onFocusOut, true);
+    window.removeEventListener("focusin", onFocusIn, true);
+    window.removeEventListener("focusin", notify);
+    window.removeEventListener("focusout", notify);
   };
-}
+});
 
 /** The element that has focus, or is about to get it while focus moves between elements. */
 function focusedElement(): Element | null {
@@ -49,7 +43,7 @@ function focusedElement(): Element | null {
  */
 export function useFocusWithin(ref: RefObject<Element | null>): boolean {
   return useSyncExternalStore(
-    subscribe,
+    focusStore.subscribe,
     () => ref.current?.contains(focusedElement()) ?? false,
     () => false,
   );

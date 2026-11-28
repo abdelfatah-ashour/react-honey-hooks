@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { repeatDelay } from "./delay";
+import { isPageVisible, visibilityStore } from "./visibilityStore";
 
 export type AsyncStatus = "idle" | "pending" | "success" | "error";
 
@@ -138,21 +139,17 @@ export function useAsync<A extends unknown[], R>(
         const delay = repeatDelay(pollMs);
         if (delay === null) return;
         const id = setTimeout(() => {
-          if (pollWhenHidden || !document.hidden) {
+          if (pollWhenHidden || isPageVisible()) {
             cancelPoll.current = undefined;
             void start(...args);
             return;
           }
           // Hidden: poll as soon as the tab is shown again.
-          const onVisible = () => {
-            if (document.hidden) return;
+          cancelPoll.current = visibilityStore.subscribe(() => {
+            if (!isPageVisible()) return;
             stopPolling();
             void start(...args);
-          };
-          document.addEventListener("visibilitychange", onVisible);
-          cancelPoll.current = () => {
-            document.removeEventListener("visibilitychange", onVisible);
-          };
+          });
         }, delay);
         cancelPoll.current = () => {
           clearTimeout(id);

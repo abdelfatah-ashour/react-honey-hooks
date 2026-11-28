@@ -1,5 +1,6 @@
-import { useRef, useState, useSyncExternalStore, type RefObject } from "react";
+import { useRef, useState, type RefObject } from "react";
 import { useRefTarget } from "./useRefTarget";
+import { useSupported } from "./useSupported";
 
 export interface InViewOptions {
   /** Stay `true` once the element has been in view, and stop observing it. */
@@ -25,7 +26,7 @@ export function useInView(
   { once = false, root = null, rootMargin = "0px", threshold = 0 }: InViewOptions = {},
 ): boolean {
   const [inView, setInView] = useState(false);
-  const supported = useSyncExternalStore(subscribeToNothing, isSupported, isSupportedOnServer);
+  const supported = useSupported(isSupported);
   const seen = useRef(false);
 
   const thresholds = typeof threshold === "number" ? [threshold] : [...threshold];
@@ -56,15 +57,6 @@ export function useInView(
   return supported ? inView : true;
 }
 
-function subscribeToNothing(): () => void {
-  return () => undefined;
-}
-
 function isSupported(): boolean {
   return typeof IntersectionObserver !== "undefined";
-}
-
-/** Assume support on the server, so it renders `false` like a supporting browser's first render. */
-function isSupportedOnServer(): boolean {
-  return true;
 }

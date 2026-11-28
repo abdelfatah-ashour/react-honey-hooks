@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
+import { isOnline, onlineChanges, onlineStore } from "./onlineStore";
 
 /** What `navigator.connection` reports, in the browsers that have it (Chromium-based ones). */
 interface NetworkInformation extends EventTarget {
@@ -29,48 +30,57 @@ export interface NetworkState {
 
 type Status = Omit<NetworkState, "since">;
 
+/** The status, plus how many online changes the store has seen and when the last one was. */
+interface Snapshot extends Status {
+  readonly changes: number;
+  readonly changedAt: Date | null;
+}
+
 function connection(): NetworkInformation | undefined {
   return (navigator as Navigator & { connection?: NetworkInformation }).connection;
 }
 
 function subscribe(onChange: () => void): () => void {
   const details = connection();
-  window.addEventListener("online", onChange);
-  window.addEventListener("offline", onChange);
+  const stop = onlineStore.subscribe(onChange);
   details?.addEventListener("change", onChange);
   return () => {
-    window.removeEventListener("online", onChange);
-    window.removeEventListener("offline", onChange);
+    stop();
     details?.removeEventListener("change", onChange);
   };
 }
 
-let last: Status | undefined;
+let last: Snapshot | undefined;
 
 /** The current status, as the same object while nothing in it has changed. */
-function getSnapshot(): Status {
+function getSnapshot(): Snapshot {
   const details = connection();
-  const next: Status = {
-    online: navigator.onLine,
+  const { count, at } = onlineChanges();
+  const next: Snapshot = {
+    online: isOnline(),
     effectiveType: details?.effectiveType,
     downlink: details?.downlink,
     rtt: details?.rtt,
     saveData: details?.saveData,
     type: details?.type,
+    changes: count,
+    changedAt: at,
   };
-  const keys = Object.keys(next) as (keyof Status)[];
+  const keys = Object.keys(next) as (keyof Snapshot)[];
   if (!last || keys.some((key) => last?.[key] !== next[key])) last = next;
   return last;
 }
 
 /** The server can't see the user's connection, so it assumes the common case. */
-const SERVER_STATUS: Status = {
+const SERVER_STATUS: Snapshot = {
   online: true,
   effectiveType: undefined,
   downlink: undefined,
   rtt: undefined,
   saveData: undefined,
   type: undefined,
+  changes: 0,
+  changedAt: null,
 };
 
 /**
@@ -82,18 +92,11 @@ const SERVER_STATUS: Status = {
  * details.
  */
 export function useNetwork(): NetworkState {
-  const status = useSyncExternalStore(subscribe, getSnapshot, () => SERVER_STATUS);
-  const [since, setSince] = useState<Date | null>(null);
-  useEffect(() => {
-    const onChange = () => {
-      setSince(new Date());
-    };
-    window.addEventListener("online", onChange);
-    window.addEventListener("offline", onChange);
-    return () => {
-      window.removeEventListener("online", onChange);
-      window.removeEventListener("offline", onChange);
-    };
-  }, []);
-  return useMemo(() => ({ ...status, since }), [status, since]);
+  const snapshot = useSyncExternalStore(subscribe, getSnapshot, () => SERVER_STATUS);
+  // Changes before this component mounted don't count, so `since` starts `null`.
+  const [mountedAt] = useState(() => onlineChanges().count);
+  return useMemo(() => {
+    const { changes, changedAt, ...status } = snapshot;
+    return { ...status, since: changes > mountedAt ? changedAt : null };
+  }, [snapshot, mountedAt]);
 }

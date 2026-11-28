@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { repeatDelay } from "./delay";
+import { isPageVisible, visibilityStore } from "./visibilityStore";
 
 const ACTIVITY = ["pointermove", "pointerdown", "keydown", "wheel", "touchstart", "scroll"];
 
@@ -45,17 +46,17 @@ export function useIdle(ms: number): boolean {
     };
 
     const onVisibilityChange = () => {
-      if (document.visibilityState === "visible") onActivity();
+      if (isPageVisible()) onActivity();
     };
 
     timer = setTimeout(check, delay);
-    document.addEventListener("visibilitychange", onVisibilityChange);
+    const stopWatchingVisibility = visibilityStore.subscribe(onVisibilityChange);
     // Capture, so scrolling any element counts although `scroll` doesn't bubble.
     const options = { capture: true, passive: true };
     for (const type of ACTIVITY) window.addEventListener(type, onActivity, options);
     return () => {
       clearTimeout(timer);
-      document.removeEventListener("visibilitychange", onVisibilityChange);
+      stopWatchingVisibility();
       for (const type of ACTIVITY) window.removeEventListener(type, onActivity, options);
     };
   }, [ms]);

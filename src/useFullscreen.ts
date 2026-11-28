@@ -1,4 +1,5 @@
 import { useCallback, useSyncExternalStore, type RefObject } from "react";
+import { useSupported } from "./useSupported";
 
 function subscribe(onChange: () => void): () => void {
   document.addEventListener("fullscreenchange", onChange);
@@ -19,20 +20,11 @@ export interface Fullscreen {
   readonly toggle: () => Promise<boolean>;
 }
 
-function subscribeToNothing(): () => void {
-  return () => undefined;
-}
-
 /** False without the API, and where elements can't go fullscreen, such as iPhone Safari. */
 function isSupported(): boolean {
   return (
     typeof document !== "undefined" && "fullscreenEnabled" in document && document.fullscreenEnabled
   );
-}
-
-/** Assume support on the server, so it renders like a supporting browser's first render. */
-function isSupportedOnServer(): boolean {
-  return true;
 }
 
 /**
@@ -45,7 +37,7 @@ function isSupportedOnServer(): boolean {
  * `isFullscreen` is false.
  */
 export function useFullscreen(ref: RefObject<Element | null>): Fullscreen {
-  const supported = useSyncExternalStore(subscribeToNothing, isSupported, isSupportedOnServer);
+  const supported = useSupported(isSupported);
   const isFullscreen = useSyncExternalStore(
     subscribe,
     () => ref.current !== null && document.fullscreenElement === ref.current,

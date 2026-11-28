@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { createPageStore } from "./pageStore";
 
 /** Stores `value`, or the result of calling it with the current value. */
 export type SetStoredValue<T> = (value: T | ((previous: T) => T)) => void;
@@ -15,7 +16,14 @@ export interface StorageStore {
  * merely reading `window.localStorage` throws where storage is blocked.
  */
 export function createStorageStore(getStorage: () => Storage): StorageStore {
-  const listeners = new Set<() => void>();
+  // Writes in this page notify subscribers directly; writes in other documents arrive as
+  // `storage` events. Either way React re-reads the key and only re-renders if its text changed.
+  const store = createPageStore((notify) => {
+    window.addEventListener("storage", notify);
+    return () => {
+      window.removeEventListener("storage", notify);
+    };
+  });
 
   /**
    * Writes that storage refused (it is full, or blocked as in some private modes), keyed by
@@ -24,16 +32,7 @@ export function createStorageStore(getStorage: () => Storage): StorageStore {
   const unsaved = new Map<string, string | null>();
 
   return {
-    // Writes in this page notify `listeners` directly; writes in other documents arrive as
-    // `storage` events. Either way React re-reads the key and only re-renders if its text changed.
-    subscribe(onChange) {
-      listeners.add(onChange);
-      window.addEventListener("storage", onChange);
-      return () => {
-        listeners.delete(onChange);
-        window.removeEventListener("storage", onChange);
-      };
-    },
+    subscribe: store.subscribe,
     read(key) {
       if (unsaved.has(key)) return unsaved.get(key) ?? null;
       try {
@@ -50,7 +49,7 @@ export function createStorageStore(getStorage: () => Storage): StorageStore {
       } catch {
         unsaved.set(key, raw);
       }
-      for (const listener of listeners) listener();
+      store.notify();
     },
   };
 }

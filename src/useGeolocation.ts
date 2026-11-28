@@ -1,4 +1,5 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
+import { useSupported } from "./useSupported";
 
 export type GeolocationStatus = "idle" | "pending" | "success" | "error" | "unsupported";
 
@@ -24,17 +25,8 @@ interface Answer {
   error: GeolocationPositionError | null;
 }
 
-function subscribeToNothing(): () => void {
-  return () => undefined;
-}
-
 function isSupported(): boolean {
   return typeof navigator !== "undefined" && "geolocation" in navigator;
-}
-
-/** Assume support on the server, so it renders like a supporting browser's first render. */
-function isSupportedOnServer(): boolean {
-  return true;
 }
 
 /**
@@ -53,7 +45,7 @@ export function useGeolocation({
   timeout,
   maximumAge,
 }: GeolocationOptions = {}): GeolocationState {
-  const supported = useSyncExternalStore(subscribeToNothing, isSupported, isSupportedOnServer);
+  const supported = useSupported(isSupported);
   const [answer, setAnswer] = useState<Answer | null>(null);
   const request = enabled ? JSON.stringify([watch, enableHighAccuracy, timeout, maximumAge]) : null;
 

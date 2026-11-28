@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPageStore } from "./pageStore";
 
 /** The attributes a cookie is written with. */
 export interface CookieOptions {
@@ -30,15 +31,8 @@ export type SetCookieState = (
   options?: CookieOptions,
 ) => void;
 
-/** Called after this page writes a cookie, so every hook re-reads its cookie. */
-const listeners = /* @__PURE__ */ new Set<() => void>();
-
-function subscribe(onChange: () => void): () => void {
-  listeners.add(onChange);
-  return () => {
-    listeners.delete(onChange);
-  };
-}
+/** Notified after this page writes a cookie, so every hook re-reads its cookie. */
+const cookieStore = /* @__PURE__ */ createPageStore();
 
 /** There are no cookies on the server (or while hydrating), so it renders `defaultValue`. */
 function getServerCookie(): undefined {
@@ -91,7 +85,7 @@ function writeCookie(name: string, value: string | undefined, options: CookieOpt
     // The page may not use cookies (such as a sandboxed iframe), so there is nothing to write.
     return;
   }
-  for (const listener of listeners) listener();
+  cookieStore.notify();
 }
 
 /**
@@ -117,7 +111,11 @@ export function useCookieState(
   name: string,
   { defaultValue, ...cookieOptions }: CookieStateOptions = {},
 ): readonly [string | undefined, SetCookieState] {
-  const cookie = useSyncExternalStore(subscribe, () => readCookie(name), getServerCookie);
+  const cookie = useSyncExternalStore(
+    cookieStore.subscribe,
+    () => readCookie(name),
+    getServerCookie,
+  );
 
   const latest = useRef({ name, defaultValue, cookieOptions });
   useEffect(() => {

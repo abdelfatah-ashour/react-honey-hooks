@@ -340,7 +340,6 @@ describe("useAsync with polling", () => {
 
   /** Hides or shows the tab, as switching tabs does. */
   function setHidden(hidden: boolean) {
-    vi.spyOn(document, "hidden", "get").mockReturnValue(hidden);
     vi.spyOn(document, "visibilityState", "get").mockReturnValue(hidden ? "hidden" : "visible");
     act(() => {
       document.dispatchEvent(new Event("visibilitychange"));
