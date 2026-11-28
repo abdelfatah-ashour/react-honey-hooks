@@ -1,18 +1,8 @@
-import { act, renderHook } from "@testing-library/react";
+import { renderHook } from "@testing-library/react";
 import { createElement } from "react";
 import { renderOnServer } from "./testing/renderOnServer";
 import { usePageVisibility } from "./usePageVisibility";
-
-function setVisibility(state: DocumentVisibilityState) {
-  vi.spyOn(document, "visibilityState", "get").mockReturnValue(state);
-}
-
-function changeVisibility(state: DocumentVisibilityState) {
-  act(() => {
-    setVisibility(state);
-    document.dispatchEvent(new Event("visibilitychange"));
-  });
-}
+import { changeVisibility, setVisibility } from "./testing/pageState";
 
 describe("usePageVisibility", () => {
   it("returns false when the page is hidden as it mounts", () => {

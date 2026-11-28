@@ -2,6 +2,7 @@ import { act, renderHook } from "@testing-library/react";
 import { createElement } from "react";
 import { renderOnServer } from "./testing/renderOnServer";
 import { useAsync } from "./useAsync";
+import { changeVisibility } from "./testing/pageState";
 
 /** A promise the test settles when it chooses. */
 function deferred<T>() {
@@ -349,14 +350,6 @@ describe("useAsync with polling", () => {
     expect(fn).toHaveBeenCalledTimes(2);
   });
 
-  /** Hides or shows the tab, as switching tabs does. */
-  function setHidden(hidden: boolean) {
-    vi.spyOn(document, "visibilityState", "get").mockReturnValue(hidden ? "hidden" : "visible");
-    act(() => {
-      document.dispatchEvent(new Event("visibilitychange"));
-    });
-  }
-
   it("waits while the tab is hidden, and polls as soon as it is shown again", async () => {
     const fn = counter();
     const { result } = renderHook(() => useAsync(fn, { pollMs: 1000 }));
@@ -365,13 +358,13 @@ describe("useAsync with polling", () => {
       await vi.advanceTimersByTimeAsync(0);
     });
 
-    setHidden(true);
+    changeVisibility("hidden");
     await act(async () => {
       await vi.advanceTimersByTimeAsync(10_000);
     });
     expect(fn).toHaveBeenCalledTimes(1);
 
-    setHidden(false);
+    changeVisibility("visible");
     await act(async () => {
       await vi.advanceTimersByTimeAsync(0);
     });
@@ -385,7 +378,7 @@ describe("useAsync with polling", () => {
       return calls === 1 ? Promise.reject(new Error("blip")) : Promise.resolve(calls);
     });
     const { result } = renderHook(() => useAsync(fn, { pollMs: 1000, pollWhenHidden: true }));
-    setHidden(true);
+    changeVisibility("hidden");
 
     await act(async () => {
       void result.current.run();

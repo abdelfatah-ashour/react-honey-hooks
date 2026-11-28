@@ -3,10 +3,7 @@ import { createElement } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderOnServer } from "./testing/renderOnServer";
 import { useNetwork, type NetworkState } from "./useNetwork";
-
-function setOnline(online: boolean) {
-  vi.spyOn(navigator, "onLine", "get").mockReturnValue(online);
-}
+import { setOnline } from "./testing/pageState";
 
 /** Goes offline or online, as the browser reports it, at fake time `at`. */
 function go(online: boolean, at: Date) {

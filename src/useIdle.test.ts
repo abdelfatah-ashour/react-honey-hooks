@@ -2,6 +2,7 @@ import { act, renderHook } from "@testing-library/react";
 import { createElement } from "react";
 import { renderOnServer } from "./testing/renderOnServer";
 import { useIdle } from "./useIdle";
+import { changeVisibility } from "./testing/pageState";
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -105,20 +106,13 @@ describe("useIdle", () => {
   });
 
   it("the tab becoming visible again counts as activity, but becoming hidden doesn't", () => {
-    const visibility = vi.spyOn(document, "visibilityState", "get");
     const { result } = renderHook(() => useIdle(1000));
     wait(1000);
 
-    visibility.mockReturnValue("hidden");
-    act(() => {
-      document.dispatchEvent(new Event("visibilitychange", { bubbles: true }));
-    });
+    changeVisibility("hidden");
     expect(result.current).toBe(true);
 
-    visibility.mockReturnValue("visible");
-    act(() => {
-      document.dispatchEvent(new Event("visibilitychange", { bubbles: true }));
-    });
+    changeVisibility("visible");
     expect(result.current).toBe(false);
   });
 

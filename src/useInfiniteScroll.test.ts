@@ -1,5 +1,6 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { createElement } from "react";
+import { installIntersectionObserver } from "./testing/installIntersectionObserver";
 import { renderOnServer } from "./testing/renderOnServer";
 import { useInfiniteScroll } from "./useInfiniteScroll";
 
@@ -14,61 +15,10 @@ function numbers(pages = 3) {
   });
 }
 
-/**
- * jsdom has no IntersectionObserver, so this stands in for the browser API. Like the real one,
- * it reports each element's visibility soon after `observe`, and again when it changes.
- * `setVisible` changes an element's visibility as layout or scrolling would; with
- * `notify: false` the observer hasn't reported it yet, as happens just after a render.
- */
-class FakeIntersectionObserver {
-  static instances: FakeIntersectionObserver[] = [];
-  static visible = new Map<Element, boolean>();
-  readonly elements = new Set<Element>();
-
-  constructor(
-    readonly callback: IntersectionObserverCallback,
-    readonly options: IntersectionObserverInit = {},
-  ) {
-    FakeIntersectionObserver.instances.push(this);
-  }
-
-  observe(element: Element) {
-    this.elements.add(element);
-    queueMicrotask(() => {
-      if (this.elements.has(element)) this.report(element);
-    });
-  }
-  unobserve(element: Element) {
-    this.elements.delete(element);
-  }
-  disconnect() {
-    this.elements.clear();
-  }
-  takeRecords(): IntersectionObserverEntry[] {
-    return [];
-  }
-
-  report(element: Element) {
-    const isIntersecting = FakeIntersectionObserver.visible.get(element) ?? false;
-    const entry = { target: element, isIntersecting } as IntersectionObserverEntry;
-    this.callback([entry], this as unknown as IntersectionObserver);
-  }
-}
-
-function setVisible(element: Element, visible: boolean, { notify = true } = {}) {
-  act(() => {
-    FakeIntersectionObserver.visible.set(element, visible);
-    if (!notify) return;
-    for (const observer of FakeIntersectionObserver.instances) {
-      if (observer.elements.has(element)) observer.report(element);
-    }
-  });
-}
+let observers: ReturnType<typeof installIntersectionObserver>;
 
 beforeEach(() => {
-  FakeIntersectionObserver.instances = [];
-  FakeIntersectionObserver.visible = new Map();
-  vi.stubGlobal("IntersectionObserver", FakeIntersectionObserver);
+  observers = installIntersectionObserver();
 });
 
 afterEach(() => {
@@ -243,11 +193,11 @@ describe("useInfiniteScroll", () => {
     await waitFor(() => {
       expect(result.current.status).toBe("idle");
     });
-    expect(FakeIntersectionObserver.instances.at(-1)?.options.rootMargin).toBe("100px");
+    expect(observers.instances.at(-1)?.options.rootMargin).toBe("100px");
     expect(loadPage).toHaveBeenCalledTimes(1);
 
     // Still in view after a page loads (a short page), so it keeps loading.
-    setVisible(sentinel, true);
+    observers.setVisible(sentinel, true);
     await waitFor(() => {
       expect(result.current.hasMore).toBe(false);
     });
@@ -265,7 +215,7 @@ describe("useInfiniteScroll", () => {
       expect(result.current.status).toBe("idle");
     });
 
-    setVisible(sentinel, false);
+    observers.setVisible(sentinel, false);
     await act(async () => {
       await new Promise((resolve) => setTimeout(resolve, 20));
     });
@@ -283,7 +233,7 @@ describe("useInfiniteScroll", () => {
           };
         }),
     );
-    setVisible(sentinel, true);
+    observers.setVisible(sentinel, true);
     const { result } = renderHook(() =>
       useInfiniteScroll(loadPage, { sentinel: { current: sentinel } }),
     );
@@ -293,7 +243,7 @@ describe("useInfiniteScroll", () => {
     });
 
     // The first page fills the screen, but the observer hasn't reported that yet.
-    setVisible(sentinel, false, { notify: false });
+    observers.setVisible(sentinel, false, { notify: false });
     await act(async () => {
       finish();
       await new Promise((resolve) => setTimeout(resolve, 20));
@@ -310,7 +260,7 @@ describe("useInfiniteScroll", () => {
     await waitFor(() => {
       expect(result.current.status).toBe("idle");
     });
-    setVisible(sentinel, true);
+    observers.setVisible(sentinel, true);
 
     ref.current = sentinel;
     rerender();
@@ -332,13 +282,13 @@ describe("useInfiniteScroll", () => {
 
     ref.current = after;
     rerender();
-    setVisible(before, true);
+    observers.setVisible(before, true);
     await act(async () => {
       await new Promise((resolve) => setTimeout(resolve, 20));
     });
     expect(loadPage).toHaveBeenCalledTimes(1);
 
-    setVisible(after, true);
+    observers.setVisible(after, true);
     await waitFor(() => {
       expect(loadPage).toHaveBeenCalledTimes(2);
     });
