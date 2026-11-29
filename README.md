@@ -1,7 +1,9 @@
 # 🍯 React Honey Hooks
 
+[![CI](https://github.com/abdelfatah-ashour/react-honey-hooks/actions/workflows/ci.yml/badge.svg)](https://github.com/abdelfatah-ashour/react-honey-hooks/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/react-honey-hooks)](https://www.npmjs.com/package/react-honey-hooks)
 [![npm downloads](https://img.shields.io/npm/dm/react-honey-hooks)](https://www.npmjs.com/package/react-honey-hooks)
+[![minzipped size](https://img.shields.io/bundlephobia/minzip/react-honey-hooks)](https://bundlephobia.com/package/react-honey-hooks)
 [![types: TypeScript](https://img.shields.io/npm/types/react-honey-hooks)](https://www.npmjs.com/package/react-honey-hooks)
 [![license: MIT](https://img.shields.io/npm/l/react-honey-hooks)](./LICENSE)
 
@@ -19,8 +21,9 @@ server-rendered React app, as well as in single-page apps built with Vite.
 - **TypeScript first.** Written in strict TypeScript with precise types, such as checked
   query param keys and typed DOM events. No `@types` package needed.
 - **Tiny and tree-shakeable.** Zero dependencies: `react` is the only peer dependency. All the
-  hooks together are about 12 kB minified and gzipped, and your bundle only includes the ones
-  you import. A test bundles each hook alone to keep it that way.
+  hooks together are about 17 kB minified and gzipped, but your bundle only includes the ones
+  you import: most are under 1 kB each. A test bundles each hook alone and fails if it grows
+  past its size budget.
 - **No `useCallback` needed.** Pass inline functions: hooks always call your latest callback
   without re-subscribing.
 - **Tested in real browsers.** Unit tests in jsdom, and end-to-end tests in Chromium, Firefox

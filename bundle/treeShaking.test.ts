@@ -1,5 +1,7 @@
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
 import { build } from "esbuild";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -7,6 +9,32 @@ const dist = resolve(root, "dist/index.js");
 const outfile = resolve(root, "one-hook.js");
 
 const hooks = Object.keys((await import(dist)) as Record<string, unknown>);
+
+const sizesFile = resolve(root, "bundle/sizes.json");
+
+/**
+ * `UPDATE_SIZES=1 npm run test:bundle` rewrites `bundle/sizes.json` from the hooks' current
+ * sizes, for when a hook grew on purpose or a new one was added.
+ */
+const updating = process.env.UPDATE_SIZES === "1";
+
+/** The budget for every hook together, minified and gzipped, in bytes. */
+const LIBRARY_BUDGET = 18_000;
+
+/** A hook's budget: its size plus 10%, rounded up to 10 bytes. */
+function budgetFor(size: number): number {
+  return Math.ceil((size * 1.1) / 10) * 10;
+}
+
+/** Each hook's size budget in bytes, minified and gzipped, from `bundle/sizes.json`. */
+const budgets: Record<string, number> = existsSync(sizesFile)
+  ? (JSON.parse(readFileSync(sizesFile, "utf8")) as Record<string, number>)
+  : {};
+
+/** The size of `code` minified and gzipped, in bytes, without its source map comment. */
+function gzippedSize(code: string): number {
+  return gzipSync(code.replace(/\n\/\/# sourceMappingURL=.*\n?$/, "")).length;
+}
 
 interface Bundle {
   code: string;
@@ -100,5 +128,48 @@ describe("bundling a single hook from dist", () => {
     expect(sources).toContain(`src/${hook}.ts`);
     const allowed = await importedBy(hook);
     expect(sources.filter((source) => !allowed.includes(source))).toEqual([]);
+  });
+});
+
+describe("size budgets", () => {
+  const measured: Record<string, number> = {};
+
+  afterAll(() => {
+    if (!updating) return;
+    const next = Object.fromEntries(
+      Object.entries(measured)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([hook, size]) => [hook, budgetFor(size)]),
+    );
+    writeFileSync(sizesFile, `${JSON.stringify(next, null, 2)}\n`);
+  });
+
+  it("keeps every hook together within the library's budget", async () => {
+    const size = gzippedSize((await bundleOnly(hooks.join(", "))).code);
+
+    expect(
+      size,
+      `the library is ${String(size)} B minified and gzipped, over its ${String(LIBRARY_BUDGET)} B budget`,
+    ).toBeLessThanOrEqual(LIBRARY_BUDGET);
+  });
+
+  it("has budgets only for hooks the package exports", () => {
+    expect(Object.keys(budgets).filter((hook) => !hooks.includes(hook))).toEqual([]);
+  });
+
+  it.each(hooks)("keeps %s within its budget", async (hook) => {
+    const size = gzippedSize((await bundleOnly(hook)).code);
+    measured[hook] = size;
+    if (updating) return;
+    const budget = budgets[hook];
+
+    expect(
+      budget,
+      `${hook} has no budget in bundle/sizes.json; it is ${String(size)} B`,
+    ).toBeDefined();
+    expect(
+      size,
+      `${hook} is ${String(size)} B minified and gzipped, over its ${String(budget)} B budget`,
+    ).toBeLessThanOrEqual(budget ?? 0);
   });
 });
