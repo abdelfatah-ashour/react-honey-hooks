@@ -114,5 +114,5 @@ npm run docs:start   # docs site dev server
 npm run check        # typecheck + lint + format check + unit + e2e + bundle + docs; must pass before committing
 npm run build        # tsup -> dist/
 # Unit tests on React 18, as CI runs them (`npm ci` goes back to React 19):
-npm install --no-save react@18 react-dom@18 && npm test
+npm install --no-save react@18 react-dom@18 && npx vitest run --project unit
 ```
