@@ -34,7 +34,6 @@ export const hooksAwaitingDemo: readonly string[] = [
   "useTheme",
   "useThrottledEffect",
   "useUnmount",
-  "useUpdateEffect",
   "useWakeLock",
   "useWebSocket",
 ];
