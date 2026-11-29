@@ -31,7 +31,8 @@ jobs:
       - run: npx publint && npx attw --pack .
 
   # The package supports React 18 too. The unit and server-rendering tests run on it here; the
-  # browser tests and the docs site stay on React 19, which the lockfile installs.
+  # browser tests and the docs site stay on React 19, which the lockfile installs. The docs
+  # tests are left out: they don't use React, and they need the docs site's dependencies.
   react-18:
     runs-on: ubuntu-latest
     steps:
@@ -42,4 +43,4 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm install --no-save react@18 react-dom@18
-      - run: npm test
+      - run: npx vitest run --project unit
