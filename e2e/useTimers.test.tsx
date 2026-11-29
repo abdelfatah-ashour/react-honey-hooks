@@ -16,7 +16,9 @@ function Ticker() {
 
   return (
     <>
-      <p>Ticks: {ticks}</p>
+      <p>
+        Ticks: <output>{ticks}</output>
+      </p>
       <button
         type="button"
         onClick={() => {
@@ -41,13 +43,16 @@ function Toast() {
 describe("useInterval and useTimeout in a real browser", () => {
   it("ticks repeatedly until paused, then stops", async () => {
     const screen = await render(<Ticker />);
-    await expect.element(screen.getByText("Ticks: 3")).toBeVisible();
+    const ticks = () => Number(screen.getByRole("status").element().textContent);
+    // Wait for a lower bound, not an exact count: the count moves every 50 ms, and a locator
+    // re-checks only every 500 ms after its first few tries, so it can skip past any one value.
+    await expect.poll(ticks).toBeGreaterThanOrEqual(3);
 
     await userEvent.click(screen.getByRole("button", { name: "Pause" }));
-    const paused = screen.getByText(/Ticks: \d+/).element().textContent;
+    const pausedAt = ticks();
     await new Promise((resolve) => setTimeout(resolve, 200));
 
-    expect(screen.getByText(/Ticks: \d+/).element().textContent).toBe(paused);
+    expect(ticks()).toBe(pausedAt);
   });
 
   it("dismisses a toast once after the delay", async () => {
