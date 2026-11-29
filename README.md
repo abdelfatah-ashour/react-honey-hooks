@@ -41,7 +41,9 @@ pnpm add react-honey-hooks
 yarn add react-honey-hooks
 ```
 
-Requires React 18 or newer.
+Requires React 18 or newer. See the
+[support policy](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/support) for the
+supported React versions and browsers, and how deprecations work.
 
 ## Quick start
 

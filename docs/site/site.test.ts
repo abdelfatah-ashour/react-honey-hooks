@@ -1,4 +1,4 @@
-import { createReadStream, existsSync, readdirSync, statSync } from "node:fs";
+import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { extname, join, normalize } from "node:path";
@@ -17,6 +17,14 @@ const exportedHooks = Object.keys(await import("../../src/index")).filter((name)
 const hooksWithDemos = readdirSync(fileURLToPath(new URL("../src/demos", import.meta.url)))
   .filter((file) => /^use\w+\.tsx$/.test(file))
   .map((file) => file.slice(0, -".tsx".length));
+
+/** The pages written by hand in `docs/docs/<page>.md`, with the title each one's front matter gives. */
+const handWrittenPages = readdirSync(fileURLToPath(new URL("../docs", import.meta.url)))
+  .filter((file) => file.endsWith(".md"))
+  .map((file) => {
+    const source = readFileSync(fileURLToPath(new URL(`../docs/${file}`, import.meta.url)), "utf8");
+    return { page: file.slice(0, -".md".length), title: /^title: (.+)$/m.exec(source)?.[1] };
+  });
 
 const types: Record<string, string> = {
   ".html": "text/html",
@@ -111,6 +119,18 @@ describe.concurrent("the built docs site", () => {
     expect(problems).toEqual([]);
     await page.close();
   });
+
+  it.for(handWrittenPages)(
+    "serves a working $page page",
+    async ({ page: name, title }, { expect }) => {
+      const { page, problems } = await open(`docs/${name}`);
+
+      expect(title).toBeDefined();
+      expect(await page.locator("article h1").textContent()).toBe(title);
+      expect(problems).toEqual([]);
+      await page.close();
+    },
+  );
 
   it.for(hooksWithDemos)("shows the live demo on the %s page", async (hook, { expect }) => {
     const { page, problems } = await open(`docs/hooks/${hook}`);
