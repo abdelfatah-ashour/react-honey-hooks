@@ -251,6 +251,80 @@ describe("useOfflineData", () => {
     expect(second).toHaveBeenCalledTimes(1);
   });
 
+  it("makes one fetch when the connection comes back, and doesn't abort it", () => {
+    setOnline(false);
+    const { fetcher, nth } = controlledFetcher<Price[]>();
+    renderHook(() => useOfflineData("prices", fetcher));
+
+    changeOnline(true);
+
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    expect(nth(0).signal.aborted).toBe(false);
+  });
+
+  it("makes one fetch for the new key when the key changed while offline", () => {
+    setOnline(false);
+    const { fetcher, nth } = controlledFetcher<Price[]>();
+    const { rerender } = renderHook(({ key }) => useOfflineData(key, fetcher), {
+      initialProps: { key: "prices" },
+    });
+
+    rerender({ key: "stock" });
+    changeOnline(true);
+
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    expect(nth(0).signal.aborted).toBe(false);
+  });
+
+  it("doesn't fetch again for an online event that didn't follow an offline one", async () => {
+    setOnline(true);
+    const fetcher = vi.fn(() => Promise.resolve([{ sku: "tea", cents: 250 }]));
+    const { result } = renderHook(() => useOfflineData("prices", fetcher));
+    await waitFor(() => {
+      expect(result.current.status).toBe("success");
+    });
+
+    changeOnline(true);
+
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    expect(result.current.status).toBe("success");
+  });
+
+  it("keeps fetching on reconnect after another hook for the same key unmounts", async () => {
+    setOnline(true);
+    const fetcher = vi.fn(() => Promise.resolve([{ sku: "tea", cents: 250 }]));
+    const other = renderHook(() => useOfflineData("prices", fetcher));
+    const { result } = renderHook(() => useOfflineData("prices", fetcher));
+    await waitFor(() => {
+      expect(result.current.status).toBe("success");
+    });
+    other.unmount();
+    fetcher.mockClear();
+
+    changeOnline(false);
+    changeOnline(true);
+
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    await waitFor(() => {
+      expect(result.current.status).toBe("success");
+    });
+  });
+
+  it("doesn't fetch a fresh copy on reconnect when refreshed while offline", () => {
+    setOnline(false);
+    save("prices", [{ sku: "tea", cents: 250 }], 30_000);
+    const fetcher = vi.fn(() => new Promise<Price[]>(() => {}));
+    const { result } = renderHook(() => useOfflineData("prices", fetcher, { maxAgeMs: 60_000 }));
+
+    act(() => {
+      result.current.refresh();
+    });
+    changeOnline(true);
+
+    expect(fetcher).not.toHaveBeenCalled();
+    expect(result.current.status).toBe("idle");
+  });
+
   it("shows data fetched by another hook with the same key", async () => {
     setOnline(true);
     const { fetcher, nth } = controlledFetcher<Price[]>();

@@ -4,6 +4,13 @@ All notable changes to react-honey-hooks are recorded here. The project follows
 [Semantic Versioning](https://semver.org/). Releases before 3.2.0 are described on the
 [GitHub releases page](https://github.com/abdelfatah-ashour/react-honey-hooks/releases).
 
+## Unreleased
+
+### Fixed
+
+- **`useOfflineData` on React 18:** reconnecting made two fetches, aborting the first. It now
+  makes one, as it already did on React 19.
+
 ## 3.3.0 - 2026-11-29
 
 Seven offline-first hooks (87 in all), and each hook's docs now live on its docs page.

@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { localStorageStore } from "./localStorageStore";
-import { isOnline, onlineStore } from "./onlineStore";
+import { isOnline, onlineStore, reconnectionCount } from "./onlineStore";
 import { attempt, createRuns, toError } from "./run";
 import { useLatest } from "./useLatest";
-import { useOnReconnect } from "./useOnReconnect";
 
 /**
  * How the latest fetch went: `"fetching"` while one is in progress, `"success"` or `"error"`
@@ -76,6 +75,10 @@ function getServerOnline(): boolean {
   return true;
 }
 
+function getServerReconnections(): number {
+  return 0;
+}
+
 /**
  * Stale-while-revalidate data that works offline: returns the copy of `fetcher`'s data saved in
  * `localStorage` under `key` straight away, even offline, and fetches a new one with
@@ -107,21 +110,33 @@ export function useOfflineData<T>(
   );
   const saved = useMemo(() => parseSaved<T>(raw), [raw]);
   const online = useSyncExternalStore(onlineStore.subscribe, isOnline, getServerOnline);
+  // Read from the same store as `online`, so reconnecting changes both in one render and starts
+  // one fetch. A separate reconnect listener would update in a second render, and React 18
+  // would start a fetch for each.
+  const reconnections = useSyncExternalStore(
+    onlineStore.subscribe,
+    reconnectionCount,
+    getServerReconnections,
+  );
   const fetcherRef = useLatest(fetcher);
   const [runs] = useState(createRuns);
   const [result, setResult] = useState<Result | null>(null);
-  /** Bumped to fetch again: on reconnecting, or `forced` by `refresh` even if fresh. */
-  const [generation, setGeneration] = useState({ count: 0, forced: false });
-  useOnReconnect(() => {
-    setGeneration(({ count }) => ({ count: count + 1, forced: false }));
+  /**
+   * Bumped by `refresh` to fetch again even if fresh, until the next reconnection: `forcedAt` is
+   * the reconnection count when it was called.
+   */
+  const [generation, setGeneration] = useState<{ count: number; forcedAt: number | null }>({
+    count: 0,
+    forcedAt: null,
   });
-  // Each fetch is for a request; a result only counts for the request it was fetched for.
-  const request = `${String(generation.count)}:${key}`;
+  // Each fetch is for a request, which reconnecting or refreshing starts; a result only counts
+  // for the request it was fetched for.
+  const request = `${String(generation.count)}:${String(reconnections)}:${key}`;
   const { maxAgeMs } = options;
   // Decided once per request and saved copy, not again on every render as the copy ages.
   // eslint-disable-next-line react-hooks/exhaustive-deps -- `request` marks a new decision.
   const fresh = useMemo(() => isFresh(saved, maxAgeMs), [saved, maxAgeMs, request]);
-  const shouldFetch = online && (generation.forced || !fresh);
+  const shouldFetch = online && (generation.forcedAt === reconnections || !fresh);
   const settled = result?.request === request ? result : null;
 
   useEffect(() => {
@@ -145,7 +160,7 @@ export function useOfflineData<T>(
   }, [shouldFetch, key, request, runs, fetcherRef]);
 
   const refresh = useCallback(() => {
-    setGeneration(({ count }) => ({ count: count + 1, forced: true }));
+    setGeneration(({ count }) => ({ count: count + 1, forcedAt: reconnectionCount() }));
   }, []);
 
   const status: OfflineDataStatus = settled ? settled.status : shouldFetch ? "fetching" : "idle";
