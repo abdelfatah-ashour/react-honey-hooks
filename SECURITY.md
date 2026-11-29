@@ -1,21 +1,26 @@
 # Security Policy
 
-## Supported Versions
+## Supported versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Only the latest major version gets security fixes. Fixes ship as a patch or minor release of
+that major.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+| Version | Supported |
+| ------- | --------- |
+| 3.x     | Yes       |
+| < 3.0   | No        |
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
-Use this section to tell people how to report a vulnerability.
+Please don't open a public issue for a security problem. Report it privately through
+[GitHub's private vulnerability reporting](https://github.com/abdelfatah-ashour/react-honey-hooks/security/advisories/new).
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Include the affected version, the hook, and the steps or code that show the problem. You'll
+get a reply within 7 days. If the report is confirmed, a fix is released and a GitHub
+security advisory is published, crediting you unless you'd rather not be named.
+
+## Release integrity
+
+Every version on npm is published from this repository's GitHub Actions workflow through npm
+trusted publishing, with [provenance](https://docs.npmjs.com/generating-provenance-statements)
+attached. You can check a version with `npm audit signatures`.

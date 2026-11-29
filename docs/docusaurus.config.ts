@@ -32,7 +32,7 @@ function libraryFromSource(): Plugin {
 
 const config: Config = {
   title: "React Honey Hooks",
-  tagline: "70+ small, typed, SSR-safe React hooks for React and Next.js",
+  tagline: "85+ small, typed, SSR-safe React hooks for React and Next.js",
   favicon: "img/favicon.svg",
 
   // GitHub Pages serves the project site at https://abdelfatah-ashour.github.io/react-honey-hooks/.

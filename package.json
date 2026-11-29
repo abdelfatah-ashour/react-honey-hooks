@@ -1,7 +1,7 @@
 {
   "name": "react-honey-hooks",
   "version": "3.3.0",
-  "description": "70+ typed, SSR-safe React hooks for React and Next.js: useLocalStorage, useDebouncedValue, useMediaQuery, useClickOutside, URL query params, timers, hotkeys, element size, browser APIs and more. TypeScript, zero dependencies, tree-shakeable.",
+  "description": "85+ typed, SSR-safe React hooks for React and Next.js: useLocalStorage, useDebouncedValue, useMediaQuery, useClickOutside, URL query params, timers, hotkeys, element size, browser APIs and more. TypeScript, zero dependencies, tree-shakeable.",
   "license": "MIT",
   "author": "Abdelfatah Ashour",
   "repository": {
