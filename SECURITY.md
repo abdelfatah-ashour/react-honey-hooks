@@ -3,7 +3,8 @@
 ## Supported versions
 
 Only the latest major version gets security fixes. Fixes ship as a patch or minor release of
-that major.
+that major. The [support policy](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/support)
+covers versions, deprecations and the supported React versions and browsers.
 
 | Version | Supported |
 | ------- | --------- |

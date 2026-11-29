@@ -47,6 +47,10 @@ A bug fix starts with a failing test that reproduces the bug.
 - Export each hook and its public types from `src/index.ts` as named exports.
 - Hooks must be SSR-safe and must not need memoised callbacks from callers.
 - Add a JSDoc comment to each exported hook, ending with `@see` and the hook's docs page URL.
+- Deprecate before removing, as the support policy promises: add `@deprecated` to the JSDoc,
+  naming the replacement, and log one `console.warn` in development only. Remove it only in a
+  major release. Nothing is deprecated yet, so the first deprecation adds a shared internal
+  helper for the warning.
 - Document each hook in `src/<hookName>.md`, in plain GitHub Markdown (no JSX or frontmatter):
   the heading `` # `useX` ``, a `ts` signature block, the prose, then `## Example` with a `tsx`
   example (TypeScript examples only). Link to another hook as `./useY.md`.
@@ -93,8 +97,9 @@ docs`), published to GitHub Pages at https://abdelfatah-ashour.github.io/react-h
   are git-ignored. `generateHookDocs` refuses a listed hook with no file, a file the list
   leaves out, a wrong title, a missing `## Example` or a broken `./useY.md` link, and
   `docs/tests/coverage.test.ts` runs it on the repo, so `npm test` catches these.
-- "Using with Next.js" (`docs/docs/nextjs.md`) and "Migrating" (`docs/docs/migrating.md`) are
-  written by hand.
+- "Using with Next.js" (`docs/docs/nextjs.md`), "Migrating" (`docs/docs/migrating.md`) and
+  "Support policy" (`docs/docs/support.md`) are written by hand. Keep the support policy true:
+  change it in the same PR as anything that changes what it promises.
 - Live demos live in `docs/src/demos/<hookName>.tsx`, embedded in the page with `<LiveDemo>`,
   and are tested with real user events in `docs/src/demos/<hookName>.test.tsx` (run by the e2e
   project against `dist/`). A hook without a demo must be listed in
