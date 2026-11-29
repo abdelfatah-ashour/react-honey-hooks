@@ -12,7 +12,6 @@ export const hooksAwaitingDemo: readonly string[] = [
   "useDrop",
   "useEventEmitter",
   "useEventTarget",
-  "useFavicon",
   "useFileDrop",
   "useFullscreen",
   "useGeolocation",
