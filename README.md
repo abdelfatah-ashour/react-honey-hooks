@@ -72,12 +72,12 @@ function Search() {
 Each hook's page on the docs site has its full description, an example and, for most hooks, a
 live demo.
 
-### URL and query string hooks
+### URL
 
 - [`useQuery`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useQuery): read the URL's query params
 - [`useQueryState`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useQueryState): read and update the URL's query params
 
-### State hooks
+### State
 
 - [`useToggle`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useToggle): a boolean with `toggle`, `setTrue` and `setFalse`
 - [`useCounter`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useCounter): a number with `inc`, `dec` and optional limits
@@ -93,13 +93,13 @@ live demo.
 - [`useDynamicList`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useDynamicList): a list of form rows with stable keys
 - [`useControllableValue`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useControllableValue): a value a component's parent can control, or not
 
-### Storage hooks: localStorage, sessionStorage and cookies
+### Storage
 
 - [`useLocalStorage`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useLocalStorage): state that survives reloads and syncs across tabs
 - [`useSessionStorage`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useSessionStorage): state that survives reloads in this tab only
 - [`useCookieState`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useCookieState): state kept in a cookie
 
-### Async and effect hooks
+### Effects
 
 - [`useAsync`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useAsync): run async work, keeping only the newest result
 - [`useAsyncEffect`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useAsyncEffect): an async effect, cancelled when it goes stale
@@ -110,7 +110,7 @@ live demo.
 - [`useUpdateEffect`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useUpdateEffect): an effect that skips the first render
 - [`useDeepCompareEffect`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useDeepCompareEffect): an effect that compares dependencies by contents
 
-### Debounce and throttle hooks
+### Rate limiting
 
 - [`useDebouncedValue`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useDebouncedValue): a value that waits for changes to settle
 - [`useDebouncedCallback`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useDebouncedCallback): a function that waits for calls to stop
@@ -119,7 +119,7 @@ live demo.
 - [`useThrottledCallback`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useThrottledCallback): a function that runs at most every few ms
 - [`useThrottledEffect`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useThrottledEffect): an effect that runs at most every few ms
 
-### Timer hooks
+### Timers
 
 - [`useInterval`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useInterval): run something every few milliseconds
 - [`useRafInterval`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useRafInterval): run something every few milliseconds, on animation frames
@@ -127,7 +127,7 @@ live demo.
 - [`useRafTimeout`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useRafTimeout): run something once after a delay, on an animation frame
 - [`useCountdown`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useCountdown): count down to a date
 
-### Event and user interaction hooks
+### Events
 
 - [`useEventListener`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useEventListener): listen to any DOM event, typed
 - [`useEventTarget`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useEventTarget): bind a form field's value to state
@@ -141,12 +141,12 @@ live demo.
 - [`useFileDrop`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useFileDrop): accept files dropped onto an element
 - [`useDrop`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useDrop): accept text, links and files dropped onto an element
 
-### Modal and dialog hooks
+### Dialogs
 
 - [`useScrollLock`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useScrollLock): stop the page scrolling behind a modal
 - [`useFocusTrap`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useFocusTrap): keep keyboard focus inside a modal
 
-### Layout, size and observer hooks
+### Layout
 
 - [`useElementSize`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useElementSize): measure an element as it resizes
 - [`useInView`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useInView): know when an element scrolls into view
@@ -158,7 +158,7 @@ live demo.
 - [`useMediaQuery`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useMediaQuery): match a CSS media query
 - [`useResponsive`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useResponsive): which screen-size breakpoints the viewport has reached
 
-### Browser API hooks
+### Browser
 
 - [`useCopyToClipboard`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useCopyToClipboard): copy text and show that it worked
 - [`useBroadcastChannel`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useBroadcastChannel): message other tabs of your site
@@ -175,20 +175,20 @@ live demo.
 - [`useDocumentTitle`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useDocumentTitle): set the browser tab's title
 - [`useFavicon`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useFavicon): set the browser tab's icon
 
-### Server rendering and user preference hooks
+### Environment
 
 - [`useIsClient`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useIsClient): render browser-only content without a hydration mismatch
 - [`usePrefersColorScheme`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/usePrefersColorScheme): follow the system's light or dark mode
 - [`useTheme`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useTheme): a light/dark/system theme switch that remembers the choice
 - [`usePrefersReducedMotion`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/usePrefersReducedMotion): respect the reduced-motion setting
 
-### Ref and callback hooks
+### Refs
 
 - [`useLatest`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useLatest): a ref that always holds the latest value
 - [`useStableCallback`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useStableCallback): a callback that never changes but calls the latest code
 - [`useEventEmitter`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useEventEmitter): an event channel between components
 
-### Offline-first hooks
+### Offline
 
 - [`useOnReconnect`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useOnReconnect): run something when the connection comes back
 - [`useOfflineQueue`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useOfflineQueue): an outbox that sends work done offline once back online
