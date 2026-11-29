@@ -4,7 +4,9 @@ All notable changes to react-honey-hooks are recorded here. The project follows
 [Semantic Versioning](https://semver.org/). Releases before 3.2.0 are described on the
 [GitHub releases page](https://github.com/abdelfatah-ashour/react-honey-hooks/releases).
 
-## Unreleased
+## 3.3.0 - 2026-11-29
+
+Seven offline-first hooks (87 in all), and each hook's docs now live on its docs page.
 
 ### Added
 
@@ -21,6 +23,7 @@ All notable changes to react-honey-hooks are recorded here. The project follows
   hook's full description and example moved to its docs page, and "Using with Next.js" and
   the migration guides moved to pages of their own. Links to sections of the README, such as
   `README.md#usetoggle`, no longer work; the docs pages' addresses are unchanged.
+- **Docs:** the hook categories have short names, such as "Storage" and "Rate limiting".
 
 ## 3.2.0 - 2026-11-28
 
