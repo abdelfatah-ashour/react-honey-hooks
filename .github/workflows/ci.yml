@@ -29,3 +29,17 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npx publint && npx attw --pack .
+
+  # The package supports React 18 too. The unit and server-rendering tests run on it here; the
+  # browser tests and the docs site stay on React 19, which the lockfile installs.
+  react-18:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save react@18 react-dom@18
+      - run: npm test
