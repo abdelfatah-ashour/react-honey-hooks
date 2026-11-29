@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question
+    url: https://github.com/abdelfatah-ashour/react-honey-hooks/discussions
+    about: Ask how to use a hook in Discussions.
+  - name: Security problem
+    url: https://github.com/abdelfatah-ashour/react-honey-hooks/security/advisories/new
+    about: Report a vulnerability privately, not in an issue.
