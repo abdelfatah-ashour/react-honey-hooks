@@ -1,77 +1,93 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
-import { render } from "vitest-browser-react";
+import { cleanup, render } from "vitest-browser-react";
 import Demo from "./useFavicon";
 
-let originalIcons: HTMLLinkElement[] = [];
+const ORIGINAL_FAVICON_HREF = "/original-favicon.svg";
+const ORIGINAL_FAVICON_TYPE = "image/svg+xml";
 
-function getTestFavicon(): HTMLLinkElement {
-  const icon = document.head.querySelector<HTMLLinkElement>("[data-test-favicon]");
+let originalIcons: Array<{
+  icon: HTMLLinkElement;
+  marker: Comment;
+}> = [];
 
-  if (!icon) {
-    throw new Error("Test favicon was not found");
-  }
-
-  return icon;
-}
+let testFavicon: HTMLLinkElement;
 
 beforeEach(() => {
-  originalIcons = Array.from(document.head.querySelectorAll<HTMLLinkElement>('link[rel~="icon"]'));
+  const icons = Array.from(document.head.querySelectorAll<HTMLLinkElement>('link[rel~="icon"]'));
 
-  originalIcons.forEach((icon) => {
-    icon.remove();
+  originalIcons = icons.map((icon) => {
+    const marker = document.createComment("original favicon");
+    icon.replaceWith(marker);
+
+    return { icon, marker };
   });
 
-  const icon = document.createElement("link");
-  icon.rel = "icon";
-  icon.href = "/original-favicon.svg";
-  icon.type = "image/svg+xml";
-  icon.dataset.testFavicon = "true";
+  testFavicon = document.createElement("link");
+  testFavicon.rel = "icon";
+  testFavicon.href = ORIGINAL_FAVICON_HREF;
+  testFavicon.type = ORIGINAL_FAVICON_TYPE;
+  testFavicon.dataset.testFavicon = "true";
 
-  document.head.append(icon);
+  document.head.append(testFavicon);
 });
 
-afterEach(() => {
-  document.head.querySelector("[data-test-favicon]")?.remove();
-  originalIcons.forEach((icon) => {
-    document.head.append(icon);
+afterEach(async () => {
+  await cleanup();
+  testFavicon.remove();
+
+  originalIcons.forEach(({ icon, marker }) => {
+    marker.replaceWith(icon);
   });
 });
 
 describe("useFavicon demo", () => {
-  it("changes the favicon and restores the original when disabled", async () => {
+  it("updates the favicon as unread messages change and restores the original", async () => {
     const screen = await render(<Demo />);
+    const status = screen.getByRole("status");
+    const toggle = screen.getByRole("button", { name: "Show unread in tab" });
 
-    expect(getTestFavicon().getAttribute("href")).toBe("/original-favicon.svg");
+    await expect.element(status).toHaveTextContent("2 unread messages");
+    await expect.element(toggle).toHaveAttribute("aria-pressed", "false");
 
-    await userEvent.click(
-      screen.getByRole("button", {
-        name: "Show notification favicon",
-      }),
-    );
+    expect(testFavicon.getAttribute("href")).toBe(ORIGINAL_FAVICON_HREF);
 
-    const restoreButton = screen.getByRole("button", {
-      name: "Restore original favicon",
-    });
+    await userEvent.click(toggle);
+    await expect.element(toggle).toHaveAttribute("aria-pressed", "true");
 
-    await expect.element(restoreButton).toHaveAttribute("aria-pressed", "true");
+    await expect.poll(() => testFavicon.getAttribute("href")).toMatch(/^data:image\/svg\+xml,/);
+
+    expect(testFavicon.getAttribute("type")).toBeNull();
+    expect(document.head.querySelectorAll('link[rel~="icon"]')).toHaveLength(1);
+
+    const twoUnreadFavicon = testFavicon.getAttribute("href");
+
+    await userEvent.click(screen.getByRole("button", { name: "New message" }));
+    await expect.element(status).toHaveTextContent("3 unread messages");
+
+    await expect.poll(() => testFavicon.getAttribute("href")).not.toBe(twoUnreadFavicon);
 
     await expect
-      .poll(() => getTestFavicon().getAttribute("href"))
-      .toMatch(/^data:image\/svg\+xml,/);
+      .poll(() => decodeURIComponent(testFavicon.getAttribute("href")?.split(",")[1] ?? ""))
+      .toContain(">3</text>");
 
-    expect(getTestFavicon().getAttribute("type")).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Mark all read" }));
+    await expect.element(status).toHaveTextContent("0 unread messages");
 
-    await userEvent.click(restoreButton);
+    await expect.poll(() => testFavicon.getAttribute("href")).toBe(ORIGINAL_FAVICON_HREF);
 
-    const showButton = screen.getByRole("button", {
-      name: "Show notification favicon",
-    });
+    expect(testFavicon.getAttribute("type")).toBe(ORIGINAL_FAVICON_TYPE);
 
-    await expect.element(showButton).toHaveAttribute("aria-pressed", "false");
+    await userEvent.click(screen.getByRole("button", { name: "New message" }));
+    await expect.element(status).toHaveTextContent("1 unread message");
 
-    await expect.poll(() => getTestFavicon().getAttribute("href")).toBe("/original-favicon.svg");
+    await expect.poll(() => testFavicon.getAttribute("href")).toMatch(/^data:image\/svg\+xml,/);
 
-    expect(getTestFavicon().getAttribute("type")).toBe("image/svg+xml");
+    await userEvent.click(toggle);
+    await expect.element(toggle).toHaveAttribute("aria-pressed", "false");
+
+    await expect.poll(() => testFavicon.getAttribute("href")).toBe(ORIGINAL_FAVICON_HREF);
+
+    expect(testFavicon.getAttribute("type")).toBe(ORIGINAL_FAVICON_TYPE);
   });
 });
