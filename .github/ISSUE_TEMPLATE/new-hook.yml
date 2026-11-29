@@ -1,0 +1,22 @@
+name: New hook
+description: Suggest a hook the library doesn't have.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would it help you do?
+      description: The problem in your app, before any API.
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: What might it look like?
+      description: A usage example. A rough sketch is fine.
+      render: tsx
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What do you use today?
+      description: Another library's hook, or your own code.

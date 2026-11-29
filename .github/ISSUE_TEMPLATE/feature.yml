@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest an option or a change to a hook that already exists.
+labels: [enhancement]
+body:
+  - type: input
+    id: hook
+    attributes:
+      label: Hook
+      placeholder: useDebouncedValue
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would it help you do?
+      description: The problem in your app, before any API.
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: What might it look like?
+      description: A usage example. A rough sketch is fine.
+      render: tsx

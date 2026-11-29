@@ -1,0 +1,45 @@
+name: Bug report
+description: A hook does something it shouldn't, or its docs are wrong.
+labels: [bug]
+body:
+  - type: input
+    id: hook
+    attributes:
+      label: Hook
+      placeholder: useLocalStorage
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: How to reproduce it
+      description: The smallest component that shows it, or a link to a StackBlitz or CodeSandbox.
+      render: tsx
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: react-honey-hooks version
+      placeholder: "3.3.0"
+    validations:
+      required: true
+  - type: input
+    id: react
+    attributes:
+      label: React version
+      placeholder: "19.2.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Framework and browser
+      description: Where it happens, if it matters.
+      placeholder: Next.js 16 App Router, Safari 26
