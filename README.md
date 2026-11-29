@@ -7,7 +7,7 @@
 
 📖 **[Documentation with live examples](https://abdelfatah-ashour.github.io/react-honey-hooks/)**
 
-**70+ small, typed React hooks for React and Next.js apps.** A TypeScript hooks library for
+**85+ small, typed React hooks for React and Next.js apps.** A TypeScript hooks library for
 state, `localStorage`, URL query params, debounce and throttle, timers, click outside,
 keyboard shortcuts, media queries, element size, browser APIs and more. Every hook is
 SSR-safe, so it works in the Next.js App Router and Pages Router, Remix and any other
