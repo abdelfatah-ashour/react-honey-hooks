@@ -23,6 +23,7 @@ export const hooksAwaitingDemo: readonly string[] = [
   "useMutationObserver",
   "useNetwork",
   "usePermission",
+  "usePolling",
   "usePrefersReducedMotion",
   "useQuery",
   "useQueryState",

@@ -6,7 +6,17 @@ All notable changes to react-honey-hooks are recorded here. The project follows
 
 ## Unreleased
 
+### Added
+
+- **`usePolling`:** fetches on mount and then every `intervalMs` after each call settles,
+  waiting while the tab is hidden or the browser is offline, with `refresh` to poll now.
+- **`useAsync`:** a `pollWhenOffline` option. Pass `false` to wait while the browser is offline
+  and poll as soon as it is back. It defaults to `true`, so polling works as before.
+
 ### Fixed
+
+- **`useAsync` polling:** changing `pollMs` after a call took effect only after the old wait,
+  and turning it on after a call never started polling. A new `pollMs` now restarts the wait.
 
 - **`useOfflineData` on React 18:** reconnecting made two fetches, aborting the first. It now
   makes one, as it already did on React 19.

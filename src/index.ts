@@ -130,6 +130,7 @@ export { useOnReconnect, type OnReconnectOptions } from "./useOnReconnect";
 export { usePageVisibility } from "./usePageVisibility";
 export { usePermission, type PermissionValue } from "./usePermission";
 export { usePersistentStorage, type PersistentStorage } from "./usePersistentStorage";
+export { usePolling, type PollingOptions, type PollingResult } from "./usePolling";
 export { usePrefersColorScheme, type ColorScheme } from "./usePrefersColorScheme";
 export { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 export { usePrevious } from "./usePrevious";

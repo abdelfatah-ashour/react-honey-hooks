@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { repeatDelay } from "./delay";
+import { isOnline, onlineStore } from "./onlineStore";
 import { isPageVisible, visibilityStore } from "./visibilityStore";
 import { createRuns, toError } from "./run";
 import { useLatest } from "./useLatest";
@@ -40,6 +41,11 @@ export interface AsyncOptions {
   pollMs?: number;
   /** Keep polling while the tab is hidden, instead of waiting for it to be shown. */
   pollWhenHidden?: boolean;
+  /**
+   * Keep polling while the browser is offline. Defaults to `true`; pass `false` to wait until
+   * it is back online.
+   */
+  pollWhenOffline?: boolean;
 }
 
 interface State<R> extends AsyncState<R> {
@@ -76,7 +82,8 @@ function wait(ms: number, signal: AbortSignal): Promise<void> {
  * then twice as long before each next try, while `status` stays `"pending"`; `shouldRetry` can
  * stop early, and aborting stops the retries. With `pollMs`, each call that settles (succeeding
  * or failing) is followed `pollMs` later by another with the same arguments; while the tab is
- * hidden it waits for it to be shown, unless `pollWhenHidden`. A new `run` restarts the wait,
+ * hidden it waits for it to be shown, unless `pollWhenHidden`, and with `pollWhenOffline: false`
+ * it waits while the browser is offline too. A new `run` or a new `pollMs` restarts the wait,
  * and `cancel` and unmounting stop polling. Without options it neither retries nor polls.
  *
  * @see https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useAsync
@@ -117,68 +124,96 @@ export function useAsync<A extends unknown[], R>(
     [latest, latestOptions],
   );
 
-  /** Cancels the poll that is waiting (for its timer, or for the tab to be shown), if any. */
+  /** Cancels the poll that is waiting (for its timer, the tab or the connection), if any. */
   const cancelPoll = useRef<(() => void) | undefined>(undefined);
   const stopPolling = () => {
     cancelPoll.current?.();
     cancelPoll.current = undefined;
   };
+  /** The arguments to poll with: the latest call's, until `cancel` or unmount. */
+  const pollArgs = useRef<A | undefined>(undefined);
+
+  /**
+   * Schedules the next poll, if polling: `start(...args)` after `pollMs`, once the tab and the
+   * connection allow it, as the options say. `start` stops the wait before it calls `fn`.
+   */
+  const schedulePoll = useCallback(
+    (args: A, start: (...args: A) => Promise<R | undefined>) => {
+      const delay = repeatDelay(latestOptions.current.pollMs);
+      if (delay === null) return;
+      const canPoll = () => {
+        const { pollWhenHidden = false, pollWhenOffline = true } = latestOptions.current;
+        return (pollWhenHidden || isPageVisible()) && (pollWhenOffline || isOnline());
+      };
+      const id = setTimeout(() => {
+        if (canPoll()) {
+          void start(...args);
+          return;
+        }
+        // Hidden or offline: poll as soon as both allow it again.
+        const onChange = () => {
+          if (canPoll()) void start(...args);
+        };
+        const stopWatchingVisibility = visibilityStore.subscribe(onChange);
+        const stopWatchingOnline = onlineStore.subscribe(onChange);
+        cancelPoll.current = () => {
+          stopWatchingVisibility();
+          stopWatchingOnline();
+        };
+      }, delay);
+      cancelPoll.current = () => {
+        clearTimeout(id);
+      };
+    },
+    [latestOptions],
+  );
 
   const run = useCallback(
     async function start(...args: A): Promise<R | undefined> {
       stopPolling();
+      pollArgs.current = args;
       const call = runs.start();
       setState((previous) => ({ ...previous, status: "pending" }));
-      /** Schedules the next poll, if polling, once this call has settled. */
-      const pollAgain = () => {
-        const { pollMs, pollWhenHidden = false } = latestOptions.current;
-        const delay = repeatDelay(pollMs);
-        if (delay === null) return;
-        const id = setTimeout(() => {
-          if (pollWhenHidden || isPageVisible()) {
-            cancelPoll.current = undefined;
-            void start(...args);
-            return;
-          }
-          // Hidden: poll as soon as the tab is shown again.
-          cancelPoll.current = visibilityStore.subscribe(() => {
-            if (!isPageVisible()) return;
-            stopPolling();
-            void start(...args);
-          });
-        }, delay);
-        cancelPoll.current = () => {
-          clearTimeout(id);
-        };
-      };
       try {
         const data = await attempt(call.signal, args);
         if (!call.isLatest()) return undefined;
         setState({ status: "success", settled: "success", data, error: undefined });
-        pollAgain();
+        schedulePoll(args, start);
         return data;
       } catch (thrown) {
         if (!call.isLatest()) return undefined;
         const error = toError(thrown);
         setState((previous) => ({ ...previous, status: "error", settled: "error", error }));
-        pollAgain();
+        schedulePoll(args, start);
         return undefined;
       } finally {
         call.finish();
       }
     },
-    [attempt, runs, latestOptions],
+    [attempt, runs, schedulePoll],
   );
 
   const cancel = useCallback(() => {
     stopPolling();
+    pollArgs.current = undefined;
     if (!runs.abort()) return;
     setState((previous) => ({ ...previous, status: previous.settled }));
   }, [runs]);
 
+  // A new `pollMs` restarts the wait, or starts or stops polling, once a call has settled; a
+  // call in progress reads it when it settles.
+  const { pollMs } = options;
+  useEffect(() => {
+    const args = pollArgs.current;
+    if (!args || runs.busy()) return;
+    stopPolling();
+    schedulePoll(args, run);
+  }, [pollMs, run, runs, schedulePoll]);
+
   useEffect(
     () => () => {
       stopPolling();
+      pollArgs.current = undefined;
       runs.abort();
     },
     [runs],
