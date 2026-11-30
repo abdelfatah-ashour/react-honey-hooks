@@ -1,4 +1,3 @@
-
 import { Fragment, useState } from "react";
 import { useUpdateEffect } from "react-honey-hooks";
 
@@ -9,10 +8,7 @@ export default function UseUpdateEffectDemo() {
 
   useUpdateEffect(() => {
     const updatedName = name.trim() || "stranger";
-    setChanges((current) => [
-      ...current,
-      `Name changed to ${updatedName}`,
-    ]);
+    setChanges((current) => [...current, `Name changed to ${updatedName}`]);
   }, [name]);
 
   return (
@@ -33,10 +29,10 @@ export default function UseUpdateEffectDemo() {
         {changes.length === 0
           ? "No changes yet. The effect was skipped on the first render."
           : changes.map((change, index) => (
-            <Fragment key={index}>
-              {index > 0 && " · "}
-              <span>{change}</span>
-            </Fragment>
+              <Fragment key={index}>
+                {index > 0 && " · "}
+                <span>{change}</span>
+              </Fragment>
             ))}
       </output>
     </div>

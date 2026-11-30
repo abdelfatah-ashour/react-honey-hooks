@@ -1,4 +1,3 @@
-
 import { describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
@@ -15,9 +14,7 @@ describe("useUpdateEffect demo", () => {
 
     await expect
       .element(activityLog)
-      .toHaveTextContent(
-        "No changes yet. The effect was skipped on the first render.",
-      );
+      .toHaveTextContent("No changes yet. The effect was skipped on the first render.");
 
     await userEvent.clear(nameInput);
 
@@ -27,9 +24,7 @@ describe("useUpdateEffect demo", () => {
 
     await userEvent.type(nameInput, "Atmika");
 
-    await expect
-      .element(screen.getByText("Name changed to Atmika", { exact: true }))
-      .toBeVisible();
+    await expect.element(screen.getByText("Name changed to Atmika", { exact: true })).toBeVisible();
 
     await userEvent.clear(nameInput);
     await userEvent.type(nameInput, "Atharva");
