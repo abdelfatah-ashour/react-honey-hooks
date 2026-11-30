@@ -1,10 +1,15 @@
 {
-  "extends": "@docusaurus/tsconfig",
   "compilerOptions": {
-    "strict": true,
-    "jsx": "react-jsx",
-    "baseUrl": ".",
+    "target": "ES2022",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "allowJs": true,
+    "esModuleInterop": true,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
     "paths": {
       "@site/*": ["./*"],
       "react-honey-hooks": ["../src/index.ts"]
