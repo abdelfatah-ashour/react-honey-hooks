@@ -2,7 +2,7 @@ import { act, renderHook } from "@testing-library/react";
 import { createElement } from "react";
 import { renderOnServer } from "./testing/renderOnServer";
 import { useAsync } from "./useAsync";
-import { changeVisibility } from "./testing/pageState";
+import { changeOnline, changeVisibility } from "./testing/pageState";
 
 /** A promise the test settles when it chooses. */
 function deferred<T>() {
@@ -390,6 +390,126 @@ describe("useAsync with polling", () => {
     });
     expect(fn).toHaveBeenCalledTimes(3);
     expect(result.current).toMatchObject({ status: "success", data: 3 });
+  });
+
+  it("restarts the wait with the last arguments when pollMs changes", async () => {
+    const fn = counter();
+    const { result, rerender } = renderHook(({ ms }) => useAsync(fn, { pollMs: ms }), {
+      initialProps: { ms: 10_000 },
+    });
+    await act(async () => {
+      void result.current.run("lobby");
+      await vi.advanceTimersByTimeAsync(1000);
+    });
+
+    rerender({ ms: 500 });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(499);
+    });
+    expect(fn).toHaveBeenCalledTimes(1);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1);
+    });
+    expect(fn).toHaveBeenCalledTimes(2);
+    expect(fn).toHaveBeenLastCalledWith(expect.any(AbortSignal), "lobby");
+  });
+
+  it("starts polling when pollMs is turned on after a call, but not after cancel", async () => {
+    const fn = counter();
+    const { result, rerender } = renderHook(
+      ({ ms }: { ms: number | undefined }) => useAsync(fn, ms === undefined ? {} : { pollMs: ms }),
+      { initialProps: { ms: undefined as number | undefined } },
+    );
+    await act(async () => {
+      void result.current.run("lobby");
+      await vi.advanceTimersByTimeAsync(5000);
+    });
+
+    rerender({ ms: 1000 });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1000);
+    });
+    expect(fn).toHaveBeenCalledTimes(2);
+
+    act(() => {
+      result.current.cancel();
+    });
+    rerender({ ms: 500 });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(10_000);
+    });
+    expect(fn).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not start polling when pollMs changes before the first run", async () => {
+    const fn = counter();
+    const { rerender } = renderHook(({ ms }) => useAsync(fn, { pollMs: ms }), {
+      initialProps: { ms: 1000 },
+    });
+    rerender({ ms: 500 });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(10_000);
+    });
+    expect(fn).not.toHaveBeenCalled();
+  });
+
+  it("keeps polling while offline by default", async () => {
+    const fn = counter();
+    changeOnline(false);
+    const { result } = renderHook(() => useAsync(fn, { pollMs: 1000 }));
+    await act(async () => {
+      void result.current.run("lobby");
+      await vi.advanceTimersByTimeAsync(2000);
+    });
+    expect(fn).toHaveBeenCalledTimes(3);
+  });
+
+  it("with pollWhenOffline false, waits while offline and polls as soon as it is back", async () => {
+    const fn = counter();
+    const { result } = renderHook(() => useAsync(fn, { pollMs: 1000, pollWhenOffline: false }));
+    await act(async () => {
+      void result.current.run("lobby");
+      await vi.advanceTimersByTimeAsync(0);
+    });
+
+    changeOnline(false);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(10_000);
+    });
+    expect(fn).toHaveBeenCalledTimes(1);
+
+    changeOnline(true);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    expect(fn).toHaveBeenCalledTimes(2);
+    expect(fn).toHaveBeenLastCalledWith(expect.any(AbortSignal), "lobby");
+  });
+
+  it("with pollWhenOffline false, waits until both online and shown", async () => {
+    const fn = counter();
+    const { result } = renderHook(() => useAsync(fn, { pollMs: 1000, pollWhenOffline: false }));
+    await act(async () => {
+      void result.current.run("lobby");
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    changeOnline(false);
+    changeVisibility("hidden");
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1000);
+    });
+
+    changeVisibility("visible");
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    expect(fn).toHaveBeenCalledTimes(1);
+
+    changeOnline(true);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    expect(fn).toHaveBeenCalledTimes(2);
   });
 
   it("stops polling on unmount, and a new run restarts the wait with its own arguments", async () => {

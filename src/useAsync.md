@@ -10,6 +10,7 @@ interface AsyncOptions {
   retry?: RetryOptions;
   pollMs?: number;
   pollWhenHidden?: boolean;
+  pollWhenOffline?: boolean; // true unless given
 }
 
 interface RetryOptions {
@@ -47,8 +48,12 @@ Two options add behaviour, and neither is on unless given:
   can stop early, such as for a 404. Cancelling or a newer call stops the retries.
 - `pollMs` runs the call again, with the same arguments, `pollMs` after each call settles,
   whether it succeeded or failed. While the tab is hidden it waits for the tab to be shown, then
-  polls at once, unless `pollWhenHidden` is set. A new `run` restarts the wait, and `cancel` and
-  unmounting stop polling.
+  polls at once, unless `pollWhenHidden` is set. With `pollWhenOffline: false` it also waits
+  while the browser is offline, and polls as soon as the connection is back. A new `run` or a
+  new `pollMs` restarts the wait, so turning `pollMs` on after a call starts polling, and
+  `cancel` and unmounting stop polling.
+
+To poll from the moment a component mounts, use [`usePolling`](./usePolling.md).
 
 ## Example
 

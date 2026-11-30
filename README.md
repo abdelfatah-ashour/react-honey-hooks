@@ -108,6 +108,7 @@ live demo.
 
 - [`useAsync`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useAsync): run async work, keeping only the newest result
 - [`useAsyncEffect`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useAsyncEffect): an async effect, cancelled when it goes stale
+- [`usePolling`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/usePolling): fetch now and every few seconds, pausing while hidden or offline
 - [`useLockFn`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useLockFn): stop an async action running twice at once
 - [`useScript`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useScript): load an external script once
 - [`useMount`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useMount): run something once when a component mounts

@@ -1,5 +1,5 @@
 {
-  "useAsync": 1250,
+  "useAsync": 1470,
   "useAsyncEffect": 390,
   "useBeforeUnload": 650,
   "useBroadcastChannel": 370,
@@ -53,6 +53,7 @@
   "usePageVisibility": 400,
   "usePermission": 480,
   "usePersistentStorage": 530,
+  "usePolling": 1560,
   "usePrefersColorScheme": 330,
   "usePrefersReducedMotion": 310,
   "usePrevious": 240,
