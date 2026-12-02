@@ -6,7 +6,6 @@ export const hooksAwaitingDemo: readonly string[] = [
   "useGeolocation",
   "useInfiniteScroll",
   "useIsClient",
-  "useMount",
   "useNetwork",
   "usePermission",
   "usePolling",
