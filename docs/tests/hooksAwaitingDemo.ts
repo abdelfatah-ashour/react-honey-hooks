@@ -6,7 +6,6 @@ export const hooksAwaitingDemo: readonly string[] = [
   "useBeforeUnload",
   "useControllableValue",
   "useDeepCompareEffect",
-  "useDrop",
   "useEventEmitter",
   "useEventTarget",
   "useFileDrop",
