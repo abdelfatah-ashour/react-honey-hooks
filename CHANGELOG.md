@@ -10,6 +10,9 @@ All notable changes to react-honey-hooks are recorded here. The project follows
 
 - **`usePolling`:** fetches on mount and then every `intervalMs` after each call settles,
   waiting while the tab is hidden or the browser is offline, with `refresh` to poll now.
+- **`useVisualViewport`:** the visual viewport's size, offsets and `scale` from
+  `window.visualViewport`, updating as the user zooms, pans or opens the on-screen keyboard.
+  It falls back to the window's inner size where the API is missing.
 - **`useAsync`:** a `pollWhenOffline` option. Pass `false` to wait while the browser is offline
   and poll as soon as it is back. It defaults to `true`, so polling works as before.
 
