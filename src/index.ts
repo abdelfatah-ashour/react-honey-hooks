@@ -178,6 +178,7 @@ export {
 } from "./useUndoState";
 export { useUnmount } from "./useUnmount";
 export { useUpdateEffect } from "./useUpdateEffect";
+export { useVisualViewport, type VisualViewportState } from "./useVisualViewport";
 export { useWakeLock, type WakeLock } from "./useWakeLock";
 export {
   useWebSocket,

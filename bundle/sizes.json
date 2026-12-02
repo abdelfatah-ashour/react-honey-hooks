@@ -83,6 +83,7 @@
   "useUndoState": 670,
   "useUnmount": 250,
   "useUpdateEffect": 240,
+  "useVisualViewport": 650,
   "useWakeLock": 790,
   "useWebSocket": 790,
   "useWindowScroll": 380,

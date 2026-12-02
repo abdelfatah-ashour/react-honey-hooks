@@ -159,6 +159,7 @@ live demo.
 - [`useInfiniteScroll`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useInfiniteScroll): load a list page by page as it scrolls
 - [`useMutationObserver`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useMutationObserver): react to changes in an element's content
 - [`useWindowSize`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useWindowSize): the window's width and height
+- [`useVisualViewport`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useVisualViewport): the part of the page in view, after zoom and the on-screen keyboard
 - [`useScroll`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useScroll): an element's scroll position
 - [`useWindowScroll`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useWindowScroll): the page's scroll position
 - [`useMediaQuery`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useMediaQuery): match a CSS media query
