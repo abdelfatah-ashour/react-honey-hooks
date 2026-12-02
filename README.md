@@ -176,6 +176,7 @@ live demo.
 - [`usePermission`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/usePermission): whether a browser permission is granted
 - [`useGeolocation`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useGeolocation): the user's position
 - [`useWakeLock`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useWakeLock): keep the screen on
+- [`useShare`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useShare): open the device's share sheet, with a fallback where there is none
 - [`useFullscreen`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useFullscreen): show an element fullscreen
 - [`useBeforeUnload`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useBeforeUnload): warn before leaving with unsaved changes
 - [`useDocumentTitle`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useDocumentTitle): set the browser tab's title
