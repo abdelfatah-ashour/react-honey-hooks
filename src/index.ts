@@ -129,6 +129,7 @@ export {
 export { useOnlineStatus } from "./useOnlineStatus";
 export { useOnReconnect, type OnReconnectOptions } from "./useOnReconnect";
 export { usePageVisibility } from "./usePageVisibility";
+export { usePagination, type Pagination, type PaginationOptions } from "./usePagination";
 export { usePermission, type PermissionValue } from "./usePermission";
 export { usePersistentStorage, type PersistentStorage } from "./usePersistentStorage";
 export { usePolling, type PollingOptions, type PollingResult } from "./usePolling";

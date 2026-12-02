@@ -52,6 +52,7 @@
   "useOnlineStatus": 450,
   "useOnReconnect": 700,
   "usePageVisibility": 400,
+  "usePagination": 710,
   "usePermission": 480,
   "usePersistentStorage": 530,
   "usePolling": 1560,

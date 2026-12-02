@@ -19,7 +19,7 @@ const sizesFile = resolve(root, "bundle/sizes.json");
 const updating = process.env.UPDATE_SIZES === "1";
 
 /** The budget for every hook together, minified and gzipped, in bytes. */
-const LIBRARY_BUDGET = 18_000;
+const LIBRARY_BUDGET = 20_000;
 
 /** A hook's budget: its size plus 10%, rounded up to 10 bytes. */
 function budgetFor(size: number): number {
