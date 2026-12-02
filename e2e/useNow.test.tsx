@@ -27,8 +27,10 @@ describe("useNow in a real browser", () => {
 
     await expect.poll(text, { timeout: 2000 }).not.toBe(mounted);
 
-    // Lined up with the second, not 1000 ms after mounting, give or take a late timer.
-    expect(new Date(text()).getMilliseconds()).toBeLessThan(200);
+    // Lined up with the second, not 1000 ms after mounting. Measured to the nearest second, so
+    // the check doesn't depend on which side of it the browser's timer lands.
+    const ms = new Date(text()).getMilliseconds();
+    expect(Math.min(ms, 1000 - ms)).toBeLessThan(200);
   });
 
   it("keeps its date while stopped and catches up as soon as it starts again", async () => {
