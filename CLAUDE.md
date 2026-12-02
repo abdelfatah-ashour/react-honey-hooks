@@ -43,6 +43,11 @@ A bug fix starts with a failing test that reproduces the bug.
   It also fails if a hook grows past its budget in `bundle/sizes.json` (its size plus 10%,
   minified and gzipped) or all of them pass 20 kB. When a hook grows on purpose or is added,
   run `UPDATE_SIZES=1 npm run test:bundle` and commit the new budgets.
+- CI (`.github/workflows/ci.yml`) splits `npm run check` into parallel jobs, and the browser
+  jobs run in Playwright's container image so they skip installing system libraries with apt.
+  `ci/workflows.test.ts` fails if a script `check` runs is missing from `ci.yml`, or if an image
+  tag isn't the Playwright version in `package-lock.json`. When Playwright is bumped, change
+  every `mcr.microsoft.com/playwright:v<version>-noble` tag in `.github/workflows/` with it.
 - No runtime dependencies: only `react` as a peer dependency.
 - Export each hook and its public types from `src/index.ts` as named exports.
 - Hooks must be SSR-safe and must not need memoised callbacks from callers.

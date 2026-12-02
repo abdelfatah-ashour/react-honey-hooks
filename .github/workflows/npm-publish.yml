@@ -14,20 +14,22 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write # create the git tag and GitHub release
-  id-token: write # npm trusted publishing (OIDC) and provenance
+  contents: read
 
 jobs:
-  release:
+  version:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      dist-tag: ${{ steps.version.outputs.dist-tag }}
+      prerelease: ${{ steps.version.outputs.prerelease }}
+      publish: ${{ steps.version.outputs.publish }}
     steps:
       - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v7
         with:
-          # Trusted publishing needs Node >= 22.14 and npm >= 11.5.1; Node 24 ships both.
           node-version: 24
-          registry-url: https://registry.npmjs.org/
 
       - name: Read version and check npm
         id: version
@@ -53,41 +55,79 @@ jobs:
             echo "::notice::Publishing $name@$version."
           fi
 
-      - if: steps.version.outputs.publish == 'true'
-        run: npm ci
+  # Runs `npm run check` in Playwright's image, which ships the browsers and the system
+  # libraries they need. Its tag must be the Playwright version package-lock.json installs;
+  # ci/workflows.test.ts checks it. The image has no `gh`, so the release job runs outside it.
+  check:
+    needs: version
+    if: needs.version.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            docs/package-lock.json
+
+      - run: npm ci
 
       # `npm run check` typechecks, builds and tests the docs site, which has its own packages.
-      - if: steps.version.outputs.publish == 'true'
-        run: npm ci --prefix docs
+      - run: npm ci --prefix docs
 
-      - if: steps.version.outputs.publish == 'true'
-        run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run check
 
-      - if: steps.version.outputs.publish == 'true'
-        run: npm run check
+  release:
+    needs: [version, check]
+    # Also runs when check was skipped because npm already has the version, so a re-run fills in
+    # a release that failed to be created last time. Never runs when check failed.
+    if: ${{ !cancelled() && needs.version.result == 'success' && (needs.check.result == 'success' || needs.check.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the git tag and GitHub release
+      id-token: write # npm trusted publishing (OIDC) and provenance
+    env:
+      PUBLISH: ${{ needs.version.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v7
 
-      - if: steps.version.outputs.publish == 'true'
+      - uses: actions/setup-node@v7
+        with:
+          # Trusted publishing needs Node >= 22.14 and npm >= 11.5.1; Node 24 ships both.
+          node-version: 24
+          registry-url: https://registry.npmjs.org/
+
+      - if: env.PUBLISH == 'true'
+        run: npm ci
+
+      - if: env.PUBLISH == 'true'
         run: npm run build
 
       - name: Validate package shape
-        if: steps.version.outputs.publish == 'true'
+        if: env.PUBLISH == 'true'
         run: npx publint && npx attw --pack .
 
       # Authenticates through npm trusted publishing (OIDC), so no npm token is stored.
-      # Provenance is attached automatically. check and build already ran above, so
+      # Provenance is attached automatically. The check job and the build above already ran, so
       # prepublishOnly is skipped. If npm refuses the publish, re-run with --loglevel verbose
       # to see the OIDC token exchange error.
       - name: Publish to npm
-        if: steps.version.outputs.publish == 'true'
-        run: npm publish --ignore-scripts --access public --tag "${{ steps.version.outputs.dist-tag }}"
+        if: env.PUBLISH == 'true'
+        run: npm publish --ignore-scripts --access public --tag "${{ needs.version.outputs.dist-tag }}"
 
       # Runs even when npm already has the version, so a re-run fills in a release that
       # failed to be created last time.
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: v${{ steps.version.outputs.version }}
-          PRERELEASE: ${{ steps.version.outputs.prerelease }}
+          TAG: v${{ needs.version.outputs.version }}
+          PRERELEASE: ${{ needs.version.outputs.prerelease }}
         run: |
           if gh release view "$TAG" > /dev/null 2>&1; then
             echo "Release $TAG already exists."

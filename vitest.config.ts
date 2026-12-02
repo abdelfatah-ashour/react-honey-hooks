@@ -321,6 +321,16 @@ export default defineConfig({
       },
       {
         extends: true,
+        // Checks the GitHub Actions workflows against package.json and the lockfile.
+        test: {
+          name: "ci",
+          environment: "node",
+          globals: true,
+          include: ["ci/**/*.test.ts"],
+        },
+      },
+      {
+        extends: true,
         // Bundle tests read the built package, so `npm run test:bundle` builds it first.
         test: {
           name: "bundle",
