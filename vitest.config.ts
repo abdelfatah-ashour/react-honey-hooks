@@ -165,6 +165,7 @@ const EXCLUSIVE_E2E = [
   "docs/src/demos/useOnlineStatus.test.tsx",
   "docs/src/demos/useOnReconnect.test.tsx",
   "docs/src/demos/useFullscreen.test.tsx",
+  "docs/src/demos/usePermission.test.tsx",
 ];
 
 /** A project running files from `e2e/` in real browsers against the built bundle. */
