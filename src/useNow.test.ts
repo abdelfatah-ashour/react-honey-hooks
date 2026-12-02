@@ -117,6 +117,41 @@ describe("useNow", () => {
     expect(result.current).toEqual(new Date("2026-01-01T10:00:02.000Z"));
   });
 
+  it("doesn't tick before the boundary when a timer fires a few ms early", () => {
+    const rendered: (Date | null)[] = [];
+    renderHook(() => {
+      rendered.push(useNow(1000));
+    });
+    // Setting the wall clock back makes the next timer fire 5 ms before the second it aims
+    // at, as Firefox's timers sometimes do.
+    vi.setSystemTime(new Date("2026-01-01T10:00:00.395Z"));
+    advance(600);
+    advance(5);
+    // And the next one 3 ms before 10:00:02.
+    vi.setSystemTime(new Date("2026-01-01T10:00:00.997Z"));
+    advance(1000);
+    advance(3);
+    advance(1000);
+
+    // Each second once, in order: no early tick showing the old second, and none skipped.
+    expect(rendered).toEqual([
+      new Date("2026-01-01T10:00:00.400Z"),
+      new Date("2026-01-01T10:00:01.000Z"),
+      new Date("2026-01-01T10:00:02.000Z"),
+      new Date("2026-01-01T10:00:03.000Z"),
+    ]);
+  });
+
+  it("ticks on the first boundary after the wall clock is set back an hour", () => {
+    const { result } = renderHook(() => useNow(1000));
+    vi.setSystemTime(new Date("2026-01-01T09:00:00.400Z"));
+
+    advance(600);
+    expect(result.current).toEqual(new Date("2026-01-01T09:00:01.000Z"));
+    advance(1000);
+    expect(result.current).toEqual(new Date("2026-01-01T09:00:02.000Z"));
+  });
+
   it("keeps the date and ticks on the new interval's boundary when intervalMs changes", () => {
     const { result, rerender } = renderHook(({ intervalMs }) => useNow(intervalMs), {
       initialProps: intervalProps(1000),

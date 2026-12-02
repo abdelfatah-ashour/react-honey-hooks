@@ -2,11 +2,14 @@ import { useEffect, useState } from "react";
 import { repeatDelay } from "./delay";
 import { useIsClient } from "./useIsClient";
 
+/** How many whole intervals have passed since the Unix epoch at `time`. */
+function period(time: number, interval: number): number {
+  return Math.floor(time / interval);
+}
+
 /** Whether a boundary of `interval` has passed since `date`, so it is out of date. */
 function isBehind(date: Date, interval: number | null): boolean {
-  return (
-    interval !== null && Math.floor(date.getTime() / interval) < Math.floor(Date.now() / interval)
-  );
+  return interval !== null && period(date.getTime(), interval) < period(Date.now(), interval);
 }
 
 /**
@@ -38,12 +41,18 @@ export function useNow(intervalMs: number | null = 1000): Date | null {
     // again even when the last one came late.
     let id: ReturnType<typeof setTimeout>;
     const scheduleTick = () => {
+      const scheduledAt = Date.now();
       id = setTimeout(
         () => {
-          setState({ now: new Date(), interval });
+          // A timer can fire a few ms early (Firefox's do), before the boundary it aimed at.
+          // Ticking then would show the old second again, so it waits out the rest instead. A
+          // boundary crossed either way counts, so a wall clock set back ticks on time too.
+          if (period(Date.now(), interval) !== period(scheduledAt, interval)) {
+            setState({ now: new Date(), interval });
+          }
           scheduleTick();
         },
-        interval - (Date.now() % interval),
+        interval - (scheduledAt % interval),
       );
     };
     scheduleTick();

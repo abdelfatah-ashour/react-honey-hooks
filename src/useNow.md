@@ -15,7 +15,8 @@ returns the time from the very first render (see [`useIsClient`](./useIsClient.m
 Ticks land on multiples of `intervalMs` since the Unix epoch rather than `intervalMs` after
 the component mounted, so every `useNow(1000)` on the page ticks together on the second and
 `useNow(60_000)` ticks on the minute. A tick that comes late, for example after the computer
-sleeps, doesn't push the next one back. The boundaries are counted in UTC, so an hourly tick
+sleeps, doesn't push the next one back, and a timer that fires a few milliseconds early waits
+for the boundary rather than showing the old second again. The boundaries are counted in UTC, so an hourly tick
 lands on the hour only in time zones a whole number of hours from UTC. Ticking doesn't pause
 while the tab is hidden, since browsers already slow timers in background tabs.
 
