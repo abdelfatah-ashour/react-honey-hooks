@@ -71,6 +71,7 @@
   "useSessionStorage": 740,
   "useSet": 340,
   "useSetState": 320,
+  "useShare": 520,
   "useStableCallback": 280,
   "useStep": 490,
   "useTextSelection": 650,
