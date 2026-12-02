@@ -69,5 +69,6 @@ The demo appears on the hook's page on its own.
 
 ## Pull requests
 
-Keep a pull request to one change, and say what it changes and why. CI runs `npm run check`
-on Node 22 and 24, and the unit tests on React 18.
+Keep a pull request to one change, and say what it changes and why. CI runs everything in
+`npm run check`, split into parallel jobs: the Node checks on Node 22 and 24, the browser tests
+once per browser, and the unit tests again on React 18.

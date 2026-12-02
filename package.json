@@ -99,8 +99,8 @@
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
-    "test": "vitest run --project unit --project docs",
-    "test:watch": "vitest --project unit --project docs",
+    "test": "vitest run --project unit --project docs --project ci",
+    "test:watch": "vitest --project unit --project docs --project ci",
     "test:e2e": "tsup && vitest run --project e2e --project e2e-exclusive",
     "test:bundle": "tsup && vitest run --project bundle",
     "typecheck": "tsc --noEmit && npm --prefix docs run typecheck",
@@ -142,6 +142,7 @@
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.2",
     "vitest-browser-react": "^2.3.0",
-    "ws": "^8.23.1"
+    "ws": "^8.23.1",
+    "yaml": "^2.9.1"
   }
 }

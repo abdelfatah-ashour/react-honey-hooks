@@ -26,6 +26,7 @@
     "src",
     "e2e",
     "bundle",
+    "ci",
     "docs/scripts",
     "docs/tests",
     "docs/site",

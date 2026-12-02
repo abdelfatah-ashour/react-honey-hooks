@@ -5,8 +5,18 @@ on:
     branches: [master]
   pull_request:
 
+# A new push to a pull request cancels the run for the push before it. Runs on master all finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# The jobs run `npm run check` between them, in parallel. ci/workflows.test.ts fails if a script
+# `check` runs is left out here.
 jobs:
-  check:
+  # The checks that run in Node, on each Node version the dev toolchain supports. What runs in
+  # the browser doesn't depend on Node, so the browser jobs below run on one version only.
+  static:
+    name: static (Node ${{ matrix.node-version }})
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -22,13 +32,56 @@ jobs:
             package-lock.json
             docs/package-lock.json
       - run: npm ci
-      # `npm run check` builds the docs site and tests it in a real browser.
+      # The typecheck covers the docs site, which has its own packages.
       - run: npm ci --prefix docs
-      # e2e tests run the built bundle in real browsers.
-      - run: npx playwright install --with-deps chromium firefox webkit
-      - run: npm run check
-      - run: npm run build
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      # Builds dist/, which the package checks after it read.
+      - run: npm run test:bundle
       - run: npx publint && npx attw --pack .
+
+  # The browser tests, one job per browser, in Playwright's image: it ships the browsers and the
+  # system libraries they need, which take minutes to install with apt. The image's tag must be
+  # the Playwright version package-lock.json installs; ci/workflows.test.ts checks it.
+  e2e:
+    name: e2e (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:e2e -- --browser=${{ matrix.browser }}
+
+  # Builds the docs site and opens every page in Chromium.
+  docs:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            docs/package-lock.json
+      - run: npm ci
+      - run: npm ci --prefix docs
+      - run: npm run test:docs
 
   # The package supports React 18 too. The unit and server-rendering tests run on it here; the
   # browser tests and the docs site stay on React 19, which the lockfile installs. The docs
