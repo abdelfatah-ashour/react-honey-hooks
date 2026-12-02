@@ -6,7 +6,6 @@ export const hooksAwaitingDemo: readonly string[] = [
   "useInfiniteScroll",
   "useIsClient",
   "useNetwork",
-  "usePermission",
   "usePolling",
   "usePrefersReducedMotion",
   "useQuery",
