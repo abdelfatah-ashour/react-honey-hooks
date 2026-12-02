@@ -12,6 +12,9 @@ All notable changes to react-honey-hooks are recorded here. The project follows
   Share API. `share(data)` resolves whether it shared and never throws: closing the sheet
   resolves `false` with no error. `canShare(data)` and `isSupported` let you show a fallback,
   such as copying the link.
+- **`useScreenOrientation`:** the screen's orientation (`screen.orientation`) as
+  `{ type, angle }`, updating when the device turns, with a server value for server rendering
+  and browsers without the API.
 - **`usePolling`:** fetches on mount and then every `intervalMs` after each call settles,
   waiting while the tab is hidden or the browser is offline, with `refresh` to poll now.
 - **`useVisualViewport`:** the visual viewport's size, offsets and `scale` from

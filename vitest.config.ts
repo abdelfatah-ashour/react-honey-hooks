@@ -1,6 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
+import type { CDPSession, Page } from "playwright";
 import type { BrowserCommand } from "vitest/node";
 import { WebSocketServer } from "ws";
 
@@ -146,13 +147,78 @@ const emulateMedia: BrowserCommand<[preferences: MediaPreferences]> = async (
   await context.page.emulateMedia(preferences);
 };
 
+/** The DevTools sessions holding each page's turned screen, from `rotateScreen`. */
+const rotatedScreens = new Map<Page, CDPSession>();
+
+/** The DevTools names of the orientation types, which are camel-cased. */
+const devtoolsOrientation = {
+  "portrait-primary": "portraitPrimary",
+  "portrait-secondary": "portraitSecondary",
+  "landscape-primary": "landscapePrimary",
+  "landscape-secondary": "landscapeSecondary",
+} as const;
+
+/**
+ * Turns the screen to `type` at `angle`, keeping the viewport's size, so `screen.orientation`
+ * changes and fires `change` as turning a phone would. Chromium only: Playwright sets the
+ * orientation only for mobile contexts, so this uses the DevTools protocol, which the other
+ * browsers don't have. Undo it with `resetScreenOrientation`.
+ */
+const rotateScreen: BrowserCommand<[type: OrientationType, angle: number]> = async (
+  context,
+  type,
+  angle,
+) => {
+  if (
+    context.provider.name !== "playwright" ||
+    context.context.browser()?.browserType().name() !== "chromium"
+  ) {
+    throw new Error("rotateScreen needs Chromium through Playwright");
+  }
+  const page = context.page;
+  const size = page.viewportSize();
+  if (!size) throw new Error("rotateScreen needs a page with a fixed viewport");
+  // Chromium drops the override when its session detaches, so the session stays open.
+  let session = rotatedScreens.get(page);
+  if (!session) {
+    session = await context.context.newCDPSession(page);
+    rotatedScreens.set(page, session);
+  }
+  await session.send("Emulation.setDeviceMetricsOverride", {
+    width: size.width,
+    height: size.height,
+    screenWidth: size.width,
+    screenHeight: size.height,
+    deviceScaleFactor: 1,
+    mobile: false,
+    screenOrientation: { type: devtoolsOrientation[type], angle },
+  });
+};
+
+/** Gives the screen back the orientation and viewport Playwright set, after `rotateScreen`. */
+const resetScreenOrientation: BrowserCommand = async (context) => {
+  if (context.provider.name !== "playwright") return;
+  const page = context.page;
+  const session = rotatedScreens.get(page);
+  if (!session) return;
+  rotatedScreens.delete(page);
+  // Detaching clears Playwright's viewport too, and Playwright skips setting a size it thinks
+  // the page already has, so the size is nudged and set back to make it apply again.
+  await session.detach();
+  const size = page.viewportSize();
+  if (!size) return;
+  await page.setViewportSize({ width: size.width + 1, height: size.height });
+  await page.setViewportSize(size);
+};
+
 /**
  * Browser tests that need the browser to themselves, so they run one file at a time, after the
  * others, in browsers of their own. Test files otherwise share one tab and one set of
  * permissions: Firefox only grants fullscreen to a focused document, and parallel files keep
  * moving focus, and permission tests would see grants made by other files. Files that cut the
  * network with `goOfflineFor` cut it for every file sharing the browser, and one file's network
- * coming back ends another's outage early.
+ * coming back ends another's outage early. `rotateScreen` turns the screen for every file in the
+ * tab, and `resetScreenOrientation` briefly resizes its viewport.
  */
 const EXCLUSIVE_E2E = [
   "e2e/useFullscreen.test.tsx",
@@ -162,11 +228,13 @@ const EXCLUSIVE_E2E = [
   "e2e/useOfflineQueue.test.tsx",
   "e2e/useOnlineStatus.test.tsx",
   "e2e/useOnReconnect.test.tsx",
+  "e2e/useScreenOrientation.test.tsx",
   "docs/src/demos/useOnlineStatus.test.tsx",
   "docs/src/demos/useOnReconnect.test.tsx",
   "docs/src/demos/useFullscreen.test.tsx",
   "docs/src/demos/usePermission.test.tsx",
   "docs/src/demos/useNetwork.test.tsx",
+  "docs/src/demos/useScreenOrientation.test.tsx",
 ];
 
 /** A project running files from `e2e/` in real browsers against the built bundle. */
@@ -198,6 +266,8 @@ function e2eProject(test: {
           grantPermission,
           mouseDown,
           mouseUp,
+          resetScreenOrientation,
+          rotateScreen,
           wheel,
           emulateMedia,
           setGeolocation,

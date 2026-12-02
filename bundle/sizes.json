@@ -63,6 +63,7 @@
   "useRafTimeout": 390,
   "useResetState": 220,
   "useResponsive": 540,
+  "useScreenOrientation": 490,
   "useScript": 520,
   "useScroll": 560,
   "useScrollLock": 430,

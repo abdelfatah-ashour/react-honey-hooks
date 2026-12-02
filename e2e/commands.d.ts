@@ -11,6 +11,8 @@ declare module "vitest/browser" {
     setGeolocation: (latitude: number, longitude: number) => Promise<void>;
     startEchoServer: () => Promise<number>;
     stopEchoServer: (port: number) => Promise<void>;
+    rotateScreen: (type: OrientationType, angle: number) => Promise<void>;
+    resetScreenOrientation: () => Promise<void>;
     emulateMedia: (preferences: {
       reducedMotion?: "reduce" | "no-preference" | null;
       colorScheme?: "light" | "dark" | "no-preference" | null;
