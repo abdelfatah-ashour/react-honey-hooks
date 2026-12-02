@@ -163,6 +163,7 @@ live demo.
 - [`useScroll`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useScroll): an element's scroll position
 - [`useWindowScroll`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useWindowScroll): the page's scroll position
 - [`useMediaQuery`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useMediaQuery): match a CSS media query
+- [`useScreenOrientation`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useScreenOrientation): whether the screen is portrait or landscape, and its angle
 - [`useResponsive`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useResponsive): which screen-size breakpoints the viewport has reached
 
 ### Browser
