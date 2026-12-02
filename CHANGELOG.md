@@ -15,6 +15,9 @@ All notable changes to react-honey-hooks are recorded here. The project follows
 - **`useScreenOrientation`:** the screen's orientation (`screen.orientation`) as
   `{ type, angle }`, updating when the device turns, with a server value for server rendering
   and browsers without the API.
+- **`usePagination`:** splits `total` items into pages, with `next`, `prev`, `goTo`, the
+  `offset` to slice from and `setPageSize`, which keeps the current first item on screen. The
+  page always stays in range as `total` or the page size changes.
 - **`usePolling`:** fetches on mount and then every `intervalMs` after each call settles,
   waiting while the tab is hidden or the browser is offline, with `refresh` to poll now.
 - **`useVisualViewport`:** the visual viewport's size, offsets and `scale` from

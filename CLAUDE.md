@@ -41,7 +41,7 @@ A bug fix starts with a failing test that reproduces the bug.
   the bundle has code from any `src/` file the hook doesn't import. Keep module-level code
   side-effect free (plain literals, or `/* @__PURE__ */` on calls) so bundlers can drop it.
   It also fails if a hook grows past its budget in `bundle/sizes.json` (its size plus 10%,
-  minified and gzipped) or all of them pass 18 kB. When a hook grows on purpose or is added,
+  minified and gzipped) or all of them pass 20 kB. When a hook grows on purpose or is added,
   run `UPDATE_SIZES=1 npm run test:bundle` and commit the new budgets.
 - No runtime dependencies: only `react` as a peer dependency.
 - Export each hook and its public types from `src/index.ts` as named exports.

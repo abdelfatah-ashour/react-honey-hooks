@@ -21,7 +21,7 @@ server-rendered React app, as well as in single-page apps built with Vite.
 - **TypeScript first.** Written in strict TypeScript with precise types, such as checked
   query param keys and typed DOM events. No `@types` package needed.
 - **Tiny and tree-shakeable.** Zero dependencies: `react` is the only peer dependency. All the
-  hooks together are about 17 kB minified and gzipped, but your bundle only includes the ones
+  hooks together are about 18 kB minified and gzipped, but your bundle only includes the ones
   you import: most are under 1 kB each. A test bundles each hook alone and fails if it grows
   past its size budget.
 - **No `useCallback` needed.** Pass inline functions: hooks always call your latest callback
@@ -92,6 +92,7 @@ live demo.
 - [`useGetState`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useGetState): `useState` with a `getState` that never reads a stale value
 - [`useUndoState`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useUndoState): state with undo and redo
 - [`useStep`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useStep): move through the steps of a wizard
+- [`usePagination`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/usePagination): split a list into pages, with `next`, `prev` and a page size
 - [`useMap`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useMap): a `Map` in state, with `set` and `remove`
 - [`useSet`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useSet): a `Set` in state, with `add`, `remove` and `toggle`
 - [`useSelections`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useSelections): checkboxes for a list, with select all
