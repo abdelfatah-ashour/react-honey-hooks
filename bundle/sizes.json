@@ -46,6 +46,7 @@
   "useMouse": 480,
   "useMutationObserver": 530,
   "useNetwork": 740,
+  "useNow": 470,
   "useOfflineData": 1440,
   "useOfflineQueue": 1820,
   "useOnlineStatus": 450,
