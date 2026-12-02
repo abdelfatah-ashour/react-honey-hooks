@@ -10,7 +10,6 @@ export const hooksAwaitingDemo: readonly string[] = [
   "useIsClient",
   "useLatest",
   "useMount",
-  "useMutationObserver",
   "useNetwork",
   "usePermission",
   "usePolling",
