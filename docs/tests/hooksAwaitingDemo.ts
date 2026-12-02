@@ -5,7 +5,6 @@
 export const hooksAwaitingDemo: readonly string[] = [
   "useFullscreen",
   "useGeolocation",
-  "useGetState",
   "useInfiniteScroll",
   "useIsClient",
   "useLatest",
