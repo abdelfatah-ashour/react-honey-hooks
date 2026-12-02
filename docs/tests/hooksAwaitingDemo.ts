@@ -11,7 +11,6 @@ export const hooksAwaitingDemo: readonly string[] = [
   "useDeepCompareEffect",
   "useDrop",
   "useEventEmitter",
-  "useEventTarget",
   "useFileDrop",
   "useFullscreen",
   "useGeolocation",
