@@ -3,7 +3,6 @@
  * the hook off this list; the coverage test fails if a listed hook already has a demo.
  */
 export const hooksAwaitingDemo: readonly string[] = [
-  "useInfiniteScroll",
   "useIsClient",
   "useNetwork",
   "usePermission",
