@@ -17,6 +17,9 @@ All notable changes to react-honey-hooks are recorded here. The project follows
 - **`useVisualViewport`:** the visual viewport's size, offsets and `scale` from
   `window.visualViewport`, updating as the user zooms, pans or opens the on-screen keyboard.
   It falls back to the window's inner size where the API is missing.
+- **`useNow`:** the current time as a `Date`, ticking every second (or every `intervalMs`) on
+  the boundary, so every clock on the page ticks together. It is `null` on the server and while
+  hydrating, so the server's clock can't cause a hydration mismatch.
 - **`useAsync`:** a `pollWhenOffline` option. Pass `false` to wait while the browser is offline
   and poll as soon as it is back. It defaults to `true`, so polling works as before.
 

@@ -132,6 +132,7 @@ live demo.
 - [`useTimeout`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useTimeout): run something once after a delay
 - [`useRafTimeout`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useRafTimeout): run something once after a delay, on an animation frame
 - [`useCountdown`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useCountdown): count down to a date
+- [`useNow`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useNow): the current time, ticking on the second
 
 ### Events
 
