@@ -3,7 +3,16 @@ import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
+import axe from "axe-core";
 import { chromium, type Browser, type Page } from "playwright";
+import { demosAwaitingRedesign } from "../tests/demosAwaitingRedesign";
+
+declare global {
+  interface Window {
+    /** axe-core, once a test adds its script to the page. */
+    axe: typeof axe;
+  }
+}
 
 /** The path GitHub Pages serves the project site under. */
 const base = "/react-honey-hooks/";
@@ -17,6 +26,9 @@ const exportedHooks = Object.keys(await import("../../src/index")).filter((name)
 const hooksWithDemos = readdirSync(fileURLToPath(new URL("../src/demos", import.meta.url)))
   .filter((file) => /^use\w+\.tsx$/.test(file))
   .map((file) => file.slice(0, -".tsx".length));
+
+/** The demos built from the shared blocks, which must also fit a phone and read clearly. */
+const redesignedDemos = hooksWithDemos.filter((hook) => !demosAwaitingRedesign.includes(hook));
 
 /** The pages written by hand in `docs/docs/<page>.md`, with the title each one's front matter gives. */
 const handWrittenPages = readdirSync(fileURLToPath(new URL("../docs", import.meta.url)))
@@ -84,12 +96,28 @@ afterAll(async () => {
   }
 });
 
+interface OpenOptions {
+  /** The window's size; Playwright's default is 1280 × 720. */
+  viewport?: { width: number; height: number };
+  /** The site's colour theme, as if the reader had picked it with the navbar's switch. */
+  theme?: "light" | "dark";
+}
+
 /**
  * Opens `path` under the base and returns the page once its scripts have run, with every
  * failed request and page or console error it saw.
  */
-async function open(path: string): Promise<{ page: Page; problems: string[] }> {
-  const page = await browser.newPage();
+async function open(
+  path: string,
+  { viewport, theme }: OpenOptions = {},
+): Promise<{ page: Page; problems: string[] }> {
+  const page = await browser.newPage(viewport ? { viewport } : {});
+  if (theme) {
+    // Docusaurus keeps the reader's choice of theme here and applies it before the page paints.
+    await page.addInitScript((choice) => {
+      localStorage.setItem("theme", choice);
+    }, theme);
+  }
   const problems: string[] = [];
   page.on("pageerror", (error) => problems.push(`page error: ${error.message}`));
   page.on("console", (message) => {
@@ -245,4 +273,46 @@ describe.concurrent("the built docs site", () => {
     expect(await examples.filter({ hasText: importsHook }).count()).toBeGreaterThan(0);
     await page.close();
   });
+
+  it.for(redesignedDemos)("fits the %s demo on a phone screen", async (hook, { expect }) => {
+    const { page } = await open(`docs/hooks/${hook}`, { viewport: { width: 375, height: 812 } });
+
+    // Every element of the demo must stay inside the demo's box, and the box inside the window.
+    const overflowing = await page.locator("article .demo").evaluate((demo) => {
+      const box = demo.getBoundingClientRect();
+      const outside = [demo, ...demo.querySelectorAll("*")].filter((element) => {
+        if (getComputedStyle(element).position === "fixed") return false;
+        const rect = element.getBoundingClientRect();
+        const bounds = element === demo ? { left: 0, right: window.innerWidth } : box;
+        return rect.width > 0 && (rect.left < bounds.left - 1 || rect.right > bounds.right + 1);
+      });
+      return outside.map((element) => element.outerHTML.slice(0, 120));
+    });
+
+    expect(overflowing).toEqual([]);
+    await page.close();
+  });
+
+  it.for(redesignedDemos.flatMap((hook) => [`${hook} light`, `${hook} dark`]))(
+    "keeps text readable in the %s demo",
+    async (name, { expect }) => {
+      const [hook, theme] = name.split(" ") as [string, "light" | "dark"];
+      const { page } = await open(`docs/hooks/${hook}`, { theme });
+      expect(await page.locator("html").getAttribute("data-theme")).toBe(theme);
+
+      // axe-core checks WCAG AA contrast: 4.5:1 for text, 3:1 for large text.
+      await page.addScriptTag({ content: axe.source });
+      const violations = await page.evaluate(async () => {
+        const result = await window.axe.run("article .demo", {
+          runOnly: { type: "rule", values: ["color-contrast"] },
+        });
+        return result.violations.flatMap((violation) =>
+          violation.nodes.map((node) => `${node.html}: ${node.failureSummary ?? ""}`),
+        );
+      });
+
+      expect(violations).toEqual([]);
+      await page.close();
+    },
+  );
 });

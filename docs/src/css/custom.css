@@ -20,10 +20,403 @@
   --ifm-color-primary-lightest: #fbddb9;
 }
 
-/* The box a live demo renders in, above its source code. */
+/*
+ * Live demos. Each demo is built from the blocks in `src/components/demo/`, which use these
+ * classes; demos themselves don't style anything inline.
+ */
+
+/* The box a live demo renders in, above its usage example. */
 .demo {
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: var(--ifm-global-radius);
-  padding: 1rem;
+  /* A darker honey than the site's links, so white text on a primary button stays readable. */
+  --ifm-color-primary: #8f5c14;
+  --demo-radius: 10px;
+  --demo-border: var(--ifm-color-emphasis-300);
+  --demo-muted: var(--ifm-color-emphasis-700);
+  --demo-surface: var(--ifm-background-surface-color);
+  --demo-tint: color-mix(in srgb, #b7791f 7%, var(--ifm-background-color));
+
+  border: 1px solid var(--demo-border);
+  border-radius: 14px;
+  background: var(--demo-tint);
+  padding: 1.25rem;
   margin-bottom: var(--ifm-leading);
+  overflow-wrap: anywhere;
+}
+
+[data-theme="dark"] .demo {
+  --ifm-color-primary: #f6ad55;
+  --demo-tint: color-mix(in srgb, #f6ad55 5%, var(--ifm-background-color));
+}
+
+/* Layout: a column of blocks, and a row of controls that wraps on narrow screens. */
+.demo-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.demo-stack > * {
+  margin: 0;
+  max-width: 100%;
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.demo-row--end {
+  align-items: flex-end;
+}
+
+/* Lets a child of a stack take its full width, like a text area or a panel row. */
+.demo-wide {
+  align-self: stretch;
+}
+
+/* Button */
+.demo-button {
+  font-size: 0.875rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+}
+
+/* Readout: a label above a large value. */
+.demo-readout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.demo-readout__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--demo-muted);
+}
+
+.demo-readout__value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Field: a label above its control, and every control in a demo styled alike. */
+.demo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.demo-field__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.demo
+  :is(
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
+    select,
+    textarea
+  ) {
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-background-color);
+  border: 1px solid var(--ifm-color-emphasis-500);
+  border-radius: 8px;
+  padding: 0.4rem 0.65rem;
+  max-width: 100%;
+}
+
+.demo textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.demo :is(input, select, textarea, button):focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.demo input[type="checkbox"],
+.demo input[type="radio"] {
+  accent-color: var(--ifm-color-primary);
+  margin-right: 0.4rem;
+}
+
+/* A checkbox or radio with its label beside it. */
+.demo-check {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.9375rem;
+}
+
+/* Panel: a titled card, such as one widget on a dashboard. */
+.demo-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1 1 12rem;
+  min-width: 0;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--demo-border);
+  border-radius: var(--demo-radius);
+  background: var(--demo-surface);
+}
+
+.demo-row > .demo-panel {
+  align-self: stretch;
+}
+
+.demo-panel > * {
+  margin: 0;
+}
+
+.demo-panel__title {
+  font-size: 0.9375rem;
+  margin: 0;
+}
+
+/* Surface: the area a demo asks you to act on. */
+.demo-surface {
+  align-self: stretch;
+  padding: 1.25rem;
+  border: 2px dashed var(--demo-border);
+  border-radius: var(--demo-radius);
+  background: var(--demo-surface);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.demo-surface > * {
+  margin: 0;
+}
+
+.demo-surface--active {
+  border-color: var(--ifm-color-primary);
+  background: color-mix(in srgb, var(--ifm-color-primary) 10%, var(--demo-surface));
+}
+
+/* List: items in a bordered box, one per row. */
+.demo-list {
+  align-self: stretch;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--demo-border);
+  border-radius: var(--demo-radius);
+  background: var(--demo-surface);
+  counter-reset: demo-item var(--demo-list-start, 0);
+}
+
+.demo-list > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem 0.875rem;
+  counter-increment: demo-item;
+}
+
+.demo-list > li + li {
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+}
+
+ol.demo-list > li::before {
+  content: counter(demo-item);
+  min-width: 1.25rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--demo-muted);
+}
+
+/* Pushes a list item's actions to its right-hand end. */
+.demo-list__actions {
+  margin-left: auto;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.demo-empty {
+  align-self: stretch;
+  padding: 0.75rem 0.875rem;
+  border: 1px dashed var(--demo-border);
+  border-radius: var(--demo-radius);
+  color: var(--demo-muted);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+/* Pill: a short state label. Each tone keeps text at 4.5:1 contrast or more in both themes. */
+.demo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--pill-text);
+  background: var(--pill-background);
+}
+
+.demo-pill::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.demo-pill--neutral {
+  --pill-text: #474b52;
+  --pill-background: #ebedf0;
+}
+
+.demo-pill--success {
+  --pill-text: #17602b;
+  --pill-background: #dcf5e3;
+}
+
+.demo-pill--warning {
+  --pill-text: #7a4a00;
+  --pill-background: #fdefcf;
+}
+
+.demo-pill--danger {
+  --pill-text: #a3192b;
+  --pill-background: #fde2e4;
+}
+
+.demo-pill--info {
+  --pill-text: #0b5394;
+  --pill-background: #deeefd;
+}
+
+[data-theme="dark"] .demo-pill--neutral {
+  --pill-text: #dadde1;
+  --pill-background: #3a3d42;
+}
+
+[data-theme="dark"] .demo-pill--success {
+  --pill-text: #8fe3a6;
+  --pill-background: #173d22;
+}
+
+[data-theme="dark"] .demo-pill--warning {
+  --pill-text: #fcd38a;
+  --pill-background: #43300c;
+}
+
+[data-theme="dark"] .demo-pill--danger {
+  --pill-text: #ffb3ba;
+  --pill-background: #4d1820;
+}
+
+[data-theme="dark"] .demo-pill--info {
+  --pill-text: #9ccdfb;
+  --pill-background: #12345a;
+}
+
+/* Hint: what to try, in muted text. */
+.demo-hint {
+  font-size: 0.875rem;
+  color: var(--demo-muted);
+}
+
+/* A callout inside a demo, such as a warning that appears on some state. */
+.demo-callout {
+  align-self: stretch;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--ifm-color-primary);
+  border-radius: 6px;
+  background: var(--demo-surface);
+}
+
+.demo-callout > * {
+  margin: 0;
+}
+
+/* Steps: an ordered list of the stages of a flow, with the current one marked. */
+.demo-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: demo-step;
+}
+
+.demo-steps > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+  border: 1px solid var(--demo-border);
+  border-radius: 999px;
+  background: var(--demo-surface);
+  font-size: 0.875rem;
+  counter-increment: demo-step;
+}
+
+.demo-steps > li::before {
+  content: counter(demo-step);
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--ifm-color-emphasis-200);
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.demo-steps > li[aria-current="step"] {
+  border-color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+.demo-steps > li[aria-current="step"]::before,
+.demo-steps > li.demo-steps__done::before {
+  background: var(--ifm-color-primary);
+  color: var(--ifm-font-color-base-inverse);
+}
+
+.demo-steps > li.demo-steps__done::before {
+  content: "✓";
+}
+
+/* Rating: a row of star buttons. */
+.demo-rating {
+  display: flex;
+  gap: 0.125rem;
+}
+
+.demo-rating__star {
+  padding: 0 0.125rem;
+  border: 0;
+  background: none;
+  font-size: 1.625rem;
+  line-height: 1;
+  color: var(--ifm-color-primary);
+  cursor: pointer;
+}
+
+.demo-rating__star[aria-pressed="false"] {
+  color: var(--demo-muted);
+}
+
+.demo code {
+  font-size: 0.875em;
 }
