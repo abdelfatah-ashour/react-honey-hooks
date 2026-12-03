@@ -8,6 +8,15 @@ All notable changes to react-honey-hooks are recorded here. The project follows
 
 ### Added
 
+- **`useQueue`, `useStack`, `useRingBuffer` and `usePriorityQueue`:** a first-in, first-out
+  queue, a last-in, first-out stack, a buffer of the newest `capacity` items and a queue
+  ordered by a `compare` function, held in state. `dequeue` and `pop` return the item they
+  remove, and several calls in one event apply in turn.
+- **`useTree`:** a tree of `{ id, data, children }` nodes held in state, with `add`, `update`,
+  `remove`, `move`, `find` and `pathTo`. A change copies only the nodes on the way to the one
+  it changes, and moves that would break the tree are ignored.
+- The README and docs site list `useMap` and `useSet` with these hooks under a new "Data
+  structures" category.
 - **`useShare`:** shares text, a link or files through the device's share sheet with the Web
   Share API. `share(data)` resolves whether it shared and never throws: closing the sheet
   resolves `false` with no error. `canShare(data)` and `isSupported` let you show a fallback,
