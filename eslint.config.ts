@@ -2,7 +2,6 @@ import js from "@eslint/js";
 import { defineConfig } from "eslint/config";
 import reactHooks from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
-import { demosAwaitingRedesign } from "./docs/tests/demosAwaitingRedesign.ts";
 
 export default defineConfig(
   { ignores: ["dist", "coverage", "docs/build", "docs/.docusaurus"] },
@@ -18,10 +17,7 @@ export default defineConfig(
     // Demos look alike because they style themselves only with the shared blocks' classes.
     // An inline style may only pass a runtime value to that CSS, as a custom property.
     files: ["docs/src/demos/*.tsx", "docs/src/components/**/*.tsx"],
-    ignores: [
-      "docs/src/**/*.test.tsx",
-      ...demosAwaitingRedesign.map((hook) => `docs/src/demos/${hook}.tsx`),
-    ],
+    ignores: ["docs/src/**/*.test.tsx"],
     rules: {
       "no-restricted-syntax": [
         "error",

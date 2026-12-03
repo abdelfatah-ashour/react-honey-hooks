@@ -5,7 +5,6 @@ import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import axe from "axe-core";
 import { chromium, type Browser, type Page } from "playwright";
-import { demosAwaitingRedesign } from "../tests/demosAwaitingRedesign";
 
 declare global {
   interface Window {
@@ -26,9 +25,6 @@ const exportedHooks = Object.keys(await import("../../src/index")).filter((name)
 const hooksWithDemos = readdirSync(fileURLToPath(new URL("../src/demos", import.meta.url)))
   .filter((file) => /^use\w+\.tsx$/.test(file))
   .map((file) => file.slice(0, -".tsx".length));
-
-/** The demos built from the shared blocks, which must also fit a phone and read clearly. */
-const redesignedDemos = hooksWithDemos.filter((hook) => !demosAwaitingRedesign.includes(hook));
 
 /** The pages written by hand in `docs/docs/<page>.md`, with the title each one's front matter gives. */
 const handWrittenPages = readdirSync(fileURLToPath(new URL("../docs", import.meta.url)))
@@ -274,7 +270,7 @@ describe.concurrent("the built docs site", () => {
     await page.close();
   });
 
-  it.for(redesignedDemos)("fits the %s demo on a phone screen", async (hook, { expect }) => {
+  it.for(hooksWithDemos)("fits the %s demo on a phone screen", async (hook, { expect }) => {
     const { page } = await open(`docs/hooks/${hook}`, { viewport: { width: 375, height: 812 } });
 
     // Every element of the demo must stay inside the demo's box, and the box inside the window.
@@ -293,7 +289,7 @@ describe.concurrent("the built docs site", () => {
     await page.close();
   });
 
-  it.for(redesignedDemos.flatMap((hook) => [`${hook} light`, `${hook} dark`]))(
+  it.for(hooksWithDemos.flatMap((hook) => [`${hook} light`, `${hook} dark`]))(
     "keeps text readable in the %s demo",
     async (name, { expect }) => {
       const [hook, theme] = name.split(" ") as [string, "light" | "dark"];
