@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useAsync } from "react-honey-hooks";
+import { Button, Field, Pill, Readout } from "../components/demo";
 
 const WEATHER: Record<string, string> = { cairo: "24°C and sunny", london: "12°C and rainy" };
 
@@ -18,6 +19,13 @@ function fetchWeather(signal: AbortSignal, city: string) {
   });
 }
 
+const STATUS = {
+  idle: { tone: "neutral", text: "Idle" },
+  pending: { tone: "info", text: "Loading" },
+  success: { tone: "success", text: "Done" },
+  error: { tone: "danger", text: "Failed" },
+} as const;
+
 /** A weather lookup that shows loading and error states. Try Cairo, London or anywhere else. */
 export default function UseAsyncDemo() {
   const [city, setCity] = useState("");
@@ -29,23 +37,29 @@ export default function UseAsyncDemo() {
   if (status === "error" && error) message = error.message;
 
   return (
-    <div>
-      <input
-        aria-label="City"
-        placeholder="City"
-        value={city}
-        onChange={(event) => {
-          setCity(event.target.value);
+    <div className="demo-stack">
+      <form
+        className="demo-row demo-row--end"
+        onSubmit={(event) => {
+          event.preventDefault();
+          void run(city);
         }}
-      />{" "}
-      <button
-        type="button"
-        className="button button--secondary button--sm"
-        onClick={() => void run(city)}
       >
-        Look up
-      </button>
-      <p role="status">{message}</p>
+        <Field label="City">
+          <input
+            placeholder="Cairo, London…"
+            value={city}
+            onChange={(event) => {
+              setCity(event.target.value);
+            }}
+          />
+        </Field>
+        <Button variant="primary" type="submit">
+          Look up
+        </Button>
+      </form>
+      <Readout label="Weather">{message}</Readout>
+      <Pill tone={STATUS[status].tone}>{STATUS[status].text}</Pill>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLockFn } from "react-honey-hooks";
+import { Button, Hint, Pill, Readout } from "../components/demo";
 
 /** Stands in for a request that places an order: takes a second. */
 function sendOrder() {
@@ -18,14 +19,15 @@ export default function UseLockFnDemo() {
   });
 
   return (
-    <div>
-      <p>Click as fast as you like: only one order goes through at a time.</p>
-      <button type="button" className="button button--primary" onClick={() => void placeOrder()}>
-        Place order
-      </button>
-      <p role="status" className="margin-top--sm">
-        {placing ? "Placing order…" : `Orders placed: ${String(orders)}`}
-      </p>
+    <div className="demo-stack">
+      <Readout label="Orders placed">{orders}</Readout>
+      <div className="demo-row">
+        <Button variant="primary" onClick={() => void placeOrder()}>
+          Place order
+        </Button>
+        {placing ? <Pill tone="info">Placing order…</Pill> : <Pill tone="success">Ready</Pill>}
+      </div>
+      <Hint>Click as fast as you like: only one order goes through at a time.</Hint>
     </div>
   );
 }

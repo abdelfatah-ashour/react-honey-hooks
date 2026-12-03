@@ -4,8 +4,6 @@
  * demo off once it is redesigned; this file goes once the list is empty.
  */
 export const demosAwaitingRedesign: readonly string[] = [
-  "useAsync",
-  "useAsyncEffect",
   "useBeforeUnload",
   "useBroadcastChannel",
   "useClickOutside",
@@ -15,7 +13,6 @@ export const demosAwaitingRedesign: readonly string[] = [
   "useDebouncedCallback",
   "useDebouncedEffect",
   "useDebouncedValue",
-  "useDeepCompareEffect",
   "useDocumentTitle",
   "useDraft",
   "useDrop",
@@ -37,10 +34,8 @@ export const demosAwaitingRedesign: readonly string[] = [
   "useInterval",
   "useIsClient",
   "useLatest",
-  "useLockFn",
   "useLongPress",
   "useMediaQuery",
-  "useMount",
   "useMouse",
   "useMutationObserver",
   "useNetwork",
@@ -62,7 +57,6 @@ export const demosAwaitingRedesign: readonly string[] = [
   "useThrottledCallback",
   "useThrottledValue",
   "useTimeout",
-  "useUpdateEffect",
   "useVisualViewport",
   "useWindowScroll",
   "useWindowSize",
