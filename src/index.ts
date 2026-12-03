@@ -136,6 +136,7 @@ export { usePolling, type PollingOptions, type PollingResult } from "./usePollin
 export { usePrefersColorScheme, type ColorScheme } from "./usePrefersColorScheme";
 export { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 export { usePrevious } from "./usePrevious";
+export { usePriorityQueue, type PriorityQueue } from "./usePriorityQueue";
 export { useQuery, type Query, type QueryParams } from "./useQuery";
 export {
   useQueryState,
@@ -143,10 +144,12 @@ export {
   type SetQuery,
   type SetQueryOptions,
 } from "./useQueryState";
+export { useQueue, type Queue } from "./useQueue";
 export { useRafInterval } from "./useRafInterval";
 export { useRafTimeout } from "./useRafTimeout";
 export { useResetState } from "./useResetState";
 export { useResponsive, type Breakpoints, type Responsive } from "./useResponsive";
+export { useRingBuffer, type RingBuffer } from "./useRingBuffer";
 export { useScreenOrientation } from "./useScreenOrientation";
 export { useScript, type ScriptStatus } from "./useScript";
 export { useScroll, type ScrollPosition } from "./useScroll";
@@ -162,6 +165,7 @@ export { useSet, type SetActions } from "./useSet";
 export { useSetState, type SetMergedState, type StatePatch } from "./useSetState";
 export { useShare, type Share } from "./useShare";
 export { useStableCallback } from "./useStableCallback";
+export { useStack, type Stack } from "./useStack";
 export { useStep, type StepOptions, type Steps } from "./useStep";
 export { useTextSelection, type TextSelection } from "./useTextSelection";
 export { useTheme, type Theme, type ThemeMode, type ThemeOptions } from "./useTheme";
@@ -174,6 +178,7 @@ export { useThrottledEffect } from "./useThrottledEffect";
 export { useThrottledValue } from "./useThrottledValue";
 export { useTimeout } from "./useTimeout";
 export { useToggle, type ToggleActions } from "./useToggle";
+export { useTree, type Tree, type TreeNode } from "./useTree";
 export {
   useUndoState,
   type SetUndoState,

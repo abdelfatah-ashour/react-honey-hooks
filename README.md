@@ -21,7 +21,7 @@ server-rendered React app, as well as in single-page apps built with Vite.
 - **TypeScript first.** Written in strict TypeScript with precise types, such as checked
   query param keys and typed DOM events. No `@types` package needed.
 - **Tiny and tree-shakeable.** Zero dependencies: `react` is the only peer dependency. All the
-  hooks together are about 18 kB minified and gzipped, but your bundle only includes the ones
+  hooks together are about 19 kB minified and gzipped, but your bundle only includes the ones
   you import: most are under 1 kB each. A test bundles each hook alone and fails if it grows
   past its size budget.
 - **No `useCallback` needed.** Pass inline functions: hooks always call your latest callback
@@ -93,11 +93,19 @@ live demo.
 - [`useUndoState`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useUndoState): state with undo and redo
 - [`useStep`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useStep): move through the steps of a wizard
 - [`usePagination`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/usePagination): split a list into pages, with `next`, `prev` and a page size
-- [`useMap`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useMap): a `Map` in state, with `set` and `remove`
-- [`useSet`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useSet): a `Set` in state, with `add`, `remove` and `toggle`
 - [`useSelections`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useSelections): checkboxes for a list, with select all
 - [`useDynamicList`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useDynamicList): a list of form rows with stable keys
 - [`useControllableValue`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useControllableValue): a value a component's parent can control, or not
+
+### Data structures
+
+- [`useMap`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useMap): a `Map` in state, with `set` and `remove`
+- [`useSet`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useSet): a `Set` in state, with `add`, `remove` and `toggle`
+- [`useQueue`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useQueue): a first-in, first-out queue, with `enqueue` and `dequeue`
+- [`useStack`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useStack): a last-in, first-out stack, with `push` and `pop`
+- [`useRingBuffer`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useRingBuffer): the newest few items, dropping the oldest past a capacity
+- [`usePriorityQueue`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/usePriorityQueue): a queue that gives back the most urgent item first
+- [`useTree`](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/hooks/useTree): a tree of nodes to add, update, remove and move, for file explorers and menus
 
 ### Storage
 
