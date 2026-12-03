@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useOnReconnect } from "react-honey-hooks";
+import { Hint, List, Readout } from "../components/demo";
 
 /** A point-of-sale screen that re-syncs its price list each time the connection comes back. */
 export default function UseOnReconnectDemo() {
@@ -11,17 +12,14 @@ export default function UseOnReconnectDemo() {
   });
 
   return (
-    <div>
-      <p>Turn off your Wi-Fi, or go offline in your browser's dev tools, then come back.</p>
-      {syncs.length === 0 ? (
-        <p role="status">No reconnections yet.</p>
-      ) : (
-        <ul aria-label="Sync log">
-          {syncs.map((sync, index) => (
-            <li key={syncs.length - index}>{sync}</li>
-          ))}
-        </ul>
-      )}
+    <div className="demo-stack">
+      <Readout label="Reconnections">{syncs.length}</Readout>
+      <List label="Sync log" empty="No reconnections yet.">
+        {syncs.map((sync, index) => (
+          <li key={syncs.length - index}>{sync}</li>
+        ))}
+      </List>
+      <Hint>Turn off your Wi-Fi, or go offline in your browser's dev tools, then come back.</Hint>
     </div>
   );
 }

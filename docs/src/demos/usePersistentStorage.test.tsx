@@ -8,15 +8,11 @@ describe("usePersistentStorage demo", () => {
     const screen = await render(<Demo />);
 
     await expect
-      .element(
-        screen
-          .getByRole("status")
-          .getByText(
-            /^(Offline data is kept on this device|The browser may clear offline data when space runs low)$/,
-          ),
-      )
-      .toBeVisible();
-    await expect.element(screen.getByText(/^Using \d+\.\d MB of \d+\.\d MB$/)).toBeVisible();
+      .element(screen.getByRole("status", { name: "Offline data" }))
+      .toMatchTextContent(/^(Kept on this device|May be cleared when space runs low)$/);
+    await expect
+      .element(screen.getByRole("status", { name: "Storage used" }))
+      .toMatchTextContent(/^\d+\.\d MB of \d+\.\d MB$/);
   });
 
   // Firefox asks the user, and the request settles once they answer, which no test can do.
@@ -24,7 +20,10 @@ describe("usePersistentStorage demo", () => {
     "asks the browser to keep the data, and shows its answer",
     async () => {
       const screen = await render(<Demo />);
-      await expect.element(screen.getByText(/^Using /)).toBeVisible();
+      const offlineData = screen.getByRole("status", { name: "Offline data" });
+      await expect
+        .element(screen.getByRole("status", { name: "Storage used" }))
+        .toMatchTextContent(/ MB$/);
       const button = screen.getByRole("button", { name: "Keep offline data on this device" });
       if (button.query() === null) return; // Already persistent: nothing to ask.
 
@@ -33,7 +32,7 @@ describe("usePersistentStorage demo", () => {
       await expect
         .poll(
           () =>
-            screen.getByText("Offline data is kept on this device").query() !== null ||
+            offlineData.element().textContent === "Kept on this device" ||
             screen.getByText(/^The browser said no for now/).query() !== null,
         )
         .toBe(true);

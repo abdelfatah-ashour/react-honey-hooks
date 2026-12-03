@@ -4,11 +4,5 @@
  * demo off once it is redesigned; this file goes once the list is empty.
  */
 export const demosAwaitingRedesign: readonly string[] = [
-  "useDatabase",
-  "useDraft",
-  "useOfflineData",
-  "useOfflineQueue",
-  "useOnReconnect",
-  "usePersistentStorage",
-  "useServiceWorker",
+
 ];

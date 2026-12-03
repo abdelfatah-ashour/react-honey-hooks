@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { usePersistentStorage } from "react-honey-hooks";
+import { Button, Pill, Readout } from "../components/demo";
 
 function megabytes(bytes: number): string {
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
@@ -10,26 +11,38 @@ export default function UsePersistentStorageDemo() {
   const { supported, persisted, usage, quota, request } = usePersistentStorage();
   const [refused, setRefused] = useState(false);
 
-  if (!supported) return <p role="status">This browser can't keep data on the device for sure.</p>;
+  if (!supported) {
+    return (
+      <div className="demo-stack">
+        <Readout label="Offline data">
+          <Pill tone="danger">Not supported</Pill>
+        </Readout>
+        <p>This browser can't keep data on the device for sure.</p>
+      </div>
+    );
+  }
 
   return (
-    <div>
-      <p role="status">
-        {persisted === null
-          ? "Checking storage…"
-          : persisted
-            ? "Offline data is kept on this device"
-            : "The browser may clear offline data when space runs low"}
-      </p>
-      {usage !== null && quota !== null && (
-        <p>
-          Using {megabytes(usage)} of {megabytes(quota)}
-        </p>
-      )}
+    <div className="demo-stack">
+      <div className="demo-row demo-row--end">
+        <Readout label="Offline data">
+          {persisted === null ? (
+            <Pill>Checking…</Pill>
+          ) : persisted ? (
+            <Pill tone="success">Kept on this device</Pill>
+          ) : (
+            <Pill tone="warning">May be cleared when space runs low</Pill>
+          )}
+        </Readout>
+        <Readout label="Storage used">
+          {usage === null || quota === null
+            ? "Checking…"
+            : `${megabytes(usage)} of ${megabytes(quota)}`}
+        </Readout>
+      </div>
       {persisted === false && (
-        <button
-          type="button"
-          className="button button--primary button--sm"
+        <Button
+          variant="primary"
           onClick={() => {
             void request().then((granted) => {
               setRefused(!granted);
@@ -37,13 +50,15 @@ export default function UsePersistentStorageDemo() {
           }}
         >
           Keep offline data on this device
-        </button>
+        </Button>
       )}
       {refused && (
-        <p className="margin-top--sm">
-          The browser said no for now. Browsers decide by how much a site is used, or whether it's
-          installed.
-        </p>
+        <div className="demo-callout">
+          <p>
+            The browser said no for now. Browsers decide by how much a site is used, or whether it's
+            installed.
+          </p>
+        </div>
       )}
     </div>
   );

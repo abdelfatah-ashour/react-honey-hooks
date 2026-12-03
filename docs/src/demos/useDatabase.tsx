@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useDatabase } from "react-honey-hooks";
+import { Button, Field, Hint, List, Readout } from "../components/demo";
 
 interface Job {
   id: number;
@@ -31,12 +32,19 @@ export default function UseDatabaseDemo() {
   }, [db, version]);
 
   if (db.status === "error") {
-    return <p role="alert">This browser can't store jobs: {db.error?.message}</p>;
+    return (
+      <div className="demo-stack">
+        <div role="alert" className="demo-callout">
+          <p>This browser can't store jobs: {db.error?.message}</p>
+        </div>
+      </div>
+    );
   }
 
   return (
-    <div>
+    <div className="demo-stack">
       <form
+        className="demo-row demo-row--end"
         onSubmit={(event) => {
           event.preventDefault();
           if (!customer.trim()) return;
@@ -46,39 +54,40 @@ export default function UseDatabaseDemo() {
           setCustomer("");
         }}
       >
-        <label>
-          Customer{" "}
+        <Field label="Customer">
           <input
             value={customer}
             onChange={(event) => {
               setCustomer(event.target.value);
             }}
           />
-        </label>{" "}
-        <button type="submit" className="button button--primary button--sm">
+        </Field>
+        <Button type="submit" variant="primary">
           Add job
-        </button>
+        </Button>
       </form>
-      <p role="status" className="margin-top--sm">
+      <Readout label="Jobs">
         {db.status === "open"
           ? `${String(open.length)} open, ${String(done)} done`
           : "Opening the job list…"}
-      </p>
-      <ul aria-label="Open jobs">
+      </Readout>
+      <List label="Open jobs" empty="No open jobs">
         {open.map((job) => (
           <li key={job.id}>
-            {job.customer}{" "}
-            <button
-              type="button"
-              className="button button--link"
-              onClick={() => void db.jobs.put({ ...job, status: "done" }).then(reload)}
-            >
-              Mark {job.customer} done
-            </button>
+            {job.customer}
+            <span className="demo-list__actions">
+              <Button
+                variant="outline"
+                aria-label={`Mark ${job.customer} done`}
+                onClick={() => void db.jobs.put({ ...job, status: "done" }).then(reload)}
+              >
+                Done
+              </Button>
+            </span>
           </li>
         ))}
-      </ul>
-      <p>Jobs are kept in IndexedDB: reload the page and they're still here.</p>
+      </List>
+      <Hint>Jobs are kept in IndexedDB: reload the page and they're still here.</Hint>
     </div>
   );
 }
