@@ -6,8 +6,6 @@
 export const demosAwaitingRedesign: readonly string[] = [
   "useDatabase",
   "useDraft",
-  "useEventEmitter",
-  "useLatest",
   "useOfflineData",
   "useOfflineQueue",
   "useOnReconnect",

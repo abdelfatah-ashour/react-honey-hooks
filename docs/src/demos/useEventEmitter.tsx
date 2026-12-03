@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { type EventEmitter, useEventEmitter } from "react-honey-hooks";
+import { Button, Panel, Readout } from "../components/demo";
 
 /** A dashboard widget that refreshes whenever the toolbar asks, while it is shown. */
 function Widget({ title, refresh }: { title: string; refresh: EventEmitter<void> }) {
@@ -9,12 +10,11 @@ function Widget({ title, refresh }: { title: string; refresh: EventEmitter<void>
   });
 
   return (
-    <section aria-label={title} className="card padding--sm" style={{ flex: 1 }}>
-      <strong>{title}</strong>
-      <p role="status" className="margin-bottom--none">
-        Refreshed {count} {count === 1 ? "time" : "times"}
-      </p>
-    </section>
+    <Panel title={title}>
+      <Readout label="Refreshed">
+        {count} {count === 1 ? "time" : "times"}
+      </Readout>
+    </Panel>
   );
 }
 
@@ -24,27 +24,28 @@ export default function UseEventEmitterDemo() {
   const [showNews, setShowNews] = useState(true);
 
   return (
-    <div>
-      <button
-        type="button"
-        className="button button--primary button--sm margin-right--md"
-        onClick={() => {
-          refresh.emit();
-        }}
-      >
-        Refresh all
-      </button>
-      <label>
-        <input
-          type="checkbox"
-          checked={showNews}
-          onChange={(event) => {
-            setShowNews(event.target.checked);
+    <div className="demo-stack">
+      <div className="demo-row">
+        <Button
+          variant="primary"
+          onClick={() => {
+            refresh.emit();
           }}
-        />{" "}
-        Show news
-      </label>
-      <div className="margin-top--sm" style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+        >
+          Refresh all
+        </Button>
+        <label className="demo-check">
+          <input
+            type="checkbox"
+            checked={showNews}
+            onChange={(event) => {
+              setShowNews(event.target.checked);
+            }}
+          />
+          Show news
+        </label>
+      </div>
+      <div className="demo-row demo-wide">
         <Widget title="Weather" refresh={refresh} />
         {showNews && <Widget title="News" refresh={refresh} />}
       </div>
