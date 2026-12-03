@@ -4,28 +4,15 @@
  * demo off once it is redesigned; this file goes once the list is empty.
  */
 export const demosAwaitingRedesign: readonly string[] = [
-  "useBeforeUnload",
-  "useBroadcastChannel",
-  "useCopyToClipboard",
   "useDatabase",
-  "useDocumentTitle",
   "useDraft",
   "useEventEmitter",
-  "useFavicon",
-  "useFullscreen",
-  "useGeolocation",
-  "useIdle",
   "useIsClient",
   "useLatest",
-  "useNetwork",
   "useOfflineData",
   "useOfflineQueue",
   "useOnReconnect",
-  "useOnlineStatus",
-  "usePageVisibility",
-  "usePermission",
   "usePersistentStorage",
   "usePrefersColorScheme",
   "useServiceWorker",
-  "useShare",
 ];

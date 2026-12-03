@@ -1,12 +1,13 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { usePermission } from "react-honey-hooks";
+import { Field, Hint, Pill, Readout } from "../components/demo";
 
-const BADGES = {
-  granted: "badge--success",
-  denied: "badge--danger",
-  prompt: "badge--warning",
-  pending: "badge--secondary",
-  unsupported: "badge--secondary",
+const TONES = {
+  granted: "success",
+  denied: "danger",
+  prompt: "warning",
+  pending: "neutral",
+  unsupported: "neutral",
 } as const;
 
 const MEANINGS = {
@@ -21,32 +22,31 @@ const MEANINGS = {
 export default function UsePermissionDemo() {
   const [name, setName] = useState("geolocation");
   const state = usePermission(name);
+  const namesId = useId();
 
   return (
-    <div>
-      <label htmlFor="use-permission-name">Permission</label>
-      <input
-        id="use-permission-name"
-        list="use-permission-names"
-        className="margin-left--sm"
-        value={name}
-        onChange={(event) => {
-          setName(event.target.value);
-        }}
-      />
-      <datalist id="use-permission-names">
+    <div className="demo-stack">
+      <Field label="Permission">
+        <input
+          list={namesId}
+          value={name}
+          onChange={(event) => {
+            setName(event.target.value);
+          }}
+        />
+      </Field>
+      <datalist id={namesId}>
         <option value="geolocation" />
         <option value="notifications" />
         <option value="camera" />
         <option value="microphone" />
         <option value="persistent-storage" />
       </datalist>
-      <p className="margin-top--sm">
-        <span role="status" className={`badge ${BADGES[state]}`}>
-          {state}
-        </span>{" "}
-        <span>{MEANINGS[state]}</span>
-      </p>
+      <Readout label="State">
+        <Pill tone={TONES[state]}>{state}</Pill>
+      </Readout>
+      <p>{MEANINGS[state]}</p>
+      <Hint>Change the permission in your browser&apos;s site settings to see it follow.</Hint>
     </div>
   );
 }

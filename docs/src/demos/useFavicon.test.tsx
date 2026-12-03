@@ -44,16 +44,16 @@ afterEach(async () => {
 describe("useFavicon demo", () => {
   it("updates the favicon as unread messages change and restores the original", async () => {
     const screen = await render(<Demo />);
-    const status = screen.getByRole("status");
-    const toggle = screen.getByRole("button", { name: "Show unread in tab" });
+    const status = screen.getByRole("status", { name: "Inbox" });
+    const toggle = screen.getByRole("checkbox", { name: "Show unread in tab" });
 
     await expect.element(status).toHaveTextContent("2 unread messages");
-    await expect.element(toggle).toHaveAttribute("aria-pressed", "false");
+    await expect.element(toggle).not.toBeChecked();
 
     expect(testFavicon.getAttribute("href")).toBe(ORIGINAL_FAVICON_HREF);
 
     await userEvent.click(toggle);
-    await expect.element(toggle).toHaveAttribute("aria-pressed", "true");
+    await expect.element(toggle).toBeChecked();
 
     await expect.poll(() => testFavicon.getAttribute("href")).toMatch(/^data:image\/svg\+xml,/);
 
@@ -84,7 +84,7 @@ describe("useFavicon demo", () => {
     await expect.poll(() => testFavicon.getAttribute("href")).toMatch(/^data:image\/svg\+xml,/);
 
     await userEvent.click(toggle);
-    await expect.element(toggle).toHaveAttribute("aria-pressed", "false");
+    await expect.element(toggle).not.toBeChecked();
 
     await expect.poll(() => testFavicon.getAttribute("href")).toBe(ORIGINAL_FAVICON_HREF);
 

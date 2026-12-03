@@ -1,4 +1,5 @@
 import { useCopyToClipboard } from "react-honey-hooks";
+import { Button, Readout } from "../components/demo";
 
 const COUPON = "HONEY20";
 
@@ -7,23 +8,23 @@ export default function UseCopyToClipboardDemo() {
   const { copy, copied, error } = useCopyToClipboard();
 
   return (
-    <div>
-      <p>
-        20% off your first order with <code>{COUPON}</code>
-      </p>
-      <button
-        type="button"
-        className="button button--sm button--secondary"
-        onClick={() => {
-          void copy(COUPON);
-        }}
-      >
-        {copied ? "Copied!" : "Copy code"}
-      </button>
+    <div className="demo-stack">
+      <p>20% off your first order.</p>
+      <div className="demo-row demo-row--end">
+        <Readout label="Coupon code">{COUPON}</Readout>
+        <Button
+          variant="primary"
+          onClick={() => {
+            void copy(COUPON);
+          }}
+        >
+          {copied ? "Copied!" : "Copy code"}
+        </Button>
+      </div>
       {error && (
-        <p role="alert" className="margin-top--sm">
-          Couldn&apos;t copy: {error.message}
-        </p>
+        <div role="alert" className="demo-callout">
+          <p>Couldn&apos;t copy: {error.message}</p>
+        </div>
       )}
     </div>
   );

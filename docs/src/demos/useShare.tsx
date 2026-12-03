@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useCopyToClipboard, useShare } from "react-honey-hooks";
+import { Button, Hint, Panel } from "../components/demo";
 
 const RECIPE = {
   title: "Honey lemon tea",
@@ -14,40 +15,40 @@ export default function UseShareDemo() {
   const [shared, setShared] = useState(false);
 
   return (
-    <div>
-      <p>
-        <strong>{RECIPE.title}</strong>: {RECIPE.text}
-      </p>
-      {isSupported ? (
-        <button
-          type="button"
-          className="button button--sm button--primary"
-          onClick={() => {
-            void share(RECIPE).then(setShared);
-          }}
-        >
-          {shared ? "Shared!" : "Share"}
-        </button>
-      ) : (
-        <button
-          type="button"
-          className="button button--sm button--secondary"
-          onClick={() => {
-            void copy(RECIPE.url);
-          }}
-        >
-          {copied ? "Link copied!" : "Copy link"}
-        </button>
+    <div className="demo-stack">
+      <div className="demo-row demo-wide">
+        <Panel title={RECIPE.title}>
+          <p>{RECIPE.text}</p>
+          <div>
+            {isSupported ? (
+              <Button
+                variant="primary"
+                onClick={() => {
+                  void share(RECIPE).then(setShared);
+                }}
+              >
+                {shared ? "Shared!" : "Share"}
+              </Button>
+            ) : (
+              <Button
+                variant="primary"
+                onClick={() => {
+                  void copy(RECIPE.url);
+                }}
+              >
+                {copied ? "Link copied!" : "Copy link"}
+              </Button>
+            )}
+          </div>
+        </Panel>
+      </div>
+      {error && (
+        <div role="alert" className="demo-callout">
+          <p>Couldn&apos;t share: {error.message}</p>
+        </div>
       )}
       {!isSupported && (
-        <p className="margin-top--sm">
-          This browser can&apos;t open a share sheet, so you can copy the link instead.
-        </p>
-      )}
-      {error && (
-        <p role="alert" className="margin-top--sm">
-          Couldn&apos;t share: {error.message}
-        </p>
+        <Hint>This browser can&apos;t open a share sheet, so you can copy the link instead.</Hint>
       )}
     </div>
   );

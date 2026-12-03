@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useBroadcastChannel } from "react-honey-hooks";
+import { Button, Hint, Panel, Readout } from "../components/demo";
 
 interface CartMessage {
   count: number;
@@ -21,21 +22,22 @@ function Tab({ name }: { name: string }) {
     post({ count: count + 1, from: name });
   }
 
-  let source = "";
-  if (updatedBy === name) source = ", updated here";
-  else if (updatedBy) source = `, updated by ${updatedBy}`;
+  let source = "No one yet";
+  if (updatedBy === name) source = "This tab";
+  else if (updatedBy) source = updatedBy;
 
   return (
-    <fieldset className="card padding--sm" style={{ flex: 1 }}>
-      <legend>{name}</legend>
-      <p role="status">
-        Cart: {count}
-        {source}
-      </p>
-      <button type="button" className="button button--secondary button--sm" onClick={add}>
-        Add to cart
-      </button>
-    </fieldset>
+    <Panel title={name}>
+      <div className="demo-row">
+        <Readout label="Cart">{count}</Readout>
+        <Readout label="Updated by">{source}</Readout>
+      </div>
+      <div>
+        <Button variant="primary" onClick={add}>
+          Add to cart
+        </Button>
+      </div>
+    </Panel>
   );
 }
 
@@ -45,9 +47,12 @@ function Tab({ name }: { name: string }) {
  */
 export default function UseBroadcastChannelDemo() {
   return (
-    <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-      <Tab name="Tab A" />
-      <Tab name="Tab B" />
+    <div className="demo-stack">
+      <div className="demo-row demo-wide">
+        <Tab name="Tab A" />
+        <Tab name="Tab B" />
+      </div>
+      <Hint>Open this page in another tab too: every tab of the site shares the cart.</Hint>
     </div>
   );
 }

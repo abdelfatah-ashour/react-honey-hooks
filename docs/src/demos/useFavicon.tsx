@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useFavicon } from "react-honey-hooks";
+import { Button, Hint, Readout } from "../components/demo";
 
 /** Creates a favicon with the current unread message count. */
 function getNotificationFavicon(unread: number): string {
@@ -32,43 +33,38 @@ export default function UseFaviconDemo() {
   useFavicon(showingUnread && unread > 0 ? getNotificationFavicon(unread) : null);
 
   return (
-    <div>
-      <p role="status">
+    <div className="demo-stack">
+      <Readout label="Inbox">
         {unread} unread {unread === 1 ? "message" : "messages"}
-      </p>
-
-      <div className="button-group">
-        <button
-          type="button"
-          className="button button--secondary button--sm"
+      </Readout>
+      <div className="demo-row">
+        <Button
           onClick={() => {
             setUnread((current) => current + 1);
           }}
         >
           New message
-        </button>
-
-        <button
-          type="button"
-          className="button button--secondary button--sm"
+        </Button>
+        <Button
+          variant="outline"
           onClick={() => {
             setUnread(0);
           }}
         >
           Mark all read
-        </button>
-
-        <button
-          type="button"
-          className={`button button--outline button--primary button--sm${showingUnread ? " button--active" : ""}`}
-          aria-pressed={showingUnread}
-          onClick={() => {
-            setShowingUnread((current) => !current);
-          }}
-        >
-          Show unread in tab
-        </button>
+        </Button>
       </div>
+      <label className="demo-check">
+        <input
+          type="checkbox"
+          checked={showingUnread}
+          onChange={(event) => {
+            setShowingUnread(event.target.checked);
+          }}
+        />
+        Show unread in tab
+      </label>
+      <Hint>Switch it on, then look at this tab&apos;s icon.</Hint>
     </div>
   );
 }

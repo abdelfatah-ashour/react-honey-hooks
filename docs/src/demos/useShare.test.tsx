@@ -18,10 +18,11 @@ describe("useShare demo", () => {
   it("shares the recipe through the share sheet", async () => {
     const calls = stubShare("share");
     const screen = await render(<Demo />);
+    const recipe = screen.getByRole("region", { name: "Honey lemon tea" });
 
-    await userEvent.click(screen.getByRole("button", { name: "Share" }));
+    await userEvent.click(recipe.getByRole("button", { name: "Share" }));
 
-    await expect.element(screen.getByRole("button", { name: "Shared!" })).toBeVisible();
+    await expect.element(recipe.getByRole("button", { name: "Shared!" })).toBeVisible();
     expect(calls).toHaveLength(1);
     expect(calls[0]?.title).toBe("Honey lemon tea");
   });

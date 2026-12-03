@@ -6,7 +6,7 @@ import Demo from "./useIdle";
 describe("useIdle demo", () => {
   it("asks if you're still there after 3 seconds idle, until the mouse moves or a key is pressed", async () => {
     const screen = await render(<Demo />);
-    const status = screen.getByRole("status");
+    const status = screen.getByRole("status", { name: "Presence" });
     await expect.element(status).toHaveTextContent("Active");
 
     await expect.element(status, { timeout: 5000 }).toHaveTextContent("Away");

@@ -1,27 +1,26 @@
 import { useOnlineStatus } from "react-honey-hooks";
+import { Button, Hint, Pill, Readout } from "../components/demo";
 
 /** An editor toolbar that warns you and holds off saving while the connection is down. */
 export default function UseOnlineStatusDemo() {
   const online = useOnlineStatus();
 
   return (
-    <div>
-      <span role="status" className={`badge ${online ? "badge--success" : "badge--danger"}`}>
-        {online ? "Online" : "Offline"}
-      </span>
+    <div className="demo-stack">
+      <div className="demo-row demo-row--end">
+        <Readout label="Connection">
+          <Pill tone={online ? "success" : "danger"}>{online ? "Online" : "Offline"}</Pill>
+        </Readout>
+        <Button variant="primary" disabled={!online}>
+          Save
+        </Button>
+      </div>
       {!online && (
-        <div role="alert" className="alert alert--warning margin-top--sm">
-          You're offline. Your changes will be saved when you reconnect.
+        <div role="alert" className="demo-callout">
+          <p>You&apos;re offline. Your changes will be saved when you reconnect.</p>
         </div>
       )}
-      <div className="margin-top--sm">
-        <button type="button" className="button button--primary button--sm" disabled={!online}>
-          Save
-        </button>
-      </div>
-      <p className="margin-top--sm">
-        Turn off your Wi-Fi, or go offline in your browser's dev tools.
-      </p>
+      <Hint>Turn off your Wi-Fi, or go offline in your browser&apos;s dev tools.</Hint>
     </div>
   );
 }

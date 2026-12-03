@@ -17,18 +17,16 @@ describe("useBeforeUnload demo", () => {
   it("warns before leaving only while the comment has unsaved changes", async () => {
     const screen = await render(<Demo />);
     const comment = screen.getByRole("textbox", { name: "Comment" });
-    const status = screen.getByRole("status");
-    await expect.element(status).toHaveTextContent("No unsaved changes.");
+    const status = screen.getByRole("status", { name: "Draft" });
+    await expect.element(status).toHaveTextContent("No unsaved changes");
     expect(leavingIsBlocked()).toBe(false);
 
     await userEvent.type(comment, "Nice post");
-    await expect
-      .element(status)
-      .toHaveTextContent("Unsaved changes: leaving the page will ask you to confirm.");
+    await expect.element(status).toHaveTextContent("Unsaved changes");
     expect(leavingIsBlocked()).toBe(true);
 
     await userEvent.click(screen.getByRole("button", { name: "Save" }));
-    await expect.element(status).toHaveTextContent("No unsaved changes.");
+    await expect.element(status).toHaveTextContent("No unsaved changes");
     expect(leavingIsBlocked()).toBe(false);
 
     await userEvent.type(comment, "!");
@@ -46,7 +44,9 @@ describe("useBeforeUnload demo", () => {
     expect(leavingIsBlocked()).toBe(true);
 
     await userEvent.clear(comment);
-    await expect.element(screen.getByRole("status")).toHaveTextContent("No unsaved changes.");
+    await expect
+      .element(screen.getByRole("status", { name: "Draft" }))
+      .toHaveTextContent("No unsaved changes");
     expect(leavingIsBlocked()).toBe(false);
   });
 });

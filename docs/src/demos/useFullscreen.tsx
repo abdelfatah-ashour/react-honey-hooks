@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { useFullscreen } from "react-honey-hooks";
+import { Button, Hint, Panel, Pill, Readout } from "../components/demo";
 
 /** A slide you can present fullscreen; press Escape or the button to leave. */
 export default function UseFullscreenDemo() {
@@ -7,38 +8,27 @@ export default function UseFullscreenDemo() {
   const { isFullscreen, supported, toggle } = useFullscreen(ref);
 
   return (
-    <section
-      ref={ref}
-      aria-label="Slide"
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        gap: "0.75rem",
-        padding: "1.5rem",
-        borderRadius: "var(--ifm-global-radius)",
-        background: "var(--ifm-background-surface-color)",
-        border: "1px solid var(--ifm-color-emphasis-300)",
-      }}
-    >
-      <h3 style={{ margin: 0 }}>Q3 results</h3>
-      <p style={{ margin: 0 }}>Revenue is up 24% on last quarter.</p>
-      <div>
-        <span role="status" className="badge badge--secondary margin-right--sm">
-          {isFullscreen ? "Fullscreen" : "Windowed"}
-        </span>
-        {supported ? (
-          <button
-            type="button"
-            className="button button--primary button--sm"
-            onClick={() => void toggle()}
-          >
-            {isFullscreen ? "Exit fullscreen" : "Present fullscreen"}
-          </button>
-        ) : (
-          <span>This browser can't show this slide fullscreen.</span>
-        )}
+    <div className="demo-stack">
+      <div className="demo-row demo-wide">
+        <Panel ref={ref} title="Q3 results">
+          <p>Revenue is up 24% on last quarter.</p>
+          <div className="demo-row demo-row--end">
+            <Readout label="View">
+              <Pill tone={isFullscreen ? "info" : "neutral"}>
+                {isFullscreen ? "Fullscreen" : "Windowed"}
+              </Pill>
+            </Readout>
+            {supported ? (
+              <Button variant="primary" onClick={() => void toggle()}>
+                {isFullscreen ? "Exit fullscreen" : "Present fullscreen"}
+              </Button>
+            ) : (
+              <p>This browser can&apos;t show this slide fullscreen.</p>
+            )}
+          </div>
+        </Panel>
       </div>
-    </section>
+      <Hint>Press Escape or the button to leave fullscreen.</Hint>
+    </div>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { usePageVisibility } from "react-honey-hooks";
+import { Hint, Pill, Readout } from "../components/demo";
 
 /** A video that pauses while you're on another tab, so its watch time only counts while seen. */
 export default function UsePageVisibilityDemo() {
@@ -17,16 +18,18 @@ export default function UsePageVisibilityDemo() {
   }, [visible]);
 
   return (
-    <div>
-      <span role="status" className="badge badge--primary">
-        {visible ? "Playing" : "Paused"}
-      </span>
-      <p role="timer" className="margin-top--sm">
-        Watched for {seconds}s
-      </p>
-      <p>
+    <div className="demo-stack">
+      <div className="demo-row demo-row--end">
+        <Readout label="Video">
+          <Pill tone={visible ? "success" : "neutral"}>{visible ? "Playing" : "Paused"}</Pill>
+        </Readout>
+        <Readout label="Watched for" role="timer">
+          {seconds}s
+        </Readout>
+      </div>
+      <Hint>
         Switch to another tab for a while, then come back: the count paused while you were away.
-      </p>
+      </Hint>
     </div>
   );
 }
