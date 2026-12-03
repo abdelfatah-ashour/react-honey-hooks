@@ -1,16 +1,19 @@
 import { useWindowSize } from "react-honey-hooks";
+import { Hint, Pill, Readout } from "../components/demo";
 
 /** Shows the window's size and orientation; resize the window to watch them change. */
 export default function UseWindowSizeDemo() {
   const { width, height } = useWindowSize();
 
   return (
-    <div>
-      <span className="badge badge--primary">{width >= height ? "Landscape" : "Portrait"}</span>
-      <p role="status" className="margin-top--sm">
-        {width} × {height} px
-      </p>
-      <p>Resize your browser window to see the size update.</p>
+    <div className="demo-stack">
+      <div className="demo-row demo-row--end">
+        <Readout label="Window size">
+          {width} × {height} px
+        </Readout>
+        <Pill tone="info">{width >= height ? "Landscape" : "Portrait"}</Pill>
+      </div>
+      <Hint>Resize your browser window to see the size update.</Hint>
     </div>
   );
 }

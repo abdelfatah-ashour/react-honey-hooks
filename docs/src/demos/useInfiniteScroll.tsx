@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { useInfiniteScroll } from "react-honey-hooks";
+import { Button, Hint, List, Readout } from "../components/demo";
 
 const PAGE_SIZE = 10;
 const LAST_PAGE = 4;
@@ -30,34 +31,24 @@ export default function UseInfiniteScrollDemo() {
   const { items, status, hasMore, reload } = useInfiniteScroll(loadPosts, { sentinel });
 
   return (
-    <div>
-      <ul
-        aria-label="Feed"
-        style={{
-          height: 240,
-          overflow: "auto",
-          margin: 0,
-          padding: "0 1rem",
-          border: "1px solid var(--ifm-color-emphasis-300)",
-          borderRadius: "var(--ifm-global-radius)",
-        }}
-      >
-        {items.map((post) => (
-          <li key={post} style={{ padding: "0.5rem 0" }}>
-            {post}
+    <div className="demo-stack">
+      <Readout label="Posts loaded">{items.length}</Readout>
+      <div className="demo-feed">
+        <List label="Feed" empty="No posts yet">
+          {items.map((post) => (
+            <li key={post}>{post}</li>
+          ))}
+          <li ref={sentinel} className="demo-list__note">
+            {hasMore || status !== "idle" ? "Loading…" : "You're all caught up"}
           </li>
-        ))}
-        <li ref={sentinel} style={{ listStyle: "none", padding: "0.5rem 0" }}>
-          <em>{hasMore || status !== "idle" ? "Loading…" : "You're all caught up"}</em>
-        </li>
-      </ul>
-      <button
-        type="button"
-        className="button button--secondary button--sm margin-top--sm"
-        onClick={reload}
-      >
-        Start over
-      </button>
+        </List>
+      </div>
+      <div className="demo-row">
+        <Button variant="outline" onClick={reload}>
+          Start over
+        </Button>
+      </div>
+      <Hint>Scroll the feed: the next page loads as you near its end.</Hint>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { useElementSize } from "react-honey-hooks";
+import { Button, Hint, Readout, Surface } from "../components/demo";
 
 /** A box that reports its own size; drag its corner or use the buttons to resize it. */
 export default function UseElementSizeDemo() {
@@ -7,47 +8,44 @@ export default function UseElementSizeDemo() {
   const ref = useRef<HTMLDivElement>(null);
   const { width, height } = useElementSize(ref, { box: "border-box" });
 
+  /** Sets the box's width, dropping any size the reader gave it by dragging its corner. */
+  const resizeTo = (next: number) => {
+    ref.current?.style.removeProperty("width");
+    ref.current?.style.removeProperty("height");
+    setBoxWidth(next);
+  };
+
   return (
-    <div>
-      <div
+    <div className="demo-stack">
+      <Surface
         ref={ref}
-        style={{
-          width: boxWidth,
-          height: 96,
-          maxWidth: "100%",
-          boxSizing: "border-box",
-          padding: "0.5rem",
-          border: "2px dashed var(--ifm-color-primary)",
-          resize: "both",
-          overflow: "auto",
-        }}
+        label="Resizable box"
+        className="demo-resizable"
+        style={{ "--demo-box-width": `${String(boxWidth)}px` }}
       >
-        <p role="status">
+        <Readout label="Size">
           {Math.round(width)} × {Math.round(height)} px
-        </p>
-      </div>
-      <div className="button-group margin-top--sm">
-        <button
-          type="button"
-          className="button button--secondary button--sm"
+        </Readout>
+      </Surface>
+      <div className="demo-row">
+        <Button
           disabled={boxWidth <= 120}
           onClick={() => {
-            setBoxWidth(boxWidth - 120);
+            resizeTo(boxWidth - 120);
           }}
         >
           Narrower
-        </button>
-        <button
-          type="button"
-          className="button button--secondary button--sm"
+        </Button>
+        <Button
           disabled={boxWidth >= 360}
           onClick={() => {
-            setBoxWidth(boxWidth + 120);
+            resizeTo(boxWidth + 120);
           }}
         >
           Wider
-        </button>
+        </Button>
       </div>
+      <Hint>Drag the box's bottom-right corner to resize it freely.</Hint>
     </div>
   );
 }
