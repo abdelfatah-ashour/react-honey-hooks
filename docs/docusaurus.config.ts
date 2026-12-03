@@ -64,6 +64,20 @@ const config: Config = {
 
   plugins: [libraryFromSource],
 
+  // Search runs on an index built with the site, so it needs no outside service and works on
+  // GitHub Pages under `baseUrl`. `hashed` adds the index's content hash to its URL, so after a
+  // deploy browsers never search a cached index of the old pages.
+  themes: [
+    [
+      "@easyops-cn/docusaurus-search-local",
+      {
+        hashed: true,
+        indexBlog: false,
+        highlightSearchTermsOnTargetPage: true,
+      },
+    ],
+  ],
+
   themeConfig: {
     colorMode: { respectPrefersColorScheme: true },
     navbar: {

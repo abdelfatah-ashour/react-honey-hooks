@@ -102,12 +102,96 @@ async function open(path: string): Promise<{ page: Page; problems: string[] }> {
   return { page, problems };
 }
 
+/** Types `query` into the navbar's search box and returns the results it lists. */
+async function search(page: Page, query: string) {
+  await page.locator("nav").getByLabel("Search", { exact: true }).fill(query);
+  return page.getByRole("option");
+}
+
 // Pages open in parallel tabs, so each test uses its own `expect`.
 describe.concurrent("the built docs site", () => {
   it("serves the home page under the GitHub Pages base path", async ({ expect }) => {
     const { page, problems } = await open("");
 
     expect(await page.title()).toContain("React Honey Hooks");
+    expect(problems).toEqual([]);
+    await page.close();
+  });
+
+  it.for([
+    "",
+    "docs/intro",
+    "docs/hooks/useToggle",
+    ...handWrittenPages.map(({ page }) => `docs/${page}`),
+  ])("shows a search box in the navbar on /%s", async (path, { expect }) => {
+    const { page } = await open(path);
+
+    expect(await page.locator("nav").getByLabel("Search", { exact: true }).isVisible()).toBe(true);
+    await page.close();
+  });
+
+  it("finds a hook's page by its name and opens it", async ({ expect }) => {
+    const { page, problems } = await open("docs/intro");
+
+    const results = await search(page, "useToggle");
+    await results
+      .filter({ hasText: /^useToggle$/ })
+      .first()
+      .click();
+
+    await page.waitForURL(/\/react-honey-hooks\/docs\/hooks\/useToggle(\?|$)/);
+    await expect.poll(() => page.locator("article h1").textContent()).toBe("useToggle");
+    expect(problems).toEqual([]);
+    await page.close();
+  });
+
+  it("finds a page by a word in its text, not only its title", async ({ expect }) => {
+    const { page, problems } = await open("docs/intro");
+
+    // "changelog" is in the support policy's prose, not in its title or headings.
+    const results = await search(page, "changelog");
+    await results.filter({ hasText: "Support policy" }).first().click();
+
+    await page.waitForURL(/\/react-honey-hooks\/docs\/support(\?|#|$)/);
+    await expect.poll(() => page.locator("article h1").textContent()).toBe("Support policy");
+    expect(problems).toEqual([]);
+    await page.close();
+  });
+
+  it("loads the search index from under the base path", async ({ expect }) => {
+    const { page, problems } = await open("docs/hooks/useToggle");
+    const index = page.waitForResponse((response) =>
+      /search-index[^/]*\.json/.test(response.url()),
+    );
+
+    await search(page, "useToggle");
+
+    const response = await index;
+    expect(new URL(response.url()).pathname.startsWith(base)).toBe(true);
+    expect(response.status()).toBe(200);
+    await page.getByRole("option").first().waitFor();
+    expect(problems).toEqual([]);
+    await page.close();
+  });
+
+  it("serves a working search results page", async ({ expect }) => {
+    const { page, problems } = await open("search?q=changelog");
+
+    const result = page.locator("article", { hasText: "Support policy" }).getByRole("link");
+    expect(await result.first().getAttribute("href")).toMatch(
+      /^\/react-honey-hooks\/docs\/support\b/,
+    );
+    expect(problems).toEqual([]);
+    await page.close();
+  });
+
+  it("says when nothing matches", async ({ expect }) => {
+    const { page, problems } = await open("docs/intro");
+
+    await search(page, "zzqxjvw");
+
+    await page.getByText("No results").waitFor();
+    expect(await page.getByRole("option").count()).toBe(0);
     expect(problems).toEqual([]);
     await page.close();
   });
