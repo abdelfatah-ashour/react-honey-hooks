@@ -1,39 +1,49 @@
 import { useState } from "react";
 import { useDebouncedEffect } from "react-honey-hooks";
+import { Field, Hint, Pill, Readout } from "../components/demo";
 
 const TAKEN = ["admin", "root", "support"];
 
 /** A sign-up field that checks the username once typing pauses for half a second. */
 export default function UseDebouncedEffectDemo() {
   const [username, setUsername] = useState("");
-  const [result, setResult] = useState<string | null>(null);
+  // Whether the checked username is taken, or `null` until it has been checked.
+  const [taken, setTaken] = useState<boolean | null>(null);
 
   useDebouncedEffect(
     () => {
       if (!username) return;
       // Stands in for a request to your server.
-      const taken = TAKEN.includes(username.toLowerCase());
-      setResult(`@${username} is ${taken ? "taken" : "available"}`);
+      setTaken(TAKEN.includes(username.toLowerCase()));
     },
     [username],
     500,
   );
 
-  let status = result ?? "Waiting for you to stop typing…";
-  if (!username) status = "Pick a username";
+  let status = <Pill tone="info">Waiting for you to stop typing…</Pill>;
+  if (!username) status = <Pill>Pick a username</Pill>;
+  else if (taken !== null) {
+    status = (
+      <Pill tone={taken ? "danger" : "success"}>
+        @{username} is {taken ? "taken" : "available"}
+      </Pill>
+    );
+  }
 
   return (
-    <div>
-      <input
-        aria-label="Username"
-        placeholder="Username"
-        value={username}
-        onChange={(event) => {
-          setUsername(event.target.value);
-          setResult(null);
-        }}
-      />
-      <p role="status">{status}</p>
+    <div className="demo-stack">
+      <Field label="Username">
+        <input
+          placeholder="Username"
+          value={username}
+          onChange={(event) => {
+            setUsername(event.target.value);
+            setTaken(null);
+          }}
+        />
+      </Field>
+      <Readout label="Availability">{status}</Readout>
+      <Hint>Try admin, root or support, which are taken.</Hint>
     </div>
   );
 }

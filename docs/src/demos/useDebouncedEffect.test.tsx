@@ -6,7 +6,7 @@ import Demo from "./useDebouncedEffect";
 describe("useDebouncedEffect demo", () => {
   it("checks the username only once typing pauses", async () => {
     const screen = await render(<Demo />);
-    const status = screen.getByRole("status");
+    const status = screen.getByRole("status", { name: "Availability" });
     await expect.element(status).toHaveTextContent("Pick a username");
 
     await userEvent.type(screen.getByRole("textbox", { name: "Username" }), "sam");
@@ -21,6 +21,8 @@ describe("useDebouncedEffect demo", () => {
 
     await userEvent.type(screen.getByRole("textbox", { name: "Username" }), "admin");
 
-    await expect.element(screen.getByRole("status")).toHaveTextContent("@admin is taken");
+    await expect
+      .element(screen.getByRole("status", { name: "Availability" }))
+      .toHaveTextContent("@admin is taken");
   });
 });

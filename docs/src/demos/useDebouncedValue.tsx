@@ -1,5 +1,8 @@
 import { useState } from "react";
 import { useDebouncedValue } from "react-honey-hooks";
+import { Field, Hint, Readout } from "../components/demo";
+
+const quoted = (text: string) => (text ? `“${text}”` : "Nothing yet");
 
 /** A search box that only searches once typing pauses for half a second. */
 export default function UseDebouncedValueDemo() {
@@ -7,17 +10,22 @@ export default function UseDebouncedValueDemo() {
   const debouncedQuery = useDebouncedValue(query, 500);
 
   return (
-    <div>
-      <input
-        type="search"
-        aria-label="Search hooks"
-        placeholder="Search hooks…"
-        value={query}
-        onChange={(event) => {
-          setQuery(event.target.value);
-        }}
-      />
-      <p role="status">{debouncedQuery ? `Searching for “${debouncedQuery}”` : "Type to search"}</p>
+    <div className="demo-stack">
+      <Field label="Search hooks">
+        <input
+          type="search"
+          placeholder="Search hooks…"
+          value={query}
+          onChange={(event) => {
+            setQuery(event.target.value);
+          }}
+        />
+      </Field>
+      <div className="demo-row">
+        <Readout label="You typed">{quoted(query)}</Readout>
+        <Readout label="Searching for">{quoted(debouncedQuery)}</Readout>
+      </div>
+      <Hint>Type, then pause: the search waits for half a second without typing.</Hint>
     </div>
   );
 }

@@ -7,7 +7,7 @@ describe("useThrottledValue demo", () => {
   it("keeps the preview in step with typing, catching up with the latest text", async () => {
     const screen = await render(<Demo />);
     const message = screen.getByRole("textbox", { name: "Message" });
-    const preview = screen.getByRole("status");
+    const preview = screen.getByRole("status", { name: "Preview" });
     await expect.element(preview).toHaveTextContent("Nothing to preview");
 
     await userEvent.type(message, "Hello there");

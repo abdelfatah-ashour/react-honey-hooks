@@ -7,7 +7,7 @@ describe("useThrottledCallback demo", () => {
   it("saves the first keystroke at once and the latest text when the wait ends", async () => {
     const screen = await render(<Demo />);
     const draft = screen.getByRole("textbox", { name: "Draft" });
-    const saved = screen.getByRole("status");
+    const saved = screen.getByRole("status", { name: "Last saved" });
     await expect.element(saved).toHaveTextContent("Nothing saved yet");
 
     await userEvent.type(draft, "H");
