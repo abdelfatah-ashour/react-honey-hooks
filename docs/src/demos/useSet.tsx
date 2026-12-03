@@ -1,4 +1,5 @@
 import { useSet } from "react-honey-hooks";
+import { Button, Readout } from "../components/demo";
 
 const toppings = ["Cheese", "Mushrooms", "Olives"];
 
@@ -7,29 +8,27 @@ export default function UseSetDemo() {
   const [chosen, { toggle, clear }] = useSet(["Cheese"]);
 
   return (
-    <div>
-      {toppings.map((topping) => (
-        <label key={topping} className="margin-right--md">
-          <input
-            type="checkbox"
-            checked={chosen.has(topping)}
-            onChange={() => {
-              toggle(topping);
-            }}
-          />{" "}
-          {topping}
-        </label>
-      ))}
-      <p role="status" className="margin-top--sm">
-        {chosen.size === 0 ? "Plain pizza" : `Toppings: ${[...chosen].join(", ")}`}
-      </p>
-      <button
-        type="button"
-        className="button button--sm button--outline button--secondary"
-        onClick={clear}
-      >
+    <div className="demo-stack">
+      <div className="demo-row">
+        {toppings.map((topping) => (
+          <label key={topping} className="demo-check">
+            <input
+              type="checkbox"
+              checked={chosen.has(topping)}
+              onChange={() => {
+                toggle(topping);
+              }}
+            />
+            {topping}
+          </label>
+        ))}
+      </div>
+      <Readout label="Toppings">
+        {chosen.size === 0 ? "Plain pizza" : [...chosen].join(", ")}
+      </Readout>
+      <Button variant="outline" onClick={clear}>
         Clear
-      </button>
+      </Button>
     </div>
   );
 }

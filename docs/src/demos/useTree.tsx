@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { type TreeNode, useTree } from "react-honey-hooks";
+import { Button, Readout } from "../components/demo";
 
 /** A file explorer: select a folder to add files to it, and move or delete what you select. */
 export default function UseTreeDemo() {
@@ -22,12 +23,13 @@ export default function UseTreeDemo() {
     <li key={node.id}>
       <button
         type="button"
-        className={`button button--sm ${node.id === selected ? "button--primary" : "button--link"}`}
+        className="demo-tree__node"
         aria-pressed={node.id === selected}
         onClick={() => {
           setSelected(node.id);
         }}
       >
+        <span aria-hidden="true">{node.data.includes(".") ? "📄" : "📁"}</span>
         {node.data}
       </button>
       {node.children.length > 0 && <ul>{node.children.map(renderNode)}</ul>}
@@ -35,15 +37,14 @@ export default function UseTreeDemo() {
   );
 
   return (
-    <div>
-      <ul aria-label="Files">{roots.map(renderNode)}</ul>
-      <p role="status">
-        {selectedNode ? `Selected: ${pathTo(selected).join("/")}` : "Nothing selected"}
-      </p>
-      <div className="button-group">
-        <button
-          type="button"
-          className="button button--sm button--secondary"
+    <div className="demo-stack">
+      <ul aria-label="Files" className="demo-tree">
+        {roots.map(renderNode)}
+      </ul>
+      <Readout label="Selected">{selectedNode ? pathTo(selected).join("/") : "Nothing"}</Readout>
+      <div className="demo-row">
+        <Button
+          variant="primary"
           disabled={!selectedNode}
           onClick={() => {
             const name = `new-${String(count)}.ts`;
@@ -52,27 +53,24 @@ export default function UseTreeDemo() {
           }}
         >
           New file inside
-        </button>
-        <button
-          type="button"
-          className="button button--sm button--secondary"
+        </Button>
+        <Button
           disabled={!selectedNode}
           onClick={() => {
             move(selected, null);
           }}
         >
           Move to top level
-        </button>
-        <button
-          type="button"
-          className="button button--sm button--outline button--danger"
+        </Button>
+        <Button
+          variant="danger"
           disabled={!selectedNode}
           onClick={() => {
             remove(selected);
           }}
         >
           Delete
-        </button>
+        </Button>
       </div>
     </div>
   );

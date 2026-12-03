@@ -7,23 +7,26 @@ describe("usePriorityQueue demo", () => {
   it("starts the most urgent task first, and the older of two equal ones", async () => {
     const screen = await render(<Demo />);
     const tasks = screen.getByRole("list", { name: "Tasks" });
-    const status = screen.getByRole("status");
-    await expect.element(tasks).toHaveTextContent("Fix login bug (High)Reply to email (Low)");
+    const doing = screen.getByRole("status", { name: "Working on" });
+    // Each task reads as its title followed by its priority's label.
+    await expect.element(tasks).toHaveTextContent("Fix login bugHighReply to emailLow");
+    await expect.element(doing).toHaveTextContent("Nothing yet");
 
     await userEvent.fill(screen.getByRole("textbox", { name: "Task" }), "Deploy hotfix");
     await userEvent.selectOptions(screen.getByRole("combobox", { name: "Priority" }), "High");
     await userEvent.click(screen.getByRole("button", { name: "Add" }));
     await expect
       .element(tasks)
-      .toHaveTextContent("Fix login bug (High)Deploy hotfix (High)Reply to email (Low)");
+      .toHaveTextContent("Fix login bugHighDeploy hotfixHighReply to emailLow");
 
     const next = screen.getByRole("button", { name: "Start next task" });
     await userEvent.click(next);
-    await expect.element(status).toHaveTextContent("Working on: Fix login bug");
+    await expect.element(doing).toHaveTextContent("Fix login bug");
     await userEvent.click(next);
-    await expect.element(status).toHaveTextContent("Working on: Deploy hotfix");
+    await expect.element(doing).toHaveTextContent("Deploy hotfix");
     await userEvent.click(next);
-    await expect.element(status).toHaveTextContent("Working on: Reply to email");
+    await expect.element(doing).toHaveTextContent("Reply to email");
     await expect.element(next).toBeDisabled();
+    await expect.element(screen.getByText("No tasks left")).toBeVisible();
   });
 });

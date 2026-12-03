@@ -6,16 +6,16 @@ import Demo from "./useSet";
 describe("useSet demo", () => {
   it("toggles toppings on and off and clears them all", async () => {
     const screen = await render(<Demo />);
-    const order = screen.getByRole("status");
+    const order = screen.getByRole("status", { name: "Toppings" });
     const cheese = screen.getByRole("checkbox", { name: "Cheese" });
     const olives = screen.getByRole("checkbox", { name: "Olives" });
-    await expect.element(order).toHaveTextContent("Toppings: Cheese");
+    await expect.element(order).toHaveTextContent("Cheese");
     await expect.element(cheese).toBeChecked();
 
     await userEvent.click(olives);
-    await expect.element(order).toHaveTextContent("Toppings: Cheese, Olives");
+    await expect.element(order).toHaveTextContent("Cheese, Olives");
     await userEvent.click(cheese);
-    await expect.element(order).toHaveTextContent("Toppings: Olives");
+    await expect.element(order).toHaveTextContent("Olives");
     await expect.element(cheese).not.toBeChecked();
 
     await userEvent.click(screen.getByRole("button", { name: "Clear" }));

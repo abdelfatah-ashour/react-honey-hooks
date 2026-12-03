@@ -1,4 +1,5 @@
 import { useStack } from "react-honey-hooks";
+import { Button, Readout } from "../components/demo";
 
 const pages = ["Products", "Shoes", "Running"];
 
@@ -7,43 +8,36 @@ export default function UseStackDemo() {
   const { items, top, push, pop, reset } = useStack(["Home"]);
 
   return (
-    <div>
-      <nav aria-label="Breadcrumb">{items.join(" › ")}</nav>
-      <p className="margin-top--sm">
-        You are on <strong>{top}</strong>
-      </p>
-      <div className="button-group">
+    <div className="demo-stack">
+      <nav aria-label="Breadcrumb" className="demo-breadcrumb">
+        {items.join(" › ")}
+      </nav>
+      <Readout label="Current page">{top}</Readout>
+      <div className="demo-row">
         {pages.map((page) => (
-          <button
+          <Button
             key={page}
-            type="button"
-            className="button button--sm button--secondary"
             onClick={() => {
               push(page);
             }}
           >
             Open {page}
-          </button>
+          </Button>
         ))}
       </div>
-      <div className="button-group margin-top--sm">
-        <button
-          type="button"
-          className="button button--sm button--primary"
+      <div className="demo-row">
+        <Button
+          variant="primary"
           disabled={items.length <= 1}
           onClick={() => {
             pop();
           }}
         >
           Back
-        </button>
-        <button
-          type="button"
-          className="button button--sm button--outline button--secondary"
-          onClick={reset}
-        >
+        </Button>
+        <Button variant="outline" onClick={reset}>
           Home
-        </button>
+        </Button>
       </div>
     </div>
   );
