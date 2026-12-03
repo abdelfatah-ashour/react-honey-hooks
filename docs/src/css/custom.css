@@ -187,6 +187,46 @@
   margin: 0;
 }
 
+/*
+ * Scroll box: a box of fixed height whose content scrolls inside it, such as terms to read or a
+ * feed. Add it to a Surface to make a scrolling area you act on; the Surface's look wins.
+ */
+.demo-scroll {
+  align-self: stretch;
+  height: 10rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--demo-border);
+  border-radius: var(--demo-radius);
+  background: var(--demo-surface);
+}
+
+.demo-scroll > p {
+  margin: 0 0 0.75rem;
+  font-size: 0.9375rem;
+}
+
+.demo-scroll > p:last-child {
+  margin-bottom: 0;
+}
+
+/* A scroll box whose content runs to its edges, such as a list. */
+.demo-scroll--flush {
+  padding: 0;
+}
+
+.demo-scroll--flush > .demo-list {
+  border: 0;
+  border-radius: 0;
+}
+
+/* Pushes what follows it below the bottom of a scroll box. */
+.demo-scroll__spacer {
+  min-height: 14rem;
+  color: var(--demo-muted);
+}
+
 /* Surface: the area a demo asks you to act on. */
 .demo-surface {
   align-self: stretch;
@@ -437,41 +477,6 @@ ol.demo-list > li::before {
   overflow: auto;
 }
 
-/* useEventListener: a short box whose content scrolls inside it, such as terms to read. */
-.demo-scroll-box {
-  align-self: stretch;
-  height: 9rem;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--demo-border);
-  border-radius: var(--demo-radius);
-  background: var(--demo-surface);
-}
-
-.demo-scroll-box > p {
-  margin: 0 0 0.75rem;
-  font-size: 0.9375rem;
-}
-
-.demo-scroll-box > p:last-child {
-  margin-bottom: 0;
-}
-
-/* useInView, useInfiniteScroll: a box with a fixed height whose content scrolls. */
-.demo-scroll {
-  align-self: stretch;
-  height: 10rem;
-  overflow-y: auto;
-  padding: 0.75rem;
-}
-
-/* Pushes what follows it below the bottom of a scroll box. */
-.demo-scroll__spacer {
-  min-height: 14rem;
-  color: var(--demo-muted);
-}
-
 /* useInView: a picture that fades in while it is in view. */
 .demo-sunset {
   height: 7.5rem;
@@ -511,21 +516,6 @@ ol.demo-list > li::before {
 .demo-facts > dt:not(:first-of-type),
 .demo-facts > dd:not(:first-of-type) {
   border-top: 1px solid var(--ifm-color-emphasis-200);
-}
-
-/* useInfiniteScroll: a list that scrolls inside a box of fixed height. */
-.demo-feed {
-  align-self: stretch;
-  height: 15rem;
-  overflow-y: auto;
-  border: 1px solid var(--demo-border);
-  border-radius: var(--demo-radius);
-  background: var(--demo-surface);
-}
-
-.demo-feed > .demo-list {
-  border: 0;
-  border-radius: 0;
 }
 
 /* A list's last row that says something about the list, such as "Loading…". */

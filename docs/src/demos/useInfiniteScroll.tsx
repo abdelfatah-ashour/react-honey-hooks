@@ -33,7 +33,7 @@ export default function UseInfiniteScrollDemo() {
   return (
     <div className="demo-stack">
       <Readout label="Posts loaded">{items.length}</Readout>
-      <div className="demo-feed">
+      <div className="demo-scroll demo-scroll--flush">
         <List label="Feed" empty="No posts yet">
           {items.map((post) => (
             <li key={post}>{post}</li>

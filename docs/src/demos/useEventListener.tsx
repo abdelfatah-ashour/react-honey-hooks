@@ -26,7 +26,7 @@ export default function UseEventListenerDemo() {
         role="region"
         aria-label="Terms of service"
         tabIndex={0}
-        className="demo-scroll-box"
+        className="demo-scroll"
       >
         {sections.map((heading, index) => (
           <p key={heading}>
