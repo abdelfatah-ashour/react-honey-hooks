@@ -7,13 +7,15 @@ import Demo from "./usePageVisibility";
 describe("usePageVisibility demo", () => {
   it("plays and counts the watch time while the page is visible", async () => {
     const screen = await render(<Demo />);
-    await expect.element(screen.getByRole("status")).toHaveTextContent("Playing");
+    await expect
+      .element(screen.getByRole("status", { name: "Video" }))
+      .toHaveTextContent("Playing");
 
     await expect
-      .element(screen.getByRole("timer"), { timeout: 3000 })
-      .toHaveTextContent("Watched for 1s");
+      .element(screen.getByRole("timer", { name: "Watched for" }), { timeout: 3000 })
+      .toHaveTextContent("1s");
     await expect
-      .element(screen.getByRole("timer"), { timeout: 3000 })
-      .toHaveTextContent("Watched for 2s");
+      .element(screen.getByRole("timer", { name: "Watched for" }), { timeout: 3000 })
+      .toHaveTextContent("2s");
   });
 });

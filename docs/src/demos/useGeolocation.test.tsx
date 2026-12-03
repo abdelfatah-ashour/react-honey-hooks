@@ -11,12 +11,14 @@ describe("useGeolocation demo", () => {
   it("asks for the position only on a click, then shows it", async () => {
     await commands.setGeolocation(30.0444, 31.2357);
     const screen = await render(<Demo />);
-    await expect.element(screen.getByRole("status")).toHaveTextContent("Not asked yet");
+    await expect
+      .element(screen.getByRole("status", { name: "Your location" }))
+      .toHaveTextContent("Not asked yet");
 
     await userEvent.click(screen.getByRole("button", { name: "Show my location" }));
 
     await expect
-      .element(screen.getByRole("status"))
-      .toHaveTextContent("You're at 30.0444, 31.2357");
+      .element(screen.getByRole("status", { name: "Your location" }))
+      .toHaveTextContent("30.0444, 31.2357");
   });
 });

@@ -6,7 +6,11 @@ describe("useIsClient demo", () => {
   it("shows the browser's time zone, not the server placeholder", async () => {
     const screen = await render(<Demo />);
 
-    await expect.element(screen.getByRole("status")).toMatchTextContent(/^Your time zone is \S+$/);
-    await expect.element(screen.getByText("Checking your time zone…")).not.toBeInTheDocument();
+    await expect
+      .element(screen.getByRole("status", { name: "Your time zone" }))
+      .toMatchTextContent(/^\S+$/);
+    await expect.element(screen.getByText("Rendered in the browser")).toBeVisible();
+    await expect.element(screen.getByText("Checking…")).not.toBeInTheDocument();
+    await expect.element(screen.getByText("Server HTML")).not.toBeInTheDocument();
   });
 });

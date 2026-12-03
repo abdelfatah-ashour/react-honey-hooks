@@ -12,8 +12,10 @@ describe("useScreenOrientation demo", () => {
   it("shows the screen's orientation type and angle", async () => {
     const screen = await render(<Demo />);
 
-    await expect.element(screen.getByTestId("type")).toHaveTextContent("landscape-primary");
-    await expect.element(screen.getByTestId("angle")).toHaveTextContent("0°");
+    await expect
+      .element(screen.getByRole("status", { name: "Type" }))
+      .toHaveTextContent("landscape-primary");
+    await expect.element(screen.getByRole("status", { name: "Angle" })).toHaveTextContent("0°");
     await expect.element(screen.getByText("Landscape")).toBeVisible();
   });
 
@@ -24,8 +26,10 @@ describe("useScreenOrientation demo", () => {
 
     await commands.rotateScreen("portrait-secondary", 180);
 
-    await expect.element(screen.getByTestId("type")).toHaveTextContent("portrait-secondary");
-    await expect.element(screen.getByTestId("angle")).toHaveTextContent("180°");
+    await expect
+      .element(screen.getByRole("status", { name: "Type" }))
+      .toHaveTextContent("portrait-secondary");
+    await expect.element(screen.getByRole("status", { name: "Angle" })).toHaveTextContent("180°");
     await expect.element(screen.getByText("Portrait")).toBeVisible();
   });
 });

@@ -6,7 +6,7 @@ import Demo from "./useEventTarget";
 describe("useEventTarget demo", () => {
   it("keeps the order's text, number and checkbox fields in state", async () => {
     const screen = await render(<Demo />);
-    const summary = screen.getByRole("status");
+    const summary = screen.getByRole("status", { name: "Order" });
     await expect.element(summary).toHaveTextContent("1 × jar of honey for nobody yet");
 
     await userEvent.type(screen.getByRole("textbox", { name: "Name" }), "Ada");
@@ -19,7 +19,7 @@ describe("useEventTarget demo", () => {
   it("keeps at least one jar when the number is zero, negative or empty", async () => {
     const screen = await render(<Demo />);
     const jars = screen.getByRole("spinbutton", { name: "Jars" });
-    const summary = screen.getByRole("status");
+    const summary = screen.getByRole("status", { name: "Order" });
 
     await userEvent.fill(jars, "0");
     await expect.element(summary).toHaveTextContent("1 × jar of honey for nobody yet");
@@ -42,7 +42,7 @@ describe("useEventTarget demo", () => {
     await userEvent.click(screen.getByRole("button", { name: "Reset" }));
 
     await expect
-      .element(screen.getByRole("status"))
+      .element(screen.getByRole("status", { name: "Order" }))
       .toHaveTextContent("1 × jar of honey for nobody yet");
     await expect.element(screen.getByRole("textbox", { name: "Name" })).toHaveValue("");
     await expect.element(screen.getByRole("checkbox", { name: "Gift wrap" })).not.toBeChecked();

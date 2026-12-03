@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useDeepCompareEffect } from "react-honey-hooks";
+import { Button, Field, Hint, Readout } from "../components/demo";
 
 /**
  * Product filters rebuilt as a new object on every render. The search runs only when their
@@ -21,45 +22,46 @@ export default function UseDeepCompareEffectDemo() {
   }, [filters]);
 
   return (
-    <div>
-      <label className="margin-right--md">
-        Color{" "}
-        <select
-          value={color}
-          onChange={(event) => {
-            setColor(event.target.value);
-          }}
-        >
-          <option>red</option>
-          <option>blue</option>
-          <option>green</option>
-        </select>
-      </label>
-      <label>
-        Size{" "}
-        <select
-          value={size}
-          onChange={(event) => {
-            setSize(event.target.value);
-          }}
-        >
-          <option>S</option>
-          <option>M</option>
-          <option>L</option>
-        </select>
-      </label>
-      <p role="status" className="margin-top--sm">
-        Searches run: {searches.count} ({searches.last})
-      </p>
-      <button
-        type="button"
-        className="button button--secondary button--sm"
+    <div className="demo-stack">
+      <div className="demo-row">
+        <Field label="Color">
+          <select
+            value={color}
+            onChange={(event) => {
+              setColor(event.target.value);
+            }}
+          >
+            <option>red</option>
+            <option>blue</option>
+            <option>green</option>
+          </select>
+        </Field>
+        <Field label="Size">
+          <select
+            value={size}
+            onChange={(event) => {
+              setSize(event.target.value);
+            }}
+          >
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+          </select>
+        </Field>
+      </div>
+      <div className="demo-row">
+        <Readout label="Searches run">{searches.count}</Readout>
+        <Readout label="Last search">{searches.last}</Readout>
+        <Readout label="Extra renders">{clicks}</Readout>
+      </div>
+      <Button
         onClick={() => {
           setClicks(clicks + 1);
         }}
       >
-        Re-render ({clicks} so far)
-      </button>
+        Re-render
+      </Button>
+      <Hint>Re-render builds a new filters object with the same values, so no search runs.</Hint>
     </div>
   );
 }

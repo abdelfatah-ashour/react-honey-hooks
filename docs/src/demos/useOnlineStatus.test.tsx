@@ -6,7 +6,7 @@ import Demo from "./useOnlineStatus";
 describe("useOnlineStatus demo", () => {
   it("shows an offline banner and disables saving while offline, until back online", async () => {
     const screen = await render(<Demo />);
-    const status = screen.getByRole("status");
+    const status = screen.getByRole("status", { name: "Connection" });
     const save = screen.getByRole("button", { name: "Save" });
     await expect.element(status).toHaveTextContent("Online");
     await expect.element(save).toBeEnabled();

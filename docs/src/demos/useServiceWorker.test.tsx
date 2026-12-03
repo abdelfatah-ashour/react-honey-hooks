@@ -7,8 +7,13 @@ describe("useServiceWorker demo", () => {
     const screen = await render(<Demo />);
 
     await expect
-      .element(screen.getByRole("status"))
-      .toHaveTextContent("This page has no service worker, so it isn't cached for offline use");
+      .element(screen.getByRole("status", { name: "Offline use" }))
+      .toHaveTextContent("Not cached");
+    await expect
+      .element(
+        screen.getByText("This page has no service worker, so it isn't cached for offline use."),
+      )
+      .toBeVisible();
     await expect.element(screen.getByRole("alert")).not.toBeInTheDocument();
   });
 });

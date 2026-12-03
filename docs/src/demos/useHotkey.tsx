@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { useFocusWithin, useHotkey } from "react-honey-hooks";
+import { Hint, List, Pill, Surface } from "../components/demo";
 
 /** Press ? for a list of shortcuts, Escape to close it; only while this box has focus. */
 export default function UseHotkeyDemo() {
@@ -23,18 +24,33 @@ export default function UseHotkeyDemo() {
   );
 
   return (
-    <div ref={boxRef} role="group" aria-label="Shortcut demo" tabIndex={0} className="padding--sm">
-      <p role="status">{open ? "Press Escape to close" : "Click here, then press ?"}</p>
-      {open && (
-        <ul aria-label="Keyboard shortcuts">
-          <li>
-            <kbd>J</kbd> / <kbd>K</kbd>: next / previous message
-          </li>
-          <li>
-            <kbd>E</kbd>: archive
-          </li>
-        </ul>
-      )}
+    <div className="demo-stack">
+      <Surface
+        ref={boxRef}
+        label="Shortcut demo"
+        tabIndex={0}
+        active={focused}
+        className="demo-stack"
+      >
+        <Pill tone={focused ? "success" : "neutral"}>
+          {focused ? "Listening" : "Not listening"}
+        </Pill>
+        <List label="Keyboard shortcuts" empty="Press ? to see the shortcuts.">
+          {open && [
+            <li key="move">
+              <span>
+                <kbd>J</kbd> / <kbd>K</kbd>
+              </span>
+              Next / previous message
+            </li>,
+            <li key="archive">
+              <kbd>E</kbd>
+              Archive
+            </li>,
+          ]}
+        </List>
+      </Surface>
+      <Hint>Click the box first: the keys only work while it has focus.</Hint>
     </div>
   );
 }

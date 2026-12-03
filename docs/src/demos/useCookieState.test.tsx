@@ -24,19 +24,25 @@ describe("useCookieState demo", () => {
     await expect
       .element(screen.getByRole("region", { name: "Cookie consent" }))
       .not.toBeInTheDocument();
-    await expect.element(screen.getByRole("status")).toHaveTextContent("You accepted cookies.");
+    await expect
+      .element(screen.getByRole("status", { name: "Cookies" }))
+      .toHaveTextContent("Accepted");
     expect(consentCookie()).toBe("accepted");
 
     await screen.unmount();
     const again = await render(<Demo />);
-    await expect.element(again.getByRole("status")).toHaveTextContent("You accepted cookies.");
+    await expect
+      .element(again.getByRole("status", { name: "Cookies" }))
+      .toHaveTextContent("Accepted");
   });
 
   it("saves a refusal too, and deletes the cookie to ask again", async () => {
     const screen = await render(<Demo />);
 
     await userEvent.click(screen.getByRole("button", { name: "Decline" }));
-    await expect.element(screen.getByRole("status")).toHaveTextContent("You declined cookies.");
+    await expect
+      .element(screen.getByRole("status", { name: "Cookies" }))
+      .toHaveTextContent("Declined");
     expect(consentCookie()).toBe("declined");
 
     await userEvent.click(screen.getByRole("button", { name: "Forget my choice" }));

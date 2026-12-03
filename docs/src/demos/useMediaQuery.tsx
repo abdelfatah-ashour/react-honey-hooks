@@ -1,34 +1,30 @@
 import { useMediaQuery } from "react-honey-hooks";
+import { Button, Hint, Readout } from "../components/demo";
 
 /** A navigation bar that shows its links on wide windows and a menu button on narrow ones. */
 export default function UseMediaQueryDemo() {
   const isDesktop = useMediaQuery("(min-width: 768px)");
 
   return (
-    <div>
-      <span role="status" className="badge badge--primary">
-        {isDesktop ? "Desktop layout" : "Mobile layout"}
-      </span>
-      <nav aria-label="Demo" className="margin-top--sm">
+    <div className="demo-stack">
+      <Readout label="Layout">{isDesktop ? "Desktop" : "Mobile"}</Readout>
+      <nav aria-label="Demo" className="demo-navbar">
+        <span className="demo-navbar__brand">Honey Shop</span>
         {isDesktop ? (
-          <div className="button-group">
+          <div className="demo-row">
             {["Home", "Pricing", "Blog"].map((page) => (
-              <button key={page} type="button" className="button button--secondary button--sm">
+              <Button key={page} variant="outline">
                 {page}
-              </button>
+              </Button>
             ))}
           </div>
         ) : (
-          <button
-            type="button"
-            className="button button--secondary button--sm"
-            aria-label="Open menu"
-          >
+          <Button variant="outline" aria-label="Open menu">
             ☰
-          </button>
+          </Button>
         )}
       </nav>
-      <p className="margin-top--sm">Resize the window across 768px to switch layouts.</p>
+      <Hint>Resize the window across 768 px to switch layouts.</Hint>
     </div>
   );
 }

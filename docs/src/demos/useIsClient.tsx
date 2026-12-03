@@ -1,4 +1,5 @@
 import { useIsClient } from "react-honey-hooks";
+import { Hint, Pill, Readout } from "../components/demo";
 
 /**
  * Shows your time zone, which only the browser knows. The server's HTML shows a placeholder, so
@@ -8,16 +9,17 @@ export default function UseIsClientDemo() {
   const isClient = useIsClient();
 
   return (
-    <div>
-      <p role="status">
-        {isClient
-          ? `Your time zone is ${Intl.DateTimeFormat().resolvedOptions().timeZone}`
-          : "Checking your time zone…"}
-      </p>
-      <p>
+    <div className="demo-stack">
+      <Pill tone={isClient ? "success" : "neutral"}>
+        {isClient ? "Rendered in the browser" : "Server HTML"}
+      </Pill>
+      <Readout label="Your time zone">
+        {isClient ? Intl.DateTimeFormat().resolvedOptions().timeZone : "Checking…"}
+      </Readout>
+      <Hint>
         This page was rendered on the server first. View its source to see the placeholder that was
         sent.
-      </p>
+      </Hint>
     </div>
   );
 }

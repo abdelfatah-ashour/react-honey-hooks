@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useOfflineData } from "react-honey-hooks";
+import { Button, Hint, Pill, Readout } from "../components/demo";
 
 interface Menu {
   special: string;
@@ -22,43 +23,45 @@ export default function UseOfflineDataDemo() {
   });
 
   return (
-    <div>
-      <p role="status">
-        {menu.data
-          ? `Today's special: ${menu.data.special} (menu from ${menu.data.fetchedAt})`
-          : menu.status === "fetching"
-            ? "Loading the menu…"
-            : "No menu saved yet"}
-      </p>
-      {menu.isStale && <p className="badge badge--warning">Showing a saved copy</p>}
+    <div className="demo-stack">
+      <div className="demo-row">
+        <Readout label="Today's special">
+          {menu.data
+            ? menu.data.special
+            : menu.status === "fetching"
+              ? "Loading the menu…"
+              : "No menu saved yet"}
+        </Readout>
+        {menu.data && <Readout label="Menu from">{menu.data.fetchedAt}</Readout>}
+      </div>
+      {menu.data && (
+        <Pill tone={menu.isStale ? "warning" : "success"}>
+          {menu.isStale ? "Showing a saved copy" : "Up to date"}
+        </Pill>
+      )}
       {menu.error && (
-        <div role="alert" className="alert alert--warning">
-          {menu.error.message}
+        <div role="alert" className="demo-callout">
+          <p>{menu.error.message}</p>
         </div>
       )}
-      <div className="margin-top--sm">
-        <button
-          type="button"
-          className="button button--primary button--sm"
-          disabled={menu.status === "fetching"}
-          onClick={menu.refresh}
-        >
+      <div className="demo-row">
+        <Button variant="primary" disabled={menu.status === "fetching"} onClick={menu.refresh}>
           {menu.status === "fetching" ? "Refreshing…" : "Refresh menu"}
-        </button>{" "}
-        <label>
+        </Button>
+        <label className="demo-check">
           <input
             type="checkbox"
             checked={serverDown}
             onChange={(event) => {
               setServerDown(event.target.checked);
             }}
-          />{" "}
+          />
           Make the server fail
         </label>
       </div>
-      <p className="margin-top--sm">
+      <Hint>
         Reload the page, or go offline in your browser's dev tools: the saved menu still shows.
-      </p>
+      </Hint>
     </div>
   );
 }

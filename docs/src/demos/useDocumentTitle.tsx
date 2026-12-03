@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useDocumentTitle } from "react-honey-hooks";
+import { Button, Hint, Readout } from "../components/demo";
 
 /** Puts the unread count in the tab title, putting the old title back when it unmounts. */
 function UnreadTitle({ unread }: { unread: number }) {
@@ -13,39 +14,37 @@ export default function UseDocumentTitleDemo() {
   const [inTitle, setInTitle] = useState(false);
 
   return (
-    <div>
+    <div className="demo-stack">
       {inTitle && <UnreadTitle unread={unread} />}
-      <p role="status">{unread} unread</p>
-      <div className="button-group">
-        <button
-          type="button"
-          className="button button--secondary button--sm"
+      <Readout label="Inbox">{unread} unread</Readout>
+      <div className="demo-row">
+        <Button
           onClick={() => {
             setUnread(unread + 1);
           }}
         >
           New message
-        </button>
-        <button
-          type="button"
-          className="button button--secondary button--sm"
+        </Button>
+        <Button
+          variant="outline"
           onClick={() => {
             setUnread(0);
           }}
         >
           Mark all read
-        </button>
-        <button
-          type="button"
-          className={`button button--outline button--primary button--sm${inTitle ? " button--active" : ""}`}
-          aria-pressed={inTitle}
-          onClick={() => {
-            setInTitle(!inTitle);
-          }}
-        >
-          Show in tab title
-        </button>
+        </Button>
       </div>
+      <label className="demo-check">
+        <input
+          type="checkbox"
+          checked={inTitle}
+          onChange={(event) => {
+            setInTitle(event.target.checked);
+          }}
+        />
+        Show in tab title
+      </label>
+      <Hint>Switch it on, then look at this tab&apos;s title.</Hint>
     </div>
   );
 }

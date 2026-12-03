@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQueue } from "react-honey-hooks";
+import { Button, List, Readout } from "../components/demo";
 
 /** A print queue: jobs wait in line and print in the order they were sent. */
 export default function UseQueueDemo() {
@@ -8,45 +9,38 @@ export default function UseQueueDemo() {
   const [count, setCount] = useState(1);
 
   return (
-    <div>
-      <div className="button-group">
-        <button
-          type="button"
-          className="button button--sm button--primary"
-          onClick={() => {
-            enqueue(`Photo-${String(count)}.jpg`);
-            setCount(count + 1);
-          }}
-        >
-          Send photo
-        </button>
-        <button
-          type="button"
-          className="button button--sm button--secondary"
+    <div className="demo-stack">
+      <div className="demo-row">
+        <Readout label="Next up">{first ?? "Nothing"}</Readout>
+        <Readout label="Last printed">{printed ?? "Nothing yet"}</Readout>
+      </div>
+      <List label="Waiting" empty="The queue is empty." ordered>
+        {items.map((job, index) => (
+          <li key={`${job}-${String(index)}`}>{job}</li>
+        ))}
+      </List>
+      <div className="demo-row">
+        <Button
+          variant="primary"
           disabled={first === undefined}
           onClick={() => {
             setPrinted(dequeue() ?? null);
           }}
         >
           Print next
-        </button>
-        <button
-          type="button"
-          className="button button--sm button--outline button--secondary"
-          onClick={clear}
+        </Button>
+        <Button
+          onClick={() => {
+            enqueue(`Photo-${String(count)}.jpg`);
+            setCount(count + 1);
+          }}
         >
+          Send photo
+        </Button>
+        <Button variant="outline" onClick={clear}>
           Cancel all
-        </button>
+        </Button>
       </div>
-      <p role="status" className="margin-top--sm">
-        {printed === null ? "Nothing printed yet" : `Printed ${printed}`}
-      </p>
-      <ol aria-label="Waiting">
-        {items.map((job, index) => (
-          <li key={`${job}-${String(index)}`}>{job}</li>
-        ))}
-      </ol>
-      {items.length === 0 && <p>The queue is empty.</p>}
     </div>
   );
 }

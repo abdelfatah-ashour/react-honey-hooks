@@ -1,5 +1,8 @@
 import { useRef, useState } from "react";
 import { useEventListener } from "react-honey-hooks";
+import { Button, Hint, Pill } from "../components/demo";
+
+const sections = ["Using the hooks", "Your content", "Honey", "Changes to these terms", "Contact"];
 
 /** Terms of service whose Accept button turns on once you have scrolled to the end. */
 export default function UseEventListenerDemo() {
@@ -17,28 +20,30 @@ export default function UseEventListenerDemo() {
   );
 
   return (
-    <div>
+    <div className="demo-stack">
       <div
         ref={termsRef}
         role="region"
         aria-label="Terms of service"
         tabIndex={0}
-        style={{ height: 120, overflowY: "auto", overscrollBehavior: "contain" }}
+        className="demo-scroll"
       >
-        {["Using the hooks", "Your content", "Honey", "Changes to these terms", "Contact"].map(
-          (heading, index) => (
-            <p key={heading}>
-              <strong>
-                {index + 1}. {heading}.
-              </strong>{" "}
-              These terms are only a demo, so there is nothing to agree to here.
-            </p>
-          ),
-        )}
+        {sections.map((heading, index) => (
+          <p key={heading}>
+            <strong>{`${String(index + 1)}. ${heading}.`}</strong> These terms are only a demo, so
+            there is nothing to agree to here.
+          </p>
+        ))}
       </div>
-      <button type="button" className="button button--primary margin-top--sm" disabled={!readToEnd}>
-        Accept
-      </button>
+      <div className="demo-row">
+        <Button variant="primary" disabled={!readToEnd}>
+          Accept
+        </Button>
+        <Pill tone={readToEnd ? "success" : "warning"}>
+          {readToEnd ? "Read to the end" : "Not read yet"}
+        </Pill>
+      </div>
+      <Hint>Scroll the terms to the end to turn on Accept.</Hint>
     </div>
   );
 }

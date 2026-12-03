@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useAsyncEffect } from "react-honey-hooks";
+import { Field, Hint, List, Readout } from "../components/demo";
 
 const PROFILES: Record<string, string> = {
   Ada: "Ada Lovelace wrote the first program.",
@@ -41,9 +42,8 @@ export default function UseAsyncEffectDemo() {
   );
 
   return (
-    <div>
-      <label>
-        User{" "}
+    <div className="demo-stack">
+      <Field label="User">
         <select
           value={name}
           onChange={(event) => {
@@ -54,15 +54,14 @@ export default function UseAsyncEffectDemo() {
             <option key={option}>{option}</option>
           ))}
         </select>
-      </label>
-      <p role="status" className="margin-top--sm">
-        {profile ?? `Loading ${name}…`}
-      </p>
-      <ul aria-label="Requests">
+      </Field>
+      <Readout label="Profile">{profile ?? `Loading ${name}…`}</Readout>
+      <List label="Requests" empty="No requests yet">
         {log.map((entry, index) => (
           <li key={index}>{entry}</li>
         ))}
-      </ul>
+      </List>
+      <Hint>Switch users quickly: the request still loading is cancelled.</Hint>
     </div>
   );
 }

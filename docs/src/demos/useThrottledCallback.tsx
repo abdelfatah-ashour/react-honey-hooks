@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useThrottledCallback } from "react-honey-hooks";
+import { Field, Hint, Readout } from "../components/demo";
 
 /** A draft saved at most once a second while you type, without waiting for you to stop. */
 export default function UseThrottledCallbackDemo() {
@@ -11,20 +12,21 @@ export default function UseThrottledCallbackDemo() {
   }, 1000);
 
   return (
-    <div>
-      <textarea
-        aria-label="Draft"
-        rows={3}
-        value={draft}
-        onChange={(event) => {
-          setDraft(event.target.value);
-          save(event.target.value);
-        }}
-      />
-      <p className="margin-top--sm">Last saved:</p>
-      <blockquote>
-        <p role="status">{saved || "Nothing saved yet"}</p>
-      </blockquote>
+    <div className="demo-stack">
+      <div className="demo-wide">
+        <Field label="Draft">
+          <textarea
+            rows={3}
+            value={draft}
+            onChange={(event) => {
+              setDraft(event.target.value);
+              save(event.target.value);
+            }}
+          />
+        </Field>
+      </div>
+      <Readout label="Last saved">{saved || "Nothing saved yet"}</Readout>
+      <Hint>Keep typing: the draft saves at most once a second, without waiting for a pause.</Hint>
     </div>
   );
 }

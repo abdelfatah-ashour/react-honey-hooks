@@ -6,7 +6,7 @@ import Demo from "./useSetState";
 describe("useSetState demo", () => {
   it("updates one field at a time and keeps the others", async () => {
     const screen = await render(<Demo />);
-    const card = screen.getByRole("status");
+    const card = screen.getByRole("status", { name: "Contact card" });
     const name = screen.getByRole("textbox", { name: "Name" });
     await expect.element(card).toHaveTextContent("No name · no email");
 

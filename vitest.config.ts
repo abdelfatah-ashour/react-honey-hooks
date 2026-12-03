@@ -341,8 +341,13 @@ export default defineConfig({
       },
       e2eProject({
         name: "e2e",
-        // The docs site's live demos are tested here too, against the same built bundle.
-        include: ["e2e/**/*.test.{ts,tsx}", "docs/src/demos/**/*.test.tsx"],
+        // The docs site's live demos and their shared blocks are tested here too, against the same
+        // built bundle.
+        include: [
+          "e2e/**/*.test.{ts,tsx}",
+          "docs/src/demos/**/*.test.tsx",
+          "docs/src/components/**/*.test.tsx",
+        ],
         exclude: EXCLUSIVE_E2E,
         sequence: { groupOrder: 0 },
       }),

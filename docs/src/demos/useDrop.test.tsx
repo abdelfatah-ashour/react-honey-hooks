@@ -11,7 +11,7 @@ const text = { data: { "text/plain": "Buy honey" } };
 describe("useDrop demo", () => {
   it("highlights while a link is dragged over, and bookmarks the dropped link", async () => {
     const screen = await render(<Demo />);
-    const zone = screen.getByRole("region", { name: "Drop zone" });
+    const zone = screen.getByRole("group", { name: "Drop zone" });
     await expect.element(zone).toHaveTextContent("Drag a link or some text here");
 
     drag("dragenter", zone.element(), link);
@@ -30,7 +30,7 @@ describe("useDrop demo", () => {
 
   it("saves dropped text as a note", async () => {
     const screen = await render(<Demo />);
-    const zone = screen.getByRole("region", { name: "Drop zone" });
+    const zone = screen.getByRole("group", { name: "Drop zone" });
 
     drag("drop", zone.element(), text);
     await expect
@@ -39,11 +39,12 @@ describe("useDrop demo", () => {
     await expect
       .element(screen.getByRole("list", { name: "Bookmarks" }).getByRole("listitem"))
       .not.toBeInTheDocument();
+    await expect.element(screen.getByText("No bookmarks yet")).toBeVisible();
   });
 
   it("leaves file drags to the browser, since it doesn't handle files", async () => {
     const screen = await render(<Demo />);
-    const zone = screen.getByRole("region", { name: "Drop zone" });
+    const zone = screen.getByRole("group", { name: "Drop zone" });
     const file = { files: [new File(["hi"], "notes.txt", { type: "text/plain" })] };
 
     drag("dragenter", zone.element(), file);

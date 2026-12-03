@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { useFocusTrap, useHotkey } from "react-honey-hooks";
+import { Button, Field, Hint, Readout } from "../components/demo";
 
 /** A rename dialog that keeps Tab inside it while open, then hands focus back to its opener. */
 export default function UseFocusTrapDemo() {
@@ -14,50 +15,44 @@ export default function UseFocusTrapDemo() {
   useHotkey("Escape", close, { enabled: open, ignoreInputs: false });
 
   return (
-    <div>
-      <p>
-        File: <code>{fileName}</code>{" "}
-        <button
-          type="button"
-          className="button button--sm button--secondary"
+    <div className="demo-stack">
+      <div className="demo-row demo-row--end">
+        <Readout label="File">{fileName}</Readout>
+        <Button
           onClick={() => {
             setDraft(fileName);
           }}
         >
           Rename file
-        </button>
-      </p>
+        </Button>
+      </div>
       {open && (
-        <div
-          ref={dialogRef}
-          role="dialog"
-          aria-label="Rename"
-          className="card shadow--md padding--md"
-        >
-          <input
-            aria-label="File name"
-            value={draft}
-            onChange={(event) => {
-              setDraft(event.target.value);
-            }}
-          />
-          <div className="button-group margin-top--sm">
-            <button type="button" className="button button--sm button--secondary" onClick={close}>
+        <div ref={dialogRef} role="dialog" aria-label="Rename" className="demo-dialog">
+          <Field label="File name">
+            <input
+              value={draft}
+              onChange={(event) => {
+                setDraft(event.target.value);
+              }}
+            />
+          </Field>
+          <div className="demo-row">
+            <Button variant="outline" onClick={close}>
               Cancel
-            </button>
-            <button
-              type="button"
-              className="button button--sm button--primary"
+            </Button>
+            <Button
+              variant="primary"
               onClick={() => {
                 setFileName(draft.trim() || fileName);
                 close();
               }}
             >
               Save
-            </button>
+            </Button>
           </div>
         </div>
       )}
+      <Hint>Open the dialog and press Tab: focus stays inside it until you close it.</Hint>
     </div>
   );
 }

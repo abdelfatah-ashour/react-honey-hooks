@@ -6,9 +6,10 @@ import Demo from "./useAsyncEffect";
 describe("useAsyncEffect demo", () => {
   it("shows loading, then the profile of the chosen user", async () => {
     const screen = await render(<Demo />);
-    const profile = screen.getByRole("status");
+    const profile = screen.getByRole("status", { name: "Profile" });
 
     await expect.element(profile).toHaveTextContent("Loading Ada…");
+    await expect.element(screen.getByText("No requests yet")).toBeVisible();
     await expect.element(profile).toHaveTextContent("Ada Lovelace wrote the first program.");
 
     await userEvent.selectOptions(screen.getByRole("combobox", { name: "User" }), "Grace");
@@ -25,7 +26,7 @@ describe("useAsyncEffect demo", () => {
 
     const log = screen.getByRole("list", { name: "Requests" });
     await expect
-      .element(screen.getByRole("status"))
+      .element(screen.getByRole("status", { name: "Profile" }))
       .toHaveTextContent("Linus Torvalds started Linux.");
     await expect.element(log.getByText("Cancelled Ada")).toBeInTheDocument();
     await expect.element(log.getByText("Cancelled Grace")).toBeInTheDocument();

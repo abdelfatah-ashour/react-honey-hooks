@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useRingBuffer } from "react-honey-hooks";
+import { Button, Field, Hint, List, Pill, Readout } from "../components/demo";
 
 /** Recent searches: only the newest few are kept, and the limit can change. */
 export default function UseRingBufferDemo() {
@@ -8,56 +9,56 @@ export default function UseRingBufferDemo() {
   const [query, setQuery] = useState("");
 
   return (
-    <div>
+    <div className="demo-stack">
       <form
+        className="demo-row demo-row--end"
         onSubmit={(event) => {
           event.preventDefault();
           if (query.trim() !== "") push(query.trim());
           setQuery("");
         }}
       >
-        <label>
-          Search{" "}
+        <Field label="Search">
           <input
             value={query}
             onChange={(event) => {
               setQuery(event.target.value);
             }}
           />
-        </label>{" "}
-        <button type="submit" className="button button--sm button--primary">
+        </Field>
+        <Button type="submit" variant="primary">
           Go
-        </button>
+        </Button>
       </form>
-      <label className="margin-top--sm" style={{ display: "block" }}>
-        Keep{" "}
-        <select
-          value={capacity}
-          onChange={(event) => {
-            setCapacity(Number(event.target.value));
-          }}
-        >
-          {[2, 3, 5].map((size) => (
-            <option key={size} value={size}>
-              {size}
-            </option>
-          ))}
-        </select>{" "}
-        recent searches
-      </label>
-      <ul aria-label="Recent searches" className="margin-top--sm">
+      <div className="demo-row demo-row--end">
+        <Field label="Keep">
+          <select
+            value={capacity}
+            onChange={(event) => {
+              setCapacity(Number(event.target.value));
+            }}
+          >
+            {[2, 3, 5].map((size) => (
+              <option key={size} value={size}>
+                {size} searches
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Readout label="Stored">
+          {items.length} of {capacity}
+        </Readout>
+        <Pill tone={isFull ? "warning" : "success"}>{isFull ? "Full" : "Room for more"}</Pill>
+      </div>
+      <List label="Recent searches" empty="No recent searches">
         {[...items].reverse().map((search, index) => (
           <li key={`${search}-${String(index)}`}>{search}</li>
         ))}
-      </ul>
-      <p role="status">{isFull ? "Full: the next search drops the oldest" : "Room for more"}</p>
-      <button
-        type="button"
-        className="button button--sm button--outline button--secondary"
-        onClick={clear}
-      >
+      </List>
+      <Button variant="outline" onClick={clear}>
         Clear history
-      </button>
+      </Button>
+      <Hint>When the history is full, a new search drops the oldest one.</Hint>
     </div>
   );
 }

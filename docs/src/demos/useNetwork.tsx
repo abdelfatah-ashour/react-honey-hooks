@@ -1,4 +1,5 @@
 import { useNetwork } from "react-honey-hooks";
+import { Hint, Pill, Readout } from "../components/demo";
 
 /** A connection panel, such as an app could show before uploading a large video. */
 export default function UseNetworkDemo() {
@@ -6,16 +7,16 @@ export default function UseNetworkDemo() {
   const notReported = "Not reported by this browser";
 
   return (
-    <div>
-      <span role="status" className={`badge ${online ? "badge--success" : "badge--danger"}`}>
-        {online ? "Online" : "Offline"}
-      </span>
-      <p data-testid="since" className="margin-top--sm">
-        {since
-          ? `Changed at ${since.toLocaleTimeString([], { hour12: false })}`
-          : "No change since you opened this page"}
-      </p>
-      <dl>
+    <div className="demo-stack">
+      <div className="demo-row demo-row--end">
+        <Readout label="Connection">
+          <Pill tone={online ? "success" : "danger"}>{online ? "Online" : "Offline"}</Pill>
+        </Readout>
+        <Readout label="Last change">
+          {since ? since.toLocaleTimeString([], { hour12: false }) : "None yet"}
+        </Readout>
+      </div>
+      <dl className="demo-facts">
         <dt>Speed class</dt>
         <dd>{effectiveType ?? notReported}</dd>
         <dt>Bandwidth</dt>
@@ -27,7 +28,9 @@ export default function UseNetworkDemo() {
         <dt>Connection type</dt>
         <dd>{type ?? notReported}</dd>
       </dl>
-      <p>Turn off your Wi-Fi, or go offline in your browser's dev tools, to see it change.</p>
+      <Hint>
+        Turn off your Wi-Fi, or go offline in your browser&apos;s dev tools, to see it change.
+      </Hint>
     </div>
   );
 }

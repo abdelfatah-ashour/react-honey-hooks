@@ -20,10 +20,821 @@
   --ifm-color-primary-lightest: #fbddb9;
 }
 
-/* The box a live demo renders in, above its source code. */
+/*
+ * Live demos. Each demo is built from the blocks in `src/components/demo/`, which use these
+ * classes; demos themselves don't style anything inline.
+ */
+
+/* The box a live demo renders in, above its usage example. */
 .demo {
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: var(--ifm-global-radius);
-  padding: 1rem;
+  /* A darker honey than the site's links, so white text on a primary button stays readable. */
+  --ifm-color-primary: #8f5c14;
+  /* Infima sets these at :root, from the site's colours; set here they use the demo's. */
+  --ifm-link-color: var(--ifm-color-primary);
+  --ifm-color-danger: #c4171d;
+  --demo-radius: 10px;
+  --demo-border: var(--ifm-color-emphasis-300);
+  --demo-muted: var(--ifm-color-emphasis-700);
+  --demo-surface: var(--ifm-background-surface-color);
+  --demo-tint: color-mix(in srgb, #b7791f 7%, var(--ifm-background-color));
+
+  border: 1px solid var(--demo-border);
+  border-radius: 14px;
+  background: var(--demo-tint);
+  padding: 1.25rem;
   margin-bottom: var(--ifm-leading);
+  overflow-wrap: anywhere;
+}
+
+[data-theme="dark"] .demo {
+  --ifm-color-primary: #f6ad55;
+  --ifm-color-danger: #ff6b70;
+  --demo-tint: color-mix(in srgb, #f6ad55 5%, var(--ifm-background-color));
+}
+
+/* Layout: a column of blocks, and a row of controls that wraps on narrow screens. */
+.demo-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.demo-stack > * {
+  margin: 0;
+  max-width: 100%;
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.demo-row--end {
+  align-items: flex-end;
+}
+
+/* Lets a child of a stack take its full width, like a text area or a panel row. */
+.demo-wide {
+  align-self: stretch;
+}
+
+/* Button */
+.demo-button {
+  font-size: 0.875rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+}
+
+/* Readout: a label above a large value. */
+.demo-readout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.demo-readout__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--demo-muted);
+}
+
+.demo-readout__value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Field: a label above its control, and every control in a demo styled alike. */
+.demo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.demo-field__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.demo
+  :is(
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
+    select,
+    textarea
+  ) {
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-background-color);
+  border: 1px solid var(--ifm-color-emphasis-500);
+  border-radius: 8px;
+  padding: 0.4rem 0.65rem;
+  max-width: 100%;
+}
+
+.demo textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.demo :is(input, select, textarea, button):focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.demo input[type="checkbox"],
+.demo input[type="radio"] {
+  accent-color: var(--ifm-color-primary);
+  margin-right: 0.4rem;
+}
+
+/* A checkbox or radio with its label beside it. */
+.demo-check {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.9375rem;
+}
+
+/* Panel: a titled card, such as one widget on a dashboard. */
+.demo-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1 1 12rem;
+  min-width: 0;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--demo-border);
+  border-radius: var(--demo-radius);
+  background: var(--demo-surface);
+}
+
+.demo-row > .demo-panel {
+  align-self: stretch;
+}
+
+.demo-panel > * {
+  margin: 0;
+}
+
+.demo-panel__title {
+  font-size: 0.9375rem;
+  margin: 0;
+}
+
+/*
+ * Scroll box: a box of fixed height whose content scrolls inside it, such as terms to read or a
+ * feed. Add it to a Surface to make a scrolling area you act on; the Surface's look wins.
+ */
+.demo-scroll {
+  align-self: stretch;
+  height: 10rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--demo-border);
+  border-radius: var(--demo-radius);
+  background: var(--demo-surface);
+}
+
+.demo-scroll > p {
+  margin: 0 0 0.75rem;
+  font-size: 0.9375rem;
+}
+
+.demo-scroll > p:last-child {
+  margin-bottom: 0;
+}
+
+/* A scroll box whose content runs to its edges, such as a list. */
+.demo-scroll--flush {
+  padding: 0;
+}
+
+.demo-scroll--flush > .demo-list {
+  border: 0;
+  border-radius: 0;
+}
+
+/* Pushes what follows it below the bottom of a scroll box. */
+.demo-scroll__spacer {
+  min-height: 14rem;
+  color: var(--demo-muted);
+}
+
+/* Surface: the area a demo asks you to act on. */
+.demo-surface {
+  align-self: stretch;
+  padding: 1.25rem;
+  border: 2px dashed var(--demo-border);
+  border-radius: var(--demo-radius);
+  background: var(--demo-surface);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.demo-surface > * {
+  margin: 0;
+}
+
+.demo-surface--active {
+  border-color: var(--ifm-color-primary);
+  background: color-mix(in srgb, var(--ifm-color-primary) 10%, var(--demo-surface));
+}
+
+/* List: items in a bordered box, one per row. */
+.demo-list {
+  align-self: stretch;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--demo-border);
+  border-radius: var(--demo-radius);
+  background: var(--demo-surface);
+  counter-reset: demo-item var(--demo-list-start, 0);
+}
+
+.demo-list > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem 0.875rem;
+  counter-increment: demo-item;
+}
+
+.demo-list > li + li {
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+}
+
+ol.demo-list > li::before {
+  content: counter(demo-item);
+  min-width: 1.25rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--demo-muted);
+}
+
+/* Pushes a list item's actions to its right-hand end. */
+.demo-list__actions {
+  margin-left: auto;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.demo-empty {
+  align-self: stretch;
+  padding: 0.75rem 0.875rem;
+  border: 1px dashed var(--demo-border);
+  border-radius: var(--demo-radius);
+  color: var(--demo-muted);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+/* Pill: a short state label. Each tone keeps text at 4.5:1 contrast or more in both themes. */
+.demo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--pill-text);
+  background: var(--pill-background);
+}
+
+.demo-pill::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.demo-pill--neutral {
+  --pill-text: #474b52;
+  --pill-background: #ebedf0;
+}
+
+.demo-pill--success {
+  --pill-text: #17602b;
+  --pill-background: #dcf5e3;
+}
+
+.demo-pill--warning {
+  --pill-text: #7a4a00;
+  --pill-background: #fdefcf;
+}
+
+.demo-pill--danger {
+  --pill-text: #a3192b;
+  --pill-background: #fde2e4;
+}
+
+.demo-pill--info {
+  --pill-text: #0b5394;
+  --pill-background: #deeefd;
+}
+
+[data-theme="dark"] .demo-pill--neutral {
+  --pill-text: #dadde1;
+  --pill-background: #3a3d42;
+}
+
+[data-theme="dark"] .demo-pill--success {
+  --pill-text: #8fe3a6;
+  --pill-background: #173d22;
+}
+
+[data-theme="dark"] .demo-pill--warning {
+  --pill-text: #fcd38a;
+  --pill-background: #43300c;
+}
+
+[data-theme="dark"] .demo-pill--danger {
+  --pill-text: #ffb3ba;
+  --pill-background: #4d1820;
+}
+
+[data-theme="dark"] .demo-pill--info {
+  --pill-text: #9ccdfb;
+  --pill-background: #12345a;
+}
+
+/* Hint: what to try, in muted text. */
+.demo-hint {
+  font-size: 0.875rem;
+  color: var(--demo-muted);
+}
+
+/* A callout inside a demo, such as a warning that appears on some state. */
+.demo-callout {
+  align-self: stretch;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--ifm-color-primary);
+  border-radius: 6px;
+  background: var(--demo-surface);
+}
+
+.demo-callout > * {
+  margin: 0;
+}
+
+/* Steps: an ordered list of the stages of a flow, with the current one marked. */
+.demo-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: demo-step;
+}
+
+.demo-steps > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+  border: 1px solid var(--demo-border);
+  border-radius: 999px;
+  background: var(--demo-surface);
+  font-size: 0.875rem;
+  counter-increment: demo-step;
+}
+
+.demo-steps > li::before {
+  content: counter(demo-step);
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--ifm-color-emphasis-200);
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.demo-steps > li[aria-current="step"] {
+  border-color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+.demo-steps > li[aria-current="step"]::before,
+.demo-steps > li.demo-steps__done::before {
+  background: var(--ifm-color-primary);
+  color: var(--ifm-font-color-base-inverse);
+}
+
+.demo-steps > li.demo-steps__done::before {
+  content: "✓";
+}
+
+/* Rating: a row of star buttons. */
+.demo-rating {
+  display: flex;
+  gap: 0.125rem;
+}
+
+.demo-rating__star {
+  padding: 0 0.125rem;
+  border: 0;
+  background: none;
+  font-size: 1.625rem;
+  line-height: 1;
+  color: var(--ifm-color-primary);
+  cursor: pointer;
+}
+
+.demo-rating__star[aria-pressed="false"] {
+  color: var(--demo-muted);
+}
+
+.demo code {
+  font-size: 0.875em;
+}
+
+/* useElementSize: a box the reader can resize by its corner, its width set by the demo. */
+.demo-resizable {
+  align-self: flex-start;
+  box-sizing: border-box;
+  width: var(--demo-box-width, 240px);
+  max-width: 100%;
+  height: 96px;
+  padding: 0.75rem;
+  resize: both;
+  overflow: auto;
+}
+
+/* useInView: a picture that fades in while it is in view. */
+.demo-sunset {
+  height: 7.5rem;
+  border-radius: 8px;
+  background: linear-gradient(#f9a03f, #d45079 60%, #4a2c6d);
+  opacity: 0;
+  transition: opacity 400ms ease-in;
+}
+
+.demo-sunset--shown {
+  opacity: 1;
+}
+
+/* useNetwork (and any demo that lists named values): a description list in a bordered box. */
+.demo-facts {
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  margin: 0;
+  border: 1px solid var(--demo-border);
+  border-radius: var(--demo-radius);
+  background: var(--demo-surface);
+  font-size: 0.9375rem;
+}
+
+.demo-facts > dt,
+.demo-facts > dd {
+  margin: 0;
+  padding: 0.5rem 0.875rem;
+}
+
+.demo-facts > dt {
+  font-weight: 600;
+  color: var(--demo-muted);
+}
+
+.demo-facts > dt:not(:first-of-type),
+.demo-facts > dd:not(:first-of-type) {
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+}
+
+/* A list's last row that says something about the list, such as "Loading…". */
+.demo-list > li.demo-list__note {
+  justify-content: center;
+  font-size: 0.875rem;
+  color: var(--demo-muted);
+}
+
+/* useStack: a breadcrumb trail above the page it leads to. */
+.demo-breadcrumb {
+  font-size: 0.875rem;
+  color: var(--demo-muted);
+}
+
+/* useEventTarget: a narrow input for a short value, such as a number of items. */
+.demo .demo-short-input {
+  width: 6rem;
+}
+
+/* useClickOutside: a stack with less room between its children, and a dropdown menu. */
+.demo-stack--tight {
+  gap: 0.375rem;
+}
+
+.demo-menu {
+  min-width: 11rem;
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+  border: 1px solid var(--demo-border);
+  border-radius: var(--demo-radius);
+  background: var(--demo-surface);
+  box-shadow: var(--ifm-global-shadow-md);
+}
+
+.demo-menu > li {
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.9375rem;
+  cursor: default;
+}
+
+.demo-menu > li:hover {
+  background: var(--ifm-color-emphasis-200);
+}
+
+/* useMutationObserver: a chat log whose messages a script adds outside React. */
+.demo-chat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  min-height: 2.5rem;
+  max-height: 10rem;
+  overflow-y: auto;
+}
+
+.demo-chat:empty::before {
+  content: "No messages yet";
+  font-size: 0.875rem;
+  color: var(--demo-muted);
+}
+
+.demo-chat__message {
+  margin: 0;
+  padding: 0.375rem 0.75rem;
+  border-radius: 12px 12px 12px 4px;
+  background: color-mix(in srgb, var(--ifm-color-primary) 12%, var(--demo-surface));
+  font-size: 0.9375rem;
+}
+
+/* useWindowScroll: a button that floats over the page, at the bottom centre of the window. */
+.demo-back-to-top {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  z-index: var(--ifm-z-index-fixed, 200);
+  transform: translateX(-50%);
+  box-shadow: var(--ifm-global-shadow-md);
+}
+
+/* useTree: a nested tree of items, such as files and folders, each a button to select it. */
+.demo-tree,
+.demo-tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.demo-tree {
+  align-self: stretch;
+  padding: 0.375rem;
+  border: 1px solid var(--demo-border);
+  border-radius: var(--demo-radius);
+  background: var(--demo-surface);
+}
+
+.demo-tree ul {
+  margin-left: 0.875rem;
+  padding-left: 0.5rem;
+  border-left: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.demo-tree li {
+  margin: 0;
+}
+
+.demo-tree__node {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ifm-font-color-base);
+  font: inherit;
+  font-size: 0.9375rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.demo-tree__node:hover {
+  background: var(--ifm-color-emphasis-200);
+}
+
+.demo-tree__node[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--ifm-color-primary) 18%, var(--demo-surface));
+  font-weight: 600;
+}
+
+/* useHover: a small dark bubble beside the thing it describes. */
+.demo-tooltip {
+  padding: 0.25rem 0.625rem;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  color: var(--ifm-font-color-base-inverse);
+  background: var(--ifm-color-emphasis-800);
+  box-shadow: var(--ifm-global-shadow-lw);
+}
+
+/* useFullscreen: a panel shown fullscreen, such as a slide, centres its content. */
+.demo-panel:fullscreen {
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 3rem;
+  border: 0;
+  border-radius: 0;
+  text-align: center;
+  font-size: 1.25rem;
+}
+
+.demo-panel:fullscreen .demo-panel__title {
+  font-size: 2.5rem;
+}
+
+/* useMouse: a surface lit by a soft spotlight at --spot-x, --spot-y while it is active. */
+.demo-spotlight {
+  min-height: 9rem;
+  display: flex;
+  align-items: flex-end;
+}
+
+.demo-spotlight.demo-surface--active {
+  background-image: radial-gradient(
+    circle at var(--spot-x) var(--spot-y),
+    color-mix(in srgb, var(--ifm-color-primary) 30%, transparent),
+    transparent 8rem
+  );
+}
+
+/* useMediaQuery: a site's navigation bar, its name at the start and its links at the end. */
+.demo-navbar {
+  align-self: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--demo-border);
+  border-radius: var(--demo-radius);
+  background: var(--demo-surface);
+}
+
+.demo-navbar__brand {
+  font-weight: 700;
+}
+
+/* useTextSelection: a control floating at --float-top, --float-left in the viewport. */
+.demo-popover {
+  position: fixed;
+  top: var(--float-top);
+  left: var(--float-left);
+  z-index: var(--ifm-z-index-dropdown);
+  box-shadow: var(--ifm-global-shadow-md);
+}
+
+/* A quotation shown in a callout. */
+.demo-quote {
+  font-style: italic;
+}
+
+/* useFileDrop, useDrop: a drop zone, with its prompt in the middle. */
+.demo-dropzone {
+  padding: 2rem 1.25rem;
+  text-align: center;
+  font-weight: 600;
+  color: var(--demo-muted);
+}
+
+.demo-dropzone.demo-surface--active {
+  color: var(--ifm-font-color-base);
+}
+
+/* useDrop: a small bordered chip of text, such as a note you can drag. */
+.demo-chip {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border: 1px solid var(--demo-border);
+  border-radius: 6px;
+  background: var(--demo-surface);
+  font-weight: 600;
+  cursor: grab;
+}
+
+/* useScrollLock: a dimmed overlay over the whole page, with a drawer on its right. */
+.demo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ifm-z-index-overlay);
+  background: rgb(0 0 0 / 40%);
+}
+
+.demo-drawer {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: min(20rem, 85vw);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  overflow-y: auto;
+  background: var(--ifm-background-surface-color);
+  box-shadow: var(--ifm-global-shadow-tl);
+}
+
+.demo-drawer > * {
+  margin: 0;
+}
+
+.demo-drawer__title {
+  font-size: 1.125rem;
+}
+
+/*
+ * usePrefersColorScheme: a card drawn in a fixed light or dark palette, whichever the site's own
+ * theme is. Each palette sets its text and background together, so it reads the same in both.
+ */
+.demo-scheme {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--demo-border);
+  border-radius: var(--demo-radius);
+  color: var(--scheme-text);
+  background: var(--scheme-background);
+  --demo-muted: var(--scheme-muted);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.demo-scheme--light,
+[data-theme="dark"] .demo-scheme--light {
+  --scheme-text: #0f172a;
+  --scheme-background: #f8fafc;
+  --scheme-muted: #475569;
+}
+
+.demo-scheme--dark,
+[data-theme="dark"] .demo-scheme--dark {
+  --scheme-text: #f1f5f9;
+  --scheme-background: #0f172a;
+  --scheme-muted: #cbd5e1;
+}
+
+.demo-scheme__icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* useFocusTrap: a raised card standing in for a dialog. */
+.demo-dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--demo-border);
+  border-radius: var(--demo-radius);
+  background: var(--demo-surface);
+  box-shadow: var(--ifm-global-shadow-md);
+}
+
+.demo-dialog > * {
+  margin: 0;
+}
+
+/* A panel in a stack takes the stack's width and only the height it needs. */
+.demo-stack > .demo-panel {
+  flex: none;
+  align-self: stretch;
 }

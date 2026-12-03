@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useTimeout } from "react-honey-hooks";
+import { Button, Hint } from "../components/demo";
 
 /** A toast that hides itself a second after it appears. */
 function Toast({ onHide }: { onHide: () => void }) {
   useTimeout(onHide, 1000);
 
   return (
-    <p role="status" className="alert alert--success margin-top--sm">
+    <p role="status" className="demo-callout">
       Changes saved
     </p>
   );
@@ -17,16 +18,15 @@ export default function UseTimeoutDemo() {
   const [toastKey, setToastKey] = useState<number | null>(null);
 
   return (
-    <div>
-      <button
-        type="button"
-        className="button button--secondary"
+    <div className="demo-stack">
+      <Button
+        variant="primary"
         onClick={() => {
           setToastKey((key) => (key ?? 0) + 1);
         }}
       >
         Save
-      </button>
+      </Button>
       {toastKey !== null && (
         <Toast
           key={toastKey}
@@ -35,6 +35,7 @@ export default function UseTimeoutDemo() {
           }}
         />
       )}
+      <Hint>The toast hides itself a second after it appears.</Hint>
     </div>
   );
 }

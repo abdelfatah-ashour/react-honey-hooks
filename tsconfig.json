@@ -5,7 +5,8 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "jsx": "react-jsx",
-    "types": ["vitest/globals", "node"],
+    // vite/client types let browser tests import the docs site's CSS.
+    "types": ["vitest/globals", "node", "vite/client"],
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
@@ -20,7 +21,13 @@
     "skipLibCheck": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
-    "paths": { "react-honey-hooks": ["./src/index.ts"] }
+    // Files under docs/ would otherwise get the docs site's copy of React's types, which JSX
+    // here doesn't accept, so every file uses the root copy.
+    "paths": {
+      "react-honey-hooks": ["./src/index.ts"],
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"]
+    }
   },
   "include": [
     "src",
@@ -31,6 +38,7 @@
     "docs/tests",
     "docs/site",
     "docs/src/demos",
+    "docs/src/components",
     "*.config.ts"
   ]
 }

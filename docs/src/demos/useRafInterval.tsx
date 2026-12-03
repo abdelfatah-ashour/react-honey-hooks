@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useRafInterval } from "react-honey-hooks";
+import { Button, Readout } from "../components/demo";
 
 const SLIDES = ["🌅 Sunrise", "🏔️ Mountains", "🌊 Ocean", "🌌 Night sky"];
 
@@ -16,20 +17,21 @@ export default function UseRafIntervalDemo() {
   );
 
   return (
-    <div>
-      <p style={{ fontSize: "2rem", margin: 0 }}>{SLIDES[index]}</p>
-      <p role="status">
-        Slide {index + 1} of {SLIDES.length}
-      </p>
-      <button
-        type="button"
-        className="button button--secondary"
+    <div className="demo-stack">
+      <div className="demo-row">
+        <Readout label="Now showing">{SLIDES[index]}</Readout>
+        <Readout label="Slide">
+          {index + 1} of {SLIDES.length}
+        </Readout>
+      </div>
+      <Button
+        variant="primary"
         onClick={() => {
           setPlaying((p) => !p);
         }}
       >
         {playing ? "Pause" : "Play"}
-      </button>
+      </Button>
     </div>
   );
 }

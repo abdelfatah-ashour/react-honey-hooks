@@ -1,32 +1,43 @@
 import { useServiceWorker } from "react-honey-hooks";
+import { Button, Hint, Pill, Readout } from "../components/demo";
 
 /** The banner an offline-first app shows about its service worker. */
 export default function UseServiceWorkerDemo() {
   const { supported, offlineReady, updateAvailable, update } = useServiceWorker();
 
   if (!supported) {
-    return <p role="status">This browser has no service workers, so the app needs the network.</p>;
+    return (
+      <div className="demo-stack">
+        <Readout label="Offline use">
+          <Pill tone="danger">Not supported</Pill>
+        </Readout>
+        <p>This browser has no service workers, so the app needs the network.</p>
+      </div>
+    );
   }
 
   return (
-    <div>
-      <p role="status">
-        {offlineReady
-          ? "Ready to work offline"
-          : "This page has no service worker, so it isn't cached for offline use"}
-      </p>
+    <div className="demo-stack">
+      <Readout label="Offline use">
+        {offlineReady ? (
+          <Pill tone="success">Ready to work offline</Pill>
+        ) : (
+          <Pill tone="warning">Not cached</Pill>
+        )}
+      </Readout>
+      {!offlineReady && <p>This page has no service worker, so it isn't cached for offline use.</p>}
       {updateAvailable && (
-        <div role="alert" className="alert alert--info">
-          A new version is available.{" "}
-          <button type="button" className="button button--primary button--sm" onClick={update}>
+        <div role="alert" className="demo-callout demo-row">
+          <p>A new version is available.</p>
+          <Button variant="primary" onClick={update}>
             Reload to update
-          </button>
+          </Button>
         </div>
       )}
-      <p className="margin-top--sm">
+      <Hint>
         In an app with a service worker, this shows when its files are cached, and offers the new
         version after each deploy.
-      </p>
+      </Hint>
     </div>
   );
 }

@@ -16,6 +16,9 @@ beforeAll(async () => {
 describe("useCopyToClipboard demo", () => {
   it("copies the coupon code and shows Copied! until it resets", async () => {
     const screen = await render(<Demo />);
+    await expect
+      .element(screen.getByRole("status", { name: "Coupon code" }))
+      .toHaveTextContent("HONEY20");
 
     await userEvent.click(screen.getByRole("button", { name: "Copy code" }));
     await expect.element(screen.getByRole("button", { name: "Copied!" })).toBeVisible();

@@ -1,29 +1,27 @@
 import { useLocalStorage } from "react-honey-hooks";
+import { Button, Field, Hint, Readout } from "../components/demo";
 
 /** A greeting that remembers your name after a reload, and in other tabs, until you clear it. */
 export default function UseLocalStorageDemo() {
   const [name, setName, forget] = useLocalStorage("react-honey-hooks-docs:name", "");
 
   return (
-    <div>
-      <label>
-        Your name{" "}
-        <input
-          value={name}
-          onChange={(event) => {
-            setName(event.target.value);
-          }}
-        />
-      </label>{" "}
-      <button
-        type="button"
-        className="button button--sm button--outline button--secondary"
-        onClick={forget}
-      >
-        Forget me
-      </button>
-      <p role="status">Hello, {name || "stranger"}!</p>
-      <p>Reload the page: your name stays.</p>
+    <div className="demo-stack">
+      <div className="demo-row demo-row--end">
+        <Field label="Your name">
+          <input
+            value={name}
+            onChange={(event) => {
+              setName(event.target.value);
+            }}
+          />
+        </Field>
+        <Button variant="outline" onClick={forget}>
+          Forget me
+        </Button>
+      </div>
+      <Readout label="Greeting">Hello, {name || "stranger"}!</Readout>
+      <Hint>Reload the page or open it in another tab: your name stays.</Hint>
     </div>
   );
 }

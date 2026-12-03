@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { useDrop } from "react-honey-hooks";
+import { List, Panel, Surface } from "../components/demo";
 
 /** A drop zone that bookmarks dropped links and keeps dropped text as notes. */
 export default function UseDropDemo() {
@@ -16,42 +17,47 @@ export default function UseDropDemo() {
   });
 
   return (
-    <div>
+    <div className="demo-stack">
       <p>
-        Try dragging <a href="https://react.dev/">this link</a> or{" "}
-        <span
-          draggable
-          onDragStart={(event) => {
-            event.dataTransfer.setData("text/plain", "Buy honey");
-          }}
-        >
-          <strong>this text</strong>
-        </span>{" "}
-        into the box.
+        Drag <a href="https://react.dev/">this link</a> or this note: <DraggableNote /> into the
+        box.
       </p>
-      <div
-        ref={zone}
-        role="region"
-        aria-label="Drop zone"
-        className={`alert ${isOver ? "alert--success" : "alert--secondary"}`}
-        style={{ borderStyle: "dashed", textAlign: "center" }}
-      >
+      <Surface ref={zone} label="Drop zone" active={isOver} className="demo-dropzone">
         {isOver ? "Drop it to save it" : "Drag a link or some text here"}
+      </Surface>
+      <div className="demo-row demo-wide">
+        <Panel title="Bookmarks">
+          <List label="Bookmarks" empty="No bookmarks yet">
+            {bookmarks.map((uri, index) => (
+              <li key={index}>
+                <a href={uri}>{uri}</a>
+              </li>
+            ))}
+          </List>
+        </Panel>
+        <Panel title="Notes">
+          <List label="Notes" empty="No notes yet">
+            {notes.map((note, index) => (
+              <li key={index}>{note}</li>
+            ))}
+          </List>
+        </Panel>
       </div>
-      <strong>Bookmarks</strong>
-      <ul aria-label="Bookmarks">
-        {bookmarks.map((uri, index) => (
-          <li key={index}>
-            <a href={uri}>{uri}</a>
-          </li>
-        ))}
-      </ul>
-      <strong>Notes</strong>
-      <ul aria-label="Notes">
-        {notes.map((note, index) => (
-          <li key={index}>{note}</li>
-        ))}
-      </ul>
     </div>
+  );
+}
+
+/** A bit of text you can drag, which carries "Buy honey" as plain text. */
+function DraggableNote() {
+  return (
+    <span
+      draggable
+      className="demo-chip"
+      onDragStart={(event) => {
+        event.dataTransfer.setData("text/plain", "Buy honey");
+      }}
+    >
+      Buy honey
+    </span>
   );
 }

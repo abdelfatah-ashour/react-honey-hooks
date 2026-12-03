@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useOfflineQueue } from "react-honey-hooks";
+import { Button, Hint, List, Panel, Pill, Readout } from "../components/demo";
 
 interface Sale {
   item: string;
@@ -23,50 +24,60 @@ export default function UseOfflineQueueDemo() {
     { retry: { delayMs: 2000 } },
   );
 
+  const status = {
+    idle: { tone: "success", text: "All sales synced" },
+    sending: { tone: "info", text: "Syncing…" },
+    paused: { tone: "warning", text: `${String(sales.items.length)} waiting to sync` },
+  } as const;
+
   return (
-    <div>
-      <div className="button-group">
+    <div className="demo-stack">
+      <div className="demo-row">
         {menu.map((item) => (
-          <button
-            key={item}
-            type="button"
-            className="button button--primary button--sm"
-            onClick={() => sales.enqueue({ item })}
-          >
+          <Button key={item} onClick={() => sales.enqueue({ item })}>
             Sell {item}
-          </button>
+          </Button>
         ))}
       </div>
-      <label className="margin-top--sm" style={{ display: "block" }}>
+      <label className="demo-check">
         <input
           type="checkbox"
           checked={serverDown}
           onChange={(event) => {
             setServerDown(event.target.checked);
           }}
-        />{" "}
+        />
         Make the server fail
       </label>
-      <p role="status" className="margin-top--sm">
-        {sales.status === "idle" && "All sales synced"}
-        {sales.status === "sending" && "Syncing…"}
-        {sales.status === "paused" && `${String(sales.items.length)} waiting to sync`}
-      </p>
+      <Readout label="Sync status">
+        <Pill tone={status[sales.status].tone}>{status[sales.status].text}</Pill>
+      </Readout>
       {sales.error && sales.status !== "idle" && (
-        <div role="alert" className="alert alert--warning">
-          {sales.error.message}.{" "}
-          <button type="button" className="button button--link" onClick={sales.flush}>
+        <div role="alert" className="demo-callout demo-row">
+          <p>{sales.error.message}.</p>
+          <Button variant="outline" onClick={sales.flush}>
             Retry now
-          </button>
+          </Button>
         </div>
       )}
-      <ul aria-label="Waiting">
-        {sales.items.map((sale) => (
-          <li key={sale.id}>{sale.payload.item}</li>
-        ))}
-      </ul>
-      <p>Synced: {synced.length === 0 ? "nothing yet" : synced.join(", ")}</p>
-      <p>Go offline in your browser's dev tools, and sales wait until you're back.</p>
+      <div className="demo-row demo-wide">
+        <Panel title="Waiting">
+          <List label="Waiting" empty="Nothing waiting">
+            {sales.items.map((sale) => (
+              <li key={sale.id}>{sale.payload.item}</li>
+            ))}
+          </List>
+        </Panel>
+        <Panel title="Synced">
+          <List label="Synced" empty="Nothing synced yet">
+            {synced.map((item, index) => (
+              // Sales are only ever added to the end, so a sale keeps its place.
+              <li key={index}>{item}</li>
+            ))}
+          </List>
+        </Panel>
+      </div>
+      <Hint>Go offline in your browser's dev tools, and sales wait until you're back.</Hint>
     </div>
   );
 }

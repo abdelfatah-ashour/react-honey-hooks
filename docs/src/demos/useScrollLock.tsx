@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useScrollLock } from "react-honey-hooks";
+import { Button, Hint, List, Readout } from "../components/demo";
 
 /** A cart drawer that stops the page behind it scrolling while it is open. */
 export default function UseScrollLockDemo() {
@@ -10,49 +11,40 @@ export default function UseScrollLockDemo() {
   };
 
   return (
-    <div>
-      <button
-        type="button"
-        className="button button--secondary"
+    <div className="demo-stack">
+      <Button
+        variant="primary"
         onClick={() => {
           setOpen(true);
         }}
       >
         Open cart
-      </button>
+      </Button>
       {open && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: "var(--ifm-z-index-overlay)",
-            background: "rgb(0 0 0 / 40%)",
-          }}
-          onClick={close}
-        >
+        <div className="demo-overlay" onClick={close}>
           <aside
             role="dialog"
             aria-label="Cart"
-            className="padding--lg"
-            style={{
-              position: "absolute",
-              insetBlock: 0,
-              right: 0,
-              width: "min(20rem, 85vw)",
-              background: "var(--ifm-background-surface-color)",
-            }}
+            className="demo-drawer"
             onClick={(event) => {
               event.stopPropagation();
             }}
           >
-            <p>2 jars of honey: $18</p>
+            <h3 className="demo-drawer__title">Your cart</h3>
+            <List label="Cart items" empty="Your cart is empty">
+              <li>
+                2 jars of honey<span className="demo-list__actions">$18</span>
+              </li>
+            </List>
+            <Readout label="Total">$18</Readout>
             <p>Try scrolling the page behind: it stays put.</p>
-            <button type="button" className="button button--primary" onClick={close}>
+            <Button variant="primary" onClick={close}>
               Close
-            </button>
+            </Button>
           </aside>
         </div>
       )}
+      <Hint>Open the cart, then try scrolling the page behind it.</Hint>
     </div>
   );
 }

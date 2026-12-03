@@ -1,10 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { useLatest } from "react-honey-hooks";
+import { Button, Field, Hint, Pill, Readout } from "../components/demo";
+
+const phases = {
+  draft: { label: "Draft", tone: "neutral" },
+  sending: { label: "Sending soon", tone: "warning" },
+  sent: { label: "Sent", tone: "success" },
+} as const;
 
 /** "Undo send" style messaging: the message is read when the delay ends, so late edits go out. */
 export default function UseLatestDemo() {
   const [message, setMessage] = useState("");
-  const [status, setStatus] = useState("Nothing sent yet.");
+  const [phase, setPhase] = useState<keyof typeof phases>("draft");
+  const [sent, setSent] = useState<string | null>(null);
   const latestMessage = useLatest(message);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -16,34 +24,36 @@ export default function UseLatestDemo() {
   );
 
   return (
-    <div>
-      <label htmlFor="use-latest-message">Message</label>
-      <input
-        id="use-latest-message"
-        className="margin-left--sm"
-        value={message}
-        onChange={(event) => {
-          setMessage(event.target.value);
-        }}
-      />
-      <div className="margin-top--sm">
-        <button
-          type="button"
-          className="button button--primary button--sm"
+    <div className="demo-stack">
+      <div className="demo-wide">
+        <Field label="Message">
+          <input
+            value={message}
+            onChange={(event) => {
+              setMessage(event.target.value);
+              if (phase === "sent") setPhase("draft");
+            }}
+          />
+        </Field>
+      </div>
+      <div className="demo-row">
+        <Button
+          variant="primary"
           onClick={() => {
             clearTimeout(timer.current);
-            setStatus("Sending soon… keep editing.");
+            setPhase("sending");
             timer.current = setTimeout(() => {
-              setStatus(`Sent: ${latestMessage.current}`);
+              setSent(latestMessage.current);
+              setPhase("sent");
             }, 2000);
           }}
         >
           Send in 2 seconds
-        </button>
+        </Button>
+        <Pill tone={phases[phase].tone}>{phases[phase].label}</Pill>
       </div>
-      <p role="status" className="margin-top--sm">
-        {status}
-      </p>
+      <Readout label="Last sent">{sent ?? "Nothing yet"}</Readout>
+      <Hint>Press Send, then keep typing: the message is read when the 2 seconds end.</Hint>
     </div>
   );
 }
