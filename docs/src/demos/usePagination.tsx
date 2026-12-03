@@ -1,4 +1,5 @@
 import { usePagination } from "react-honey-hooks";
+import { Button, Field, List, Readout } from "../components/demo";
 
 const books = Array.from({ length: 42 }, (_, index) => `Book ${String(index + 1)}`);
 
@@ -9,42 +10,35 @@ export default function UsePaginationDemo() {
   const shown = books.slice(offset, offset + pageSize);
 
   return (
-    <div>
-      <ol start={offset + 1}>
+    <div className="demo-stack">
+      <List label="Books" empty="No books" ordered start={offset + 1}>
         {shown.map((book) => (
           <li key={book}>{book}</li>
         ))}
-      </ol>
-      <p role="status">
-        Page {page} of {pageCount}, showing {offset + 1} to {offset + shown.length} of{" "}
-        {books.length}
-      </p>
-      <div className="button-group margin-bottom--sm">
-        <button
-          type="button"
-          className="button button--secondary"
-          onClick={prev}
-          disabled={isFirst}
-        >
+      </List>
+      <div className="demo-row demo-row--end">
+        <Button onClick={prev} disabled={isFirst}>
           Previous
-        </button>
-        <button type="button" className="button button--primary" onClick={next} disabled={isLast}>
+        </Button>
+        <Button variant="primary" onClick={next} disabled={isLast}>
           Next
-        </button>
+        </Button>
+        <Field label="Per page">
+          <select
+            value={pageSize}
+            onChange={(event) => {
+              setPageSize(Number(event.target.value));
+            }}
+          >
+            <option value={5}>5</option>
+            <option value={10}>10</option>
+            <option value={20}>20</option>
+          </select>
+        </Field>
       </div>
-      <label>
-        Per page{" "}
-        <select
-          value={pageSize}
-          onChange={(event) => {
-            setPageSize(Number(event.target.value));
-          }}
-        >
-          <option value={5}>5</option>
-          <option value={10}>10</option>
-          <option value={20}>20</option>
-        </select>
-      </label>
+      <Readout label="Showing">
+        {offset + 1}–{offset + shown.length} of {books.length} · page {page} of {pageCount}
+      </Readout>
     </div>
   );
 }

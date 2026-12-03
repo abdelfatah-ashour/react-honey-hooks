@@ -1,4 +1,5 @@
 import { useSelections } from "react-honey-hooks";
+import { List, Readout } from "../components/demo";
 
 const emails = [
   { id: 1, subject: "Your invoice" },
@@ -14,8 +15,8 @@ export default function UseSelectionsDemo() {
   );
 
   return (
-    <div>
-      <label>
+    <div className="demo-stack">
+      <label className="demo-check">
         <input
           type="checkbox"
           checked={allSelected}
@@ -23,28 +24,28 @@ export default function UseSelectionsDemo() {
             if (box) box.indeterminate = partiallySelected;
           }}
           onChange={toggleAll}
-        />{" "}
+        />
         <strong>Select all</strong>
       </label>
-      {emails.map((email) => (
-        <div key={email.id}>
-          <label>
-            <input
-              type="checkbox"
-              checked={isSelected(email)}
-              onChange={() => {
-                toggle(email);
-              }}
-            />{" "}
-            {email.subject}
-          </label>
-        </div>
-      ))}
-      <p role="status" className="margin-top--sm">
-        {selected.length === 0
-          ? "Nothing selected"
-          : `${String(selected.length)} of ${String(emails.length)} selected`}
-      </p>
+      <List label="Inbox" empty="No emails">
+        {emails.map((email) => (
+          <li key={email.id}>
+            <label className="demo-check">
+              <input
+                type="checkbox"
+                checked={isSelected(email)}
+                onChange={() => {
+                  toggle(email);
+                }}
+              />
+              {email.subject}
+            </label>
+          </li>
+        ))}
+      </List>
+      <Readout label="Selected">
+        {selected.length === 0 ? "None" : `${String(selected.length)} of ${String(emails.length)}`}
+      </Readout>
     </div>
   );
 }

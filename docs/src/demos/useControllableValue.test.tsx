@@ -23,14 +23,14 @@ describe("useControllableValue demo", () => {
   it("follows its parent when controlled, including the parent's reset", async () => {
     const screen = await render(<Demo />);
     const rating = screen.getByRole("group", { name: "Controlled rating" });
-    const parent = screen.getByRole("status");
-    await expect.element(parent).toHaveTextContent("Parent's value: 0");
+    const parent = screen.getByRole("status", { name: "Parent's value" });
+    await expect.element(parent).toHaveTextContent("0");
     await expect
       .element(rating.getByRole("button", { name: "1 star" }))
       .toHaveAttribute("aria-pressed", "false");
 
     await userEvent.click(rating.getByRole("button", { name: "4 stars" }));
-    await expect.element(parent).toHaveTextContent("Parent's value: 4");
+    await expect.element(parent).toHaveTextContent("4");
     await expect
       .element(rating.getByRole("button", { name: "4 stars" }))
       .toHaveAttribute("aria-pressed", "true");
@@ -39,7 +39,7 @@ describe("useControllableValue demo", () => {
       .toHaveAttribute("aria-pressed", "false");
 
     await userEvent.click(screen.getByRole("button", { name: "Reset" }));
-    await expect.element(parent).toHaveTextContent("Parent's value: 0");
+    await expect.element(parent).toHaveTextContent("0");
     await expect
       .element(rating.getByRole("button", { name: "1 star" }))
       .toHaveAttribute("aria-pressed", "false");
@@ -53,7 +53,9 @@ describe("useControllableValue demo", () => {
     await userEvent.click(screen.getByRole("checkbox", { name: "Lock the rating" }));
     await userEvent.click(rating.getByRole("button", { name: "5 stars" }));
 
-    await expect.element(screen.getByRole("status")).toHaveTextContent("Parent's value: 2");
+    await expect
+      .element(screen.getByRole("status", { name: "Parent's value" }))
+      .toHaveTextContent("2");
     await expect
       .element(rating.getByRole("button", { name: "2 stars" }))
       .toHaveAttribute("aria-pressed", "true");

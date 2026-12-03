@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 import { useGetState } from "react-honey-hooks";
+import { Button, Hint, Readout } from "../components/demo";
+
+const items = (count: number) => `${String(count)} ${count === 1 ? "item" : "items"}`;
 
 /** A cart whose "S" shortcut, added once on mount, always saves the latest count. */
 export default function UseGetStateDemo() {
@@ -18,24 +21,23 @@ export default function UseGetStateDemo() {
   }, [getCount]);
 
   return (
-    <div>
-      <p>
-        {count} {count === 1 ? "item" : "items"} in the cart
-      </p>
-      <button
-        type="button"
-        className="button button--primary button--sm"
+    <div className="demo-stack">
+      <div className="demo-row">
+        <Readout label="In the cart">{items(count)}</Readout>
+        <Readout label="Last saved">{saved === null ? "Nothing yet" : items(saved)}</Readout>
+      </div>
+      <Button
+        variant="primary"
         onClick={() => {
           setCount((previous) => previous + 1);
         }}
       >
         Add item
-      </button>
-      <p role="status" className="margin-top--sm">
-        {saved === null
-          ? "Press S to save the cart."
-          : `Saved a cart of ${String(saved)} ${saved === 1 ? "item" : "items"}`}
-      </p>
+      </Button>
+      <Hint>
+        Press <kbd>S</kbd> to save the cart. The key listener is added once, yet saves the latest
+        count.
+      </Hint>
     </div>
   );
 }

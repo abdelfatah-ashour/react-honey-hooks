@@ -6,10 +6,13 @@ import Demo from "./useStep";
 describe("useStep demo", () => {
   it("walks through the checkout steps without going past either end", async () => {
     const screen = await render(<Demo />);
-    const step = screen.getByRole("status");
+    const step = screen.getByRole("status", { name: "Checkout" });
     const back = screen.getByRole("button", { name: "Back" });
     const next = screen.getByRole("button", { name: "Next" });
     await expect.element(step).toHaveTextContent("Step 1 of 3: Cart");
+    await expect
+      .element(screen.getByRole("listitem").filter({ hasText: "Cart" }))
+      .toHaveAttribute("aria-current", "step");
     await expect.element(back).toBeDisabled();
 
     await userEvent.click(next);

@@ -1,29 +1,19 @@
 import { useToggle } from "react-honey-hooks";
+import { Button } from "../components/demo";
 
 /** A FAQ answer that opens with its question and closes with a button. */
 export default function UseToggleDemo() {
   const [open, { toggle, setFalse }] = useToggle();
 
   return (
-    <div>
-      <button
-        type="button"
-        className="button button--secondary"
-        aria-expanded={open}
-        onClick={toggle}
-      >
-        Do you ship abroad?
-      </button>
+    <div className="demo-stack">
+      <Button variant="outline" aria-expanded={open} onClick={toggle}>
+        <span aria-hidden="true">{open ? "−" : "+"}</span> Do you ship abroad?
+      </Button>
       {open && (
-        <div className="margin-top--sm">
+        <div className="demo-callout demo-row">
           <p>Yes, to over 40 countries.</p>
-          <button
-            type="button"
-            className="button button--sm button--outline button--secondary"
-            onClick={setFalse}
-          >
-            Close
-          </button>
+          <Button onClick={setFalse}>Close</Button>
         </div>
       )}
     </div>

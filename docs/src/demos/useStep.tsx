@@ -1,4 +1,5 @@
 import { useStep } from "react-honey-hooks";
+import { Button, Readout } from "../components/demo";
 
 const steps = ["Cart", "Shipping", "Payment"];
 
@@ -7,22 +8,28 @@ export default function UseStepDemo() {
   const { step, next, prev, isFirst, isLast } = useStep(steps.length);
 
   return (
-    <div>
-      <p role="status">
+    <div className="demo-stack">
+      <ol aria-label="Checkout steps" className="demo-steps">
+        {steps.map((name, index) => (
+          <li
+            key={name}
+            aria-current={index === step ? "step" : undefined}
+            className={index < step ? "demo-steps__done" : undefined}
+          >
+            {name}
+          </li>
+        ))}
+      </ol>
+      <Readout label="Checkout">
         Step {step + 1} of {steps.length}: {steps[step]}
-      </p>
-      <div className="button-group">
-        <button
-          type="button"
-          className="button button--secondary"
-          onClick={prev}
-          disabled={isFirst}
-        >
+      </Readout>
+      <div className="demo-row">
+        <Button onClick={prev} disabled={isFirst}>
           Back
-        </button>
-        <button type="button" className="button button--primary" onClick={next} disabled={isLast}>
+        </Button>
+        <Button variant="primary" onClick={next} disabled={isLast}>
           Next
-        </button>
+        </Button>
       </div>
     </div>
   );

@@ -6,7 +6,7 @@ import Demo from "./usePrevious";
 describe("usePrevious demo", () => {
   it("shows no earlier price until it changes, then the price before the last change", async () => {
     const screen = await render(<Demo />);
-    const price = screen.getByRole("status");
+    const price = screen.getByRole("status", { name: "Price" });
     await expect.element(price).toHaveTextContent("$20");
     await expect.element(screen.getByText("No change yet")).toBeVisible();
 
