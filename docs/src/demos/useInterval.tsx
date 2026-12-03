@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useInterval } from "react-honey-hooks";
+import { Button, Readout } from "../components/demo";
 
 /** A stopwatch that ticks every tenth of a second while running. */
 export default function UseIntervalDemo() {
@@ -14,27 +15,27 @@ export default function UseIntervalDemo() {
   );
 
   return (
-    <div>
-      <p role="timer">{(tenths / 10).toFixed(1)} s</p>
-      <div className="button-group">
-        <button
-          type="button"
-          className="button button--secondary"
+    <div className="demo-stack">
+      <Readout label="Stopwatch" role="timer">
+        {(tenths / 10).toFixed(1)} s
+      </Readout>
+      <div className="demo-row">
+        <Button
+          variant="primary"
           onClick={() => {
             setRunning((r) => !r);
           }}
         >
           {running ? "Stop" : "Start"}
-        </button>
-        <button
-          type="button"
-          className="button button--outline button--secondary"
+        </Button>
+        <Button
+          variant="outline"
           onClick={() => {
             setTenths(0);
           }}
         >
           Reset
-        </button>
+        </Button>
       </div>
     </div>
   );

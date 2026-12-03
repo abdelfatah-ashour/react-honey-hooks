@@ -6,7 +6,7 @@ import Demo from "./useCountdown";
 describe("useCountdown demo", () => {
   it("counts a flash sale down to its end and can start it again", async () => {
     const screen = await render(<Demo />);
-    const timer = screen.getByRole("timer");
+    const timer = screen.getByRole("timer", { name: "Flash sale" });
     const text = () => timer.element().textContent;
     const start = screen.getByRole("button", { name: "Start flash sale" });
     await expect.element(timer).toHaveTextContent("No sale running");

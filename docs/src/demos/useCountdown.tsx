@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useCountdown } from "react-honey-hooks";
+import { Button, Readout } from "../components/demo";
 
 /** A two-second flash sale that counts down to its end once started. */
 export default function UseCountdownDemo() {
@@ -11,17 +12,18 @@ export default function UseCountdownDemo() {
   if (endsAt !== null) label = isExpired ? "Sale over" : `Ends in ${String(seconds)}s`;
 
   return (
-    <div>
-      <p role="timer">{label}</p>
-      <button
-        type="button"
-        className="button button--secondary"
+    <div className="demo-stack">
+      <Readout label="Flash sale" role="timer">
+        {label}
+      </Readout>
+      <Button
+        variant="primary"
         onClick={() => {
           setEndsAt(Date.now() + 2000);
         }}
       >
         Start flash sale
-      </button>
+      </Button>
     </div>
   );
 }

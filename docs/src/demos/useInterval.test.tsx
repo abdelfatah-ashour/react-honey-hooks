@@ -6,7 +6,7 @@ import Demo from "./useInterval";
 describe("useInterval demo", () => {
   it("counts up once started and holds its time when stopped", async () => {
     const screen = await render(<Demo />);
-    const time = screen.getByRole("timer");
+    const time = screen.getByRole("timer", { name: "Stopwatch" });
     const tenths = () => parseFloat(time.element().textContent) * 10;
     await expect.element(time).toHaveTextContent("0.0 s");
 
