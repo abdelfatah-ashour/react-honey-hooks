@@ -9,11 +9,13 @@ describe("useHotkey demo", () => {
     const shortcuts = screen.getByRole("list", { name: "Keyboard shortcuts" });
 
     screen.getByRole("group", { name: "Shortcut demo" }).element().focus();
+    await expect.element(screen.getByText("Listening", { exact: true })).toBeVisible();
     await userEvent.keyboard("?");
     await expect.element(shortcuts).toBeVisible();
 
     await userEvent.keyboard("{Escape}");
     await expect.element(shortcuts).not.toBeInTheDocument();
+    await expect.element(screen.getByText("Press ? to see the shortcuts.")).toBeVisible();
   });
 
   it("ignores ? while focus is elsewhere on the page", async () => {
@@ -27,7 +29,8 @@ describe("useHotkey demo", () => {
 
     await userEvent.keyboard("?");
 
-    await expect.element(screen.getByRole("status")).toHaveTextContent("Click here, then press ?");
+    await expect.element(screen.getByText("Not listening", { exact: true })).toBeVisible();
+    await expect.element(screen.getByText("Press ? to see the shortcuts.")).toBeVisible();
     expect(screen.getByRole("list", { name: "Keyboard shortcuts" }).query()).toBeNull();
   });
 });

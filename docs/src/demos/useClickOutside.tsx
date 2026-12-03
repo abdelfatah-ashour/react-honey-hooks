@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { useClickOutside } from "react-honey-hooks";
+import { Button, Hint } from "../components/demo";
 
 /** A dropdown menu that closes when you click or tap anywhere outside it. */
 export default function UseClickOutsideDemo() {
@@ -15,27 +16,25 @@ export default function UseClickOutsideDemo() {
   );
 
   return (
-    <div>
-      <div ref={menuRef} style={{ display: "inline-block" }}>
-        <button
-          type="button"
-          className="button button--secondary"
+    <div className="demo-stack">
+      <div ref={menuRef} className="demo-stack demo-stack--tight">
+        <Button
           aria-expanded={open}
           onClick={() => {
             setOpen(!open);
           }}
         >
           Menu
-        </button>
+        </Button>
         {open && (
-          <ul aria-label="Menu items" className="margin-top--sm">
+          <ul aria-label="Menu items" className="demo-menu">
             <li>Profile</li>
             <li>Settings</li>
             <li>Sign out</li>
           </ul>
         )}
       </div>
-      <p className="margin-top--md">Click outside the menu to close it.</p>
+      <Hint>Click outside the menu to close it.</Hint>
     </div>
   );
 }

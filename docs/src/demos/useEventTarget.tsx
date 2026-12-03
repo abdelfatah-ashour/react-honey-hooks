@@ -1,4 +1,5 @@
 import { useEventTarget } from "react-honey-hooks";
+import { Button, Field, Readout } from "../components/demo";
 
 /** An order form whose text, number and checkbox fields each keep their own state. */
 export default function UseEventTargetDemo() {
@@ -16,30 +17,32 @@ export default function UseEventTargetDemo() {
   }
 
   return (
-    <div>
-      <label className="margin-right--md">
-        Name <input value={name} onChange={nameField.onChange} />
-      </label>
-      <label className="margin-right--md">
-        Jars{" "}
-        <input
-          type="number"
-          min={1}
-          style={{ width: "4rem" }}
-          value={jars}
-          onChange={jarsField.onChange}
-        />
-      </label>
-      <label>
-        <input type="checkbox" checked={giftWrap} onChange={giftWrapField.onChange} /> Gift wrap
-      </label>
-      <p role="status" className="margin-top--sm">
+    <div className="demo-stack">
+      <div className="demo-row demo-row--end">
+        <Field label="Name">
+          <input value={name} onChange={nameField.onChange} />
+        </Field>
+        <Field label="Jars">
+          <input
+            type="number"
+            min={1}
+            className="demo-short-input"
+            value={jars}
+            onChange={jarsField.onChange}
+          />
+        </Field>
+        <label className="demo-check">
+          <input type="checkbox" checked={giftWrap} onChange={giftWrapField.onChange} />
+          Gift wrap
+        </label>
+      </div>
+      <Readout label="Order">
         {jars} × jar of honey for {name.trim() || "nobody yet"}
         {giftWrap ? ", gift-wrapped" : ""}
-      </p>
-      <button type="button" className="button button--secondary button--sm" onClick={reset}>
+      </Readout>
+      <Button variant="outline" onClick={reset}>
         Reset
-      </button>
+      </Button>
     </div>
   );
 }

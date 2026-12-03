@@ -10,8 +10,9 @@ const report = new File(["pdf"], "report.pdf", { type: "application/pdf" });
 describe("useFileDrop demo", () => {
   it("highlights while files are dragged over, and splits dropped files into photos and others", async () => {
     const screen = await render(<Demo />);
-    const zone = screen.getByRole("region", { name: "Photo drop zone" });
+    const zone = screen.getByRole("group", { name: "Photo drop zone" });
     await expect.element(zone).toHaveTextContent("Drop photos here");
+    await expect.element(screen.getByText("No photos yet")).toBeVisible();
 
     drag("dragenter", zone.element(), { files: [photo, report] });
     await expect.element(zone).toHaveTextContent("Let go to add them");
@@ -31,7 +32,7 @@ describe("useFileDrop demo", () => {
 
   it("ignores drags of text, leaving them to the browser", async () => {
     const screen = await render(<Demo />);
-    const zone = screen.getByRole("region", { name: "Photo drop zone" });
+    const zone = screen.getByRole("group", { name: "Photo drop zone" });
     const text = { data: { "text/plain": "Buy honey" } };
 
     drag("dragenter", zone.element(), text);

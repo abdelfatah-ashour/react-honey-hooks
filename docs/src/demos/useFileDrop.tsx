@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { useFileDrop } from "react-honey-hooks";
+import { Field, List, Panel, Surface } from "../components/demo";
 
 /** A drop zone that takes photos and turns away other files, with a file picker as well. */
 export default function UseFileDropDemo() {
@@ -16,18 +17,11 @@ export default function UseFileDropDemo() {
   );
 
   return (
-    <div>
-      <div
-        ref={zone}
-        role="region"
-        aria-label="Photo drop zone"
-        className={`alert ${isOver ? "alert--success" : "alert--secondary"}`}
-        style={{ borderStyle: "dashed", textAlign: "center" }}
-      >
+    <div className="demo-stack">
+      <Surface ref={zone} label="Photo drop zone" active={isOver} className="demo-dropzone">
         {isOver ? "Let go to add them" : "Drop photos here"}
-      </div>
-      <label>
-        Or choose photos{" "}
+      </Surface>
+      <Field label="Or choose photos">
         <input
           type="file"
           accept="image/*"
@@ -38,24 +32,22 @@ export default function UseFileDropDemo() {
             event.target.value = "";
           }}
         />
-      </label>
-      <div className="margin-top--sm" style={{ display: "flex", gap: "2rem", flexWrap: "wrap" }}>
-        <div>
-          <strong>Added</strong>
-          <ul aria-label="Added">
+      </Field>
+      <div className="demo-row demo-wide">
+        <Panel title="Added">
+          <List label="Added" empty="No photos yet">
             {added.map((name, index) => (
               <li key={index}>{name}</li>
             ))}
-          </ul>
-        </div>
-        <div>
-          <strong>Not photos</strong>
-          <ul aria-label="Not photos">
+          </List>
+        </Panel>
+        <Panel title="Not photos">
+          <List label="Not photos" empty="Nothing turned away">
             {rejected.map((name, index) => (
               <li key={index}>{name}</li>
             ))}
-          </ul>
-        </div>
+          </List>
+        </Panel>
       </div>
     </div>
   );

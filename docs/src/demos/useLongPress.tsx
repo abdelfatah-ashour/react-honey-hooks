@@ -1,13 +1,8 @@
 import { useRef, useState } from "react";
 import { useLongPress } from "react-honey-hooks";
+import { Button, Hint, Readout } from "../components/demo";
 
 type Status = "idle" | "tooSoon" | "deleted";
-
-const MESSAGES: Record<Status, string> = {
-  idle: "Hold the button to delete the draft.",
-  tooSoon: "Keep holding to delete.",
-  deleted: "Draft deleted.",
-};
 
 /** Hold-to-delete: a quick click only explains, so a slip can't delete the draft. */
 export default function UseLongPressDemo() {
@@ -22,31 +17,35 @@ export default function UseLongPressDemo() {
   );
 
   return (
-    <div>
-      <p role="status">{MESSAGES[status]}</p>
-      <div className="button-group">
-        <button
+    <div className="demo-stack">
+      <Readout label="Draft">{status === "deleted" ? "Deleted" : "Saved"}</Readout>
+      <div className="demo-row">
+        <Button
           ref={buttonRef}
-          type="button"
-          className="button button--danger"
+          variant="danger"
           disabled={status === "deleted"}
           onClick={() => {
             setStatus("tooSoon");
           }}
         >
           Hold to delete
-        </button>
-        <button
-          type="button"
-          className="button button--outline button--secondary"
+        </Button>
+        <Button
+          variant="outline"
           disabled={status !== "deleted"}
           onClick={() => {
             setStatus("idle");
           }}
         >
           Restore
-        </button>
+        </Button>
       </div>
+      {status === "tooSoon" && (
+        <p role="alert" className="demo-callout">
+          Keep holding to delete.
+        </p>
+      )}
+      <Hint>Hold the button down to delete the draft. A quick click won't.</Hint>
     </div>
   );
 }
