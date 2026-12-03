@@ -28,4 +28,17 @@ describe("useFocusTrap demo", () => {
     await expect.element(screen.getByRole("dialog")).not.toBeInTheDocument();
     await expect.element(opener).toHaveFocus();
   });
+
+  it("shows the new name once the dialog saves it", async () => {
+    const screen = await render(<Demo />);
+    const file = screen.getByRole("status", { name: "File" });
+    await expect.element(file).toHaveTextContent("notes.txt");
+
+    await userEvent.click(screen.getByRole("button", { name: "Rename file" }));
+    await userEvent.fill(screen.getByRole("textbox", { name: "File name" }), "honey.txt");
+    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+
+    await expect.element(file).toHaveTextContent("honey.txt");
+    await expect.element(screen.getByRole("dialog")).not.toBeInTheDocument();
+  });
 });
