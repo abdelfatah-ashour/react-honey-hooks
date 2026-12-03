@@ -7,12 +7,10 @@ export const demosAwaitingRedesign: readonly string[] = [
   "useDatabase",
   "useDraft",
   "useEventEmitter",
-  "useIsClient",
   "useLatest",
   "useOfflineData",
   "useOfflineQueue",
   "useOnReconnect",
   "usePersistentStorage",
-  "usePrefersColorScheme",
   "useServiceWorker",
 ];
