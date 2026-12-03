@@ -1,4 +1,5 @@
 import { useCookieState } from "react-honey-hooks";
+import { Button, Hint, Panel, Readout } from "../components/demo";
 
 /** A cookie banner that remembers the choice in a cookie for a day, so it survives a reload. */
 export default function UseCookieStateDemo() {
@@ -9,44 +10,48 @@ export default function UseCookieStateDemo() {
 
   if (consent) {
     return (
-      <div>
-        <p>
-          <span role="status">You {consent} cookies.</span> Reload the page: the choice stays.
-        </p>
-        <button
-          type="button"
-          className="button button--secondary button--sm"
-          onClick={() => {
-            setConsent(undefined);
-          }}
-        >
-          Forget my choice
-        </button>
+      <div className="demo-stack">
+        <div className="demo-row demo-row--end">
+          <Readout label="Cookies">{consent === "accepted" ? "Accepted" : "Declined"}</Readout>
+          <Button
+            variant="outline"
+            onClick={() => {
+              setConsent(undefined);
+            }}
+          >
+            Forget my choice
+          </Button>
+        </div>
+        <Hint>Reload the page: the choice stays for a day.</Hint>
       </div>
     );
   }
 
   return (
-    <section aria-label="Cookie consent" className="alert alert--secondary">
-      <p>This demo would like to remember your choice in a cookie.</p>
-      <button
-        type="button"
-        className="button button--primary button--sm margin-right--sm"
-        onClick={() => {
-          setConsent("accepted");
-        }}
-      >
-        Accept
-      </button>
-      <button
-        type="button"
-        className="button button--secondary button--sm"
-        onClick={() => {
-          setConsent("declined");
-        }}
-      >
-        Decline
-      </button>
-    </section>
+    <div className="demo-stack">
+      <div className="demo-row demo-wide">
+        <Panel title="Cookie consent">
+          <p>This demo would like to remember your choice in a cookie.</p>
+          <div className="demo-row">
+            <Button
+              variant="primary"
+              onClick={() => {
+                setConsent("accepted");
+              }}
+            >
+              Accept
+            </Button>
+            <Button
+              onClick={() => {
+                setConsent("declined");
+              }}
+            >
+              Decline
+            </Button>
+          </div>
+        </Panel>
+      </div>
+      <Hint>Make a choice, then reload the page.</Hint>
+    </div>
   );
 }

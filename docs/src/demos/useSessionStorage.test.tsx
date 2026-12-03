@@ -10,23 +10,24 @@ describe("useSessionStorage demo", () => {
 
   it("remembers the checkout step after the demo mounts again, until starting over", async () => {
     const first = await render(<Demo />);
-    await expect.element(first.getByRole("status")).toHaveTextContent("Checkout step 1 of 3");
+    const firstStep = first.getByRole("status", { name: "Checkout" });
+    await expect.element(firstStep).toHaveTextContent("Step 1 of 3: Cart");
 
     await userEvent.click(first.getByRole("button", { name: "Continue" }));
-    await expect.element(first.getByRole("status")).toHaveTextContent("Checkout step 2 of 3");
+    await expect.element(firstStep).toHaveTextContent("Step 2 of 3: Shipping");
     await first.unmount();
 
     const second = await render(<Demo />);
-    const step = second.getByRole("status");
+    const step = second.getByRole("status", { name: "Checkout" });
     const next = second.getByRole("button", { name: "Continue" });
-    await expect.element(step).toHaveTextContent("Checkout step 2 of 3");
+    await expect.element(step).toHaveTextContent("Step 2 of 3: Shipping");
 
     await userEvent.click(next);
-    await expect.element(step).toHaveTextContent("Checkout step 3 of 3");
+    await expect.element(step).toHaveTextContent("Step 3 of 3: Payment");
     await expect.element(next).toBeDisabled();
 
     await userEvent.click(second.getByRole("button", { name: "Start over" }));
-    await expect.element(step).toHaveTextContent("Checkout step 1 of 3");
+    await expect.element(step).toHaveTextContent("Step 1 of 3: Cart");
     await expect.element(next).toBeEnabled();
   });
 });
