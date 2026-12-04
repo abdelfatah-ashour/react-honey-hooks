@@ -13,7 +13,11 @@ export default function UseWebSocketDemo() {
 
   const connected = readyState === "open";
   const reply =
-    typeof lastMessage?.data === "string" ? lastMessage.data : lastMessage ? "Received a non-text message" : "No messages yet";
+    typeof lastMessage?.data === "string"
+      ? lastMessage.data
+      : lastMessage
+        ? "Received a non-text message"
+        : "No messages yet";
 
   function connect() {
     const trimmed = endpoint.trim();
@@ -37,7 +41,11 @@ export default function UseWebSocketDemo() {
             Disconnect
           </Button>
         ) : (
-          <Button variant="primary" onClick={connect} disabled={!endpoint.trim() || readyState === "connecting"}>
+          <Button
+            variant="primary"
+            onClick={connect}
+            disabled={!endpoint.trim() || readyState === "connecting"}
+          >
             Connect
           </Button>
         )}
@@ -47,7 +55,9 @@ export default function UseWebSocketDemo() {
         <input
           type="url"
           value={endpoint}
-          onChange={(event) => setEndpoint(event.target.value)}
+          onChange={(event) => {
+            setEndpoint(event.target.value);
+          }}
           disabled={connected || readyState === "connecting"}
           placeholder="wss://example.com"
         />
@@ -57,7 +67,9 @@ export default function UseWebSocketDemo() {
         <Field label="Message">
           <input
             value={draft}
-            onChange={(event) => setDraft(event.target.value)}
+            onChange={(event) => {
+              setDraft(event.target.value);
+            }}
             onKeyDown={(event) => {
               if (event.key === "Enter" && connected && draft.trim()) sendMessage();
             }}
@@ -72,8 +84,8 @@ export default function UseWebSocketDemo() {
 
       <Readout label="Last message received">{reply}</Readout>
       <Hint>
-        The demo starts with a public echo endpoint. Send a message to see the server reply.
-        If the connection drops unexpectedly, the hook tries to reconnect up to three times.
+        The demo starts with a public echo endpoint. Send a message to see the server reply. If the
+        connection drops unexpectedly, the hook tries to reconnect up to three times.
       </Hint>
     </div>
   );

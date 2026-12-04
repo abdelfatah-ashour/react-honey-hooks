@@ -9,10 +9,7 @@ describe("useWebSocket demo", () => {
     onTestFinished(() => commands.stopEchoServer(port));
 
     const screen = await render(<Demo />);
-    await userEvent.fill(
-      screen.getByLabelText("WebSocket URL"),
-      `ws://127.0.0.1:${String(port)}`,
-    );
+    await userEvent.fill(screen.getByLabelText("WebSocket URL"), `ws://127.0.0.1:${String(port)}`);
     await userEvent.click(screen.getByRole("button", { name: "Connect" }));
     await expect.element(screen.getByText("open")).toBeVisible();
 
