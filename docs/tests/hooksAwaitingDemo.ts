@@ -11,7 +11,6 @@ export const hooksAwaitingDemo: readonly string[] = [
   "useResponsive",
   "useScript",
   "useScroll",
-  "useStableCallback",
   "useTheme",
   "useUnmount",
   "useWebSocket",
