@@ -99,7 +99,9 @@ docs`), published to GitHub Pages at https://abdelfatah-ashour.github.io/react-h
 - The hook pages and the intro page are generated, never edited: `docs/scripts/generate.ts`
   (run before `start` and `build`) writes `docs/docs/hooks/` and `docs/docs/intro.mdx` from the
   README's hook list and each `src/<hookName>.md`, and adds the live demo when one exists. Both
-  are git-ignored. `generateHookDocs` refuses a listed hook with no file, a file the list
+  are git-ignored. It also writes `docs/static/llms.txt` (the hook list, for AI tools, as
+  https://llmstxt.org/ describes) and `docs/static/llms-full.txt` (every hook's file) with
+  `generateLlmsFiles`, also git-ignored. `generateHookDocs` refuses a listed hook with no file, a file the list
   leaves out, a wrong title, a missing `## Example` or a broken `./useY.md` link, and
   `docs/tests/coverage.test.ts` runs it on the repo, so `npm test` catches these.
 - "Using with Next.js" (`docs/docs/nextjs.md`), "Migrating" (`docs/docs/migrating.md`) and

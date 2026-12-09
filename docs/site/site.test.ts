@@ -41,6 +41,7 @@ const types: Record<string, string> = {
   ".svg": "image/svg+xml",
   ".json": "application/json",
   ".ico": "image/x-icon",
+  ".txt": "text/plain; charset=utf-8",
 };
 
 /**
@@ -140,6 +141,35 @@ describe.concurrent("the built docs site", () => {
     expect(await page.title()).toContain("React Honey Hooks");
     expect(problems).toEqual([]);
     await page.close();
+  });
+
+  it.for(["llms.txt", "llms-full.txt"])(
+    "serves /%s under the base path as plain text",
+    async (file, { expect }) => {
+      const response = await fetch(`${origin}${base}${file}`);
+
+      expect(response.status).toBe(200);
+      expect(response.headers.get("content-type")).toBe("text/plain; charset=utf-8");
+      expect(await response.text()).toMatch(/^# react-honey-hooks\n\n> \S/);
+    },
+  );
+
+  it("links llms.txt to a page on the site for every exported hook", async ({ expect }) => {
+    const text = await (await fetch(`${origin}${base}llms.txt`)).text();
+    const links = [
+      ...text.matchAll(/^- \[(use\w+)\]\(https:\/\/[^/]+\/react-honey-hooks\/(\S+)\)/gm),
+    ];
+
+    expect(links.map(([, hook]) => hook).sort()).toEqual([...exportedHooks].sort());
+    // Another test opens every page in the browser, so a request per link is enough here.
+    const pages = await Promise.all(
+      links.map(async ([, hook, path]) => {
+        const response = await fetch(`${origin}${base}${path ?? ""}`);
+        const html = await response.text();
+        return { hook, status: response.status, title: /<h1[^>]*>([^<]*)<\/h1>/.exec(html)?.[1] };
+      }),
+    );
+    expect(pages.filter(({ hook, status, title }) => status !== 200 || title !== hook)).toEqual([]);
   });
 
   it.for([
