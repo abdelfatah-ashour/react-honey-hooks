@@ -13,7 +13,6 @@ export const hooksAwaitingDemo: readonly string[] = [
   "useScroll",
   "useStableCallback",
   "useTheme",
-  "useThrottledEffect",
   "useUnmount",
   "useWakeLock",
   "useWebSocket",
