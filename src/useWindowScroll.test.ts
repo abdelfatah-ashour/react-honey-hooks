@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { createElement } from "react";
-import { hydrateRoot } from "react-dom/client";
+import { hydrateFromServer } from "./testing/hydrateFromServer";
 import { renderOnServer } from "./testing/renderOnServer";
 import { useWindowScroll } from "./useWindowScroll";
 
@@ -95,24 +95,20 @@ describe("useWindowScroll", () => {
 
   it("hydrates at 0, 0 to match the server, then shows the real position", async () => {
     scrollTo(0, 800);
-    const container = document.createElement("div");
-    container.innerHTML = "0,0";
-    const errors = vi.spyOn(console, "error");
+    /** What each render in the browser returned; the server render is left out. */
     const rendered: string[] = [];
     function Probe() {
       const { x, y } = useWindowScroll();
       const text = `${String(x)},${String(y)}`;
-      rendered.push(text);
+      if (typeof window !== "undefined") rendered.push(text);
       return text;
     }
 
-    const root = await act(() => hydrateRoot(container, createElement(Probe)));
+    const { container, recoverableErrors, unmount } = await hydrateFromServer(createElement(Probe));
 
     expect(rendered[0]).toBe("0,0");
     expect(container.textContent).toBe("0,800");
-    expect(errors).not.toHaveBeenCalled();
-    act(() => {
-      root.unmount();
-    });
+    expect(recoverableErrors).toEqual([]);
+    unmount();
   });
 });

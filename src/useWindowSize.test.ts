@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { createElement } from "react";
-import { hydrateRoot } from "react-dom/client";
+import { hydrateFromServer } from "./testing/hydrateFromServer";
 import { renderOnServer } from "./testing/renderOnServer";
 import { useWindowSize, type WindowSize } from "./useWindowSize";
 
@@ -64,24 +64,22 @@ describe("useWindowSize", () => {
 
   it("hydrates with serverSize, then switches to the real size without a mismatch", async () => {
     resizeWindow(375, 812);
-    const serverSize = { width: 1280, height: 720 };
-    const container = document.createElement("div");
-    container.innerHTML = renderOnServer(createElement(Probe, { serverSize }));
-    const errors = vi.spyOn(console, "error");
+    /** What each render in the browser returned; the server render is left out. */
     const rendered: string[] = [];
     function Recorder() {
       const { width, height } = useWindowSize({ width: 1280, height: 720 });
-      rendered.push(`${String(width)}x${String(height)}`);
-      return `${String(width)}x${String(height)}`;
+      const text = `${String(width)}x${String(height)}`;
+      if (typeof window !== "undefined") rendered.push(text);
+      return text;
     }
 
-    const root = await act(() => hydrateRoot(container, createElement(Recorder)));
+    const { container, recoverableErrors, unmount } = await hydrateFromServer(
+      createElement(Recorder),
+    );
 
     expect(rendered[0]).toBe("1280x720");
     expect(container.textContent).toBe("375x812");
-    expect(errors).not.toHaveBeenCalled();
-    act(() => {
-      root.unmount();
-    });
+    expect(recoverableErrors).toEqual([]);
+    unmount();
   });
 });

@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { createElement } from "react";
-import { hydrateRoot } from "react-dom/client";
+import { hydrateFromServer } from "./testing/hydrateFromServer";
 import { installVisualViewport } from "./testing/installVisualViewport";
 import { renderOnServer } from "./testing/renderOnServer";
 import { useVisualViewport, type VisualViewportState } from "./useVisualViewport";
@@ -172,23 +172,21 @@ describe("useVisualViewport", () => {
 
   it("hydrates with serverViewport, then switches to the real viewport without a mismatch", async () => {
     installVisualViewport({ width: 375, height: 500, scale: 1.5 });
-    const container = document.createElement("div");
-    container.innerHTML = renderOnServer(createElement(Probe));
-    const errors = vi.spyOn(console, "error");
+    /** What each render in the browser returned; the server render is left out. */
     const rendered: string[] = [];
     function Recorder() {
       const text = describeState(useVisualViewport());
-      rendered.push(text);
+      if (typeof window !== "undefined") rendered.push(text);
       return text;
     }
 
-    const root = await act(() => hydrateRoot(container, createElement(Recorder)));
+    const { container, recoverableErrors, unmount } = await hydrateFromServer(
+      createElement(Recorder),
+    );
 
     expect(rendered[0]).toBe("0x0 offset 0,0 page 0,0 scale 1");
     expect(container.textContent).toBe("375x500 offset 0,0 page 0,0 scale 1.5");
-    expect(errors).not.toHaveBeenCalled();
-    act(() => {
-      root.unmount();
-    });
+    expect(recoverableErrors).toEqual([]);
+    unmount();
   });
 });

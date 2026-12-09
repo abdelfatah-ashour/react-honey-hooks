@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { createElement } from "react";
-import { hydrateRoot } from "react-dom/client";
+import { hydrateFromServer } from "./testing/hydrateFromServer";
 import { renderOnServer } from "./testing/renderOnServer";
 import { useCookieState } from "./useCookieState";
 
@@ -193,16 +193,10 @@ describe("useCookieState", () => {
     expect(renderOnServer(createElement(Probe))).toBe("light");
 
     document.cookie = "theme=dark; path=/";
-    const container = document.createElement("div");
-    container.innerHTML = renderOnServer(createElement(Probe));
-    const errors = vi.spyOn(console, "error");
-
-    const root = await act(() => hydrateRoot(container, createElement(Probe)));
+    const { container, recoverableErrors, unmount } = await hydrateFromServer(createElement(Probe));
 
     expect(container.textContent).toBe("dark");
-    expect(errors).not.toHaveBeenCalled();
-    act(() => {
-      root.unmount();
-    });
+    expect(recoverableErrors).toEqual([]);
+    unmount();
   });
 });
