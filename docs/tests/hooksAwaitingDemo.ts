@@ -4,7 +4,6 @@
  */
 export const hooksAwaitingDemo: readonly string[] = [
   "usePolling",
-  "usePrefersReducedMotion",
   "useQuery",
   "useQueryState",
   "useRafTimeout",

@@ -838,3 +838,47 @@ ol.demo-list > li::before {
   flex: none;
   align-self: stretch;
 }
+
+/*
+ * usePrefersReducedMotion: a banner whose truck drives along its road while motion is allowed,
+ * and stays parked at the start otherwise. It drives with `left`, so it never leaves the road.
+ */
+.demo-banner {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--demo-border);
+  border-radius: var(--demo-radius);
+  background: var(--demo-surface);
+  font-weight: 600;
+}
+
+.demo-banner > * {
+  margin: 0;
+}
+
+.demo-banner__road {
+  position: relative;
+  height: 2rem;
+  border-bottom: 2px dashed var(--demo-border);
+}
+
+.demo-banner__truck {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.demo-banner--moving .demo-banner__truck {
+  animation: demo-drive 4s ease-in-out infinite alternate;
+}
+
+@keyframes demo-drive {
+  to {
+    left: calc(100% - 1.5em);
+  }
+}
