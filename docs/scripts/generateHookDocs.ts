@@ -16,7 +16,7 @@ export interface HookDocsInput {
 
 const repo = "https://github.com/abdelfatah-ashour/react-honey-hooks";
 /** Where GitHub Pages serves the docs site, which links in the README and hook files use. */
-const site = "https://abdelfatah-ashour.github.io/react-honey-hooks";
+export const site = "https://abdelfatah-ashour.github.io/react-honey-hooks";
 
 /**
  * Rewrites the links in `source` for the docs site: `./useX.md` (a hook's file, as GitHub shows
@@ -35,9 +35,11 @@ function linkForSite(text: string, listed: ReadonlySet<string>, source: string):
 }
 
 /** A `###` heading of the README's hook list and the hooks under it, in order. */
-interface Category {
+export interface Category {
   label: string;
   hooks: string[];
+  /** Each hook's summary: the text after its link in the list. */
+  summaries: Map<string, string>;
 }
 
 /** Turns a heading such as "State hooks" into a folder name such as "state-hooks". */
@@ -49,16 +51,16 @@ function slugify(text: string): string {
 }
 
 /** The categories of the README's `## Hooks` list, in order. */
-function readHookList(readme: string): Category[] {
+export function readHookList(readme: string): Category[] {
   const categories: Category[] = [];
   let inList = false;
   for (const line of readme.split("\n")) {
     if (line.startsWith("## ")) {
       inList = line === "## Hooks";
     } else if (inList && line.startsWith("### ")) {
-      categories.push({ label: line.slice(4), hooks: [] });
+      categories.push({ label: line.slice(4), hooks: [], summaries: new Map() });
     } else if (inList && line.startsWith("- ")) {
-      const [, hook, url] = /^- \[`(use\w+)`\]\(([^)]*)\): \S/.exec(line) ?? [];
+      const [, hook, url, summary = ""] = /^- \[`(use\w+)`\]\(([^)]*)\): (\S.*)$/.exec(line) ?? [];
       if (!hook) throw new Error(`Can't read this line of the README's hook list: ${line}`);
       const page = `${site}/docs/hooks/${hook}`;
       if (url !== page) throw new Error(`The README's line for ${hook} must link to ${page}`);
@@ -70,6 +72,7 @@ function readHookList(readme: string): Category[] {
         throw new Error(`${hook} is in the README's hook list before any ### category heading`);
       }
       category.hooks.push(hook);
+      category.summaries.set(hook, summary);
     }
   }
   return categories;
