@@ -5,7 +5,6 @@
 export const hooksAwaitingDemo: readonly string[] = [
   "usePolling",
   "useRafTimeout",
-  "useResponsive",
   "useScroll",
   "useTheme",
   "useUnmount",
