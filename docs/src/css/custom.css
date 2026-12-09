@@ -882,3 +882,24 @@ ol.demo-list > li::before {
     left: calc(100% - 1.5em);
   }
 }
+
+/* useResponsive: a grid of cards with --demo-columns columns, which the demo sets. */
+.demo-grid {
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: repeat(var(--demo-columns, 1), minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo-grid > li {
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--demo-border);
+  border-radius: var(--demo-radius);
+  background: var(--demo-surface);
+  font-weight: 600;
+  text-align: center;
+}
