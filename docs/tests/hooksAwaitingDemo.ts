@@ -6,6 +6,5 @@ export const hooksAwaitingDemo: readonly string[] = [
   "usePolling",
   "useScroll",
   "useTheme",
-  "useUnmount",
   "useWebSocket",
 ];
