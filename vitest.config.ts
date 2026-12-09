@@ -235,6 +235,7 @@ const EXCLUSIVE_E2E = [
   "docs/src/demos/usePermission.test.tsx",
   "docs/src/demos/useNetwork.test.tsx",
   "docs/src/demos/useScreenOrientation.test.tsx",
+  "docs/src/demos/useWakeLock.test.tsx",
 ];
 
 /** A project running files from `e2e/` in real browsers against the built bundle. */
