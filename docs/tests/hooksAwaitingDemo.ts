@@ -9,7 +9,6 @@ export const hooksAwaitingDemo: readonly string[] = [
   "useQueryState",
   "useRafTimeout",
   "useResponsive",
-  "useScript",
   "useScroll",
   "useTheme",
   "useUnmount",
