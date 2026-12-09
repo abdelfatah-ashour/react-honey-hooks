@@ -1,5 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { createElement } from "react";
+import { hydrateFromServer } from "./testing/hydrateFromServer";
 import { renderOnServer } from "./testing/renderOnServer";
 import { useLocalStorage } from "./useLocalStorage";
 import { useSessionStorage } from "./useSessionStorage";
@@ -109,5 +110,23 @@ describe("useSessionStorage", () => {
     }
 
     expect(renderOnServer(createElement(Probe))).toBe("1");
+  });
+
+  it("hydrates as initialValue, then shows the stored value without a mismatch", async () => {
+    /** What each render in the browser returned; the server render is left out. */
+    const rendered: string[] = [];
+    function Probe() {
+      const step = String(useSessionStorage("step", 1)[0]);
+      if (typeof window !== "undefined") rendered.push(step);
+      return step;
+    }
+    sessionStorage.setItem("step", "3");
+
+    const { container, recoverableErrors, unmount } = await hydrateFromServer(createElement(Probe));
+
+    expect(rendered[0]).toBe("1");
+    expect(container.textContent).toBe("3");
+    expect(recoverableErrors).toEqual([]);
+    unmount();
   });
 });

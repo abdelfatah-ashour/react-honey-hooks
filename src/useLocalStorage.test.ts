@@ -1,5 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { createElement } from "react";
+import { hydrateFromServer } from "./testing/hydrateFromServer";
 import { renderOnServer } from "./testing/renderOnServer";
 import { useLocalStorage } from "./useLocalStorage";
 
@@ -171,5 +172,23 @@ describe("useLocalStorage", () => {
     }
 
     expect(renderOnServer(createElement(Probe))).toBe("light");
+  });
+
+  it("hydrates as initialValue, then shows the stored value without a mismatch", async () => {
+    /** What each render in the browser returned; the server render is left out. */
+    const rendered: string[] = [];
+    function Probe() {
+      const [theme] = useLocalStorage("theme", "light");
+      if (typeof window !== "undefined") rendered.push(theme);
+      return theme;
+    }
+    localStorage.setItem("theme", JSON.stringify("dark"));
+
+    const { container, recoverableErrors, unmount } = await hydrateFromServer(createElement(Probe));
+
+    expect(rendered[0]).toBe("light");
+    expect(container.textContent).toBe("dark");
+    expect(recoverableErrors).toEqual([]);
+    unmount();
   });
 });
