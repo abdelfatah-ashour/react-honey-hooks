@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { createElement } from "react";
-import { hydrateRoot } from "react-dom/client";
+import { hydrateFromServer } from "./testing/hydrateFromServer";
 import { renderOnServer } from "./testing/renderOnServer";
 import { useNow } from "./useNow";
 
@@ -55,27 +55,20 @@ describe("useNow", () => {
   });
 
   it("is null while hydrating, so it matches the server, then the current time", async () => {
-    function Clock() {
-      return useNow()?.toISOString() ?? "no time yet";
-    }
-    const container = document.createElement("div");
-    container.innerHTML = renderOnServer(createElement(Clock));
-    const errors = vi.spyOn(console, "error");
+    /** What each render in the browser returned; the server render is left out. */
     const rendered: string[] = [];
-    function Recorder() {
-      const text = Clock();
-      rendered.push(text);
+    function Clock() {
+      const text = useNow()?.toISOString() ?? "no time yet";
+      if (typeof window !== "undefined") rendered.push(text);
       return text;
     }
 
-    const root = await act(() => hydrateRoot(container, createElement(Recorder)));
+    const { container, recoverableErrors, unmount } = await hydrateFromServer(createElement(Clock));
 
     expect(rendered[0]).toBe("no time yet");
     expect(container.textContent).toBe("2026-01-01T10:00:00.400Z");
-    expect(errors).not.toHaveBeenCalled();
-    act(() => {
-      root.unmount();
-    });
+    expect(recoverableErrors).toEqual([]);
+    unmount();
   });
 
   it("ticks on the next multiple of intervalMs, then on every one after it", () => {

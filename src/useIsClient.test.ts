@@ -1,6 +1,6 @@
-import { act, renderHook } from "@testing-library/react";
+import { renderHook } from "@testing-library/react";
 import { createElement } from "react";
-import { hydrateRoot } from "react-dom/client";
+import { hydrateFromServer } from "./testing/hydrateFromServer";
 import { renderOnServer } from "./testing/renderOnServer";
 import { useIsClient } from "./useIsClient";
 
@@ -24,23 +24,21 @@ describe("useIsClient", () => {
   });
 
   it("is false while hydrating, so it matches the server, then true", async () => {
-    const container = document.createElement("div");
-    container.innerHTML = renderOnServer(createElement(Probe));
-    const errors = vi.spyOn(console, "error");
+    /** What each render in the browser returned; the server render is left out. */
     const rendered: string[] = [];
     function Recorder() {
       const text = useIsClient() ? "client" : "server";
-      rendered.push(text);
+      if (typeof window !== "undefined") rendered.push(text);
       return text;
     }
 
-    const root = await act(() => hydrateRoot(container, createElement(Recorder)));
+    const { container, recoverableErrors, unmount } = await hydrateFromServer(
+      createElement(Recorder),
+    );
 
     expect(rendered[0]).toBe("server");
     expect(container.textContent).toBe("client");
-    expect(errors).not.toHaveBeenCalled();
-    act(() => {
-      root.unmount();
-    });
+    expect(recoverableErrors).toEqual([]);
+    unmount();
   });
 });

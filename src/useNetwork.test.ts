@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { createElement } from "react";
-import { hydrateRoot } from "react-dom/client";
+import { hydrateFromServer } from "./testing/hydrateFromServer";
 import { renderOnServer } from "./testing/renderOnServer";
 import { useNetwork, type NetworkState } from "./useNetwork";
 import { setOnline } from "./testing/pageState";
@@ -141,15 +141,10 @@ describe("useNetwork", () => {
     expect(renderOnServer(createElement(Probe))).toBe("online");
 
     setOnline(false);
-    const container = document.createElement("div");
-    container.innerHTML = renderOnServer(createElement(Probe));
-    const errors = vi.spyOn(console, "error");
-    const root = await act(() => hydrateRoot(container, createElement(Probe)));
+    const { container, recoverableErrors, unmount } = await hydrateFromServer(createElement(Probe));
 
     expect(container.textContent).toBe("offline");
-    expect(errors).not.toHaveBeenCalled();
-    act(() => {
-      root.unmount();
-    });
+    expect(recoverableErrors).toEqual([]);
+    unmount();
   });
 });

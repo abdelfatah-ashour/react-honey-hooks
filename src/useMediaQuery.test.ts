@@ -1,5 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { createElement } from "react";
+import { hydrateFromServer } from "./testing/hydrateFromServer";
 import { renderOnServer } from "./testing/renderOnServer";
 import { installMatchMedia } from "./testing/installMatchMedia";
 import { useMediaQuery } from "./useMediaQuery";
@@ -68,5 +69,23 @@ describe("useMediaQuery", () => {
 
     expect(renderOnServer(createElement(Probe))).toBe("false");
     expect(renderOnServer(createElement(Probe, { defaultValue: true }))).toBe("true");
+  });
+
+  it("hydrates as defaultValue, then shows whether the query matches without a mismatch", async () => {
+    /** What each render in the browser returned; the server render is left out. */
+    const rendered: string[] = [];
+    function Probe() {
+      const wide = String(useMediaQuery("(min-width: 768px)"));
+      if (typeof window !== "undefined") rendered.push(wide);
+      return wide;
+    }
+    media.setMatches("(min-width: 768px)", true);
+
+    const { container, recoverableErrors, unmount } = await hydrateFromServer(createElement(Probe));
+
+    expect(rendered[0]).toBe("false");
+    expect(container.textContent).toBe("true");
+    expect(recoverableErrors).toEqual([]);
+    unmount();
   });
 });

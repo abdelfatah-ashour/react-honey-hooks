@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { createElement } from "react";
-import { hydrateRoot } from "react-dom/client";
+import { hydrateFromServer } from "./testing/hydrateFromServer";
 import { installMatchMedia } from "./testing/installMatchMedia";
 import { renderOnServer } from "./testing/renderOnServer";
 import { useResponsive } from "./useResponsive";
@@ -54,16 +54,11 @@ describe("useResponsive", () => {
     expect(renderOnServer(createElement(Probe))).toBe("narrow");
 
     setWidth(800);
-    const container = document.createElement("div");
-    container.innerHTML = renderOnServer(createElement(Probe));
-    const errors = vi.spyOn(console, "error");
-    const root = await act(() => hydrateRoot(container, createElement(Probe)));
+    const { container, recoverableErrors, unmount } = await hydrateFromServer(createElement(Probe));
 
     expect(container.textContent).toBe("wide");
-    expect(errors).not.toHaveBeenCalled();
-    act(() => {
-      root.unmount();
-    });
+    expect(recoverableErrors).toEqual([]);
+    unmount();
   });
 
   it("stops listening when it unmounts", () => {

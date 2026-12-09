@@ -24,6 +24,8 @@ Next.js renders Client Components on the server first, which is why every hook i
 each hook's page says what the hook returns during server rendering. To show content that
 only makes sense in the browser, such as a value read from `localStorage` or the user's time
 zone, without a hydration mismatch, use [`useIsClient`](/docs/hooks/useIsClient).
+[Hydration and server rendering](/docs/hydration) explains how the hooks avoid hydration errors
+and how to avoid a flash of the default value.
 
 [`useQuery`](/docs/hooks/useQuery) and [`useQueryState`](/docs/hooks/useQueryState) read
 `window.location` directly and don't see navigations made with `next/link` or `useRouter`. In a
