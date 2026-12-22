@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useRafInterval } from "react-honey-hooks";
+import { useRafInterval } from "@luffyts/react-honey-hooks";
 import { Button, Readout } from "../components/demo";
 
 const SLIDES = ["🌅 Sunrise", "🏔️ Mountains", "🌊 Ocean", "🌌 Night sky"];

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNow } from "react-honey-hooks";
+import { useNow } from "@luffyts/react-honey-hooks";
 import { Button, Pill, Readout } from "../components/demo";
 
 /** A clock that ticks on the second, and can be paused. */

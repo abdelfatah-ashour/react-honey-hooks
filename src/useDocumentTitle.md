@@ -19,7 +19,7 @@ React 18, and can restore the previous title.
 ## Example
 
 ```tsx
-import { useDocumentTitle } from "react-honey-hooks";
+import { useDocumentTitle } from "@luffyts/react-honey-hooks";
 
 function Inbox({ unread }: { unread: number }) {
   useDocumentTitle(unread > 0 ? `Inbox (${String(unread)})` : "Inbox", {

@@ -19,7 +19,7 @@ on unmount.
 
 ```tsx
 import { useRef } from "react";
-import { useTextSelection } from "react-honey-hooks";
+import { useTextSelection } from "@luffyts/react-honey-hooks";
 
 function Article({ body }: { body: string }) {
   const article = useRef<HTMLElement>(null);

@@ -61,7 +61,7 @@ To load when a value changes, call `run` from an effect:
 
 ```tsx
 import { useEffect } from "react";
-import { useAsync } from "react-honey-hooks";
+import { useAsync } from "@luffyts/react-honey-hooks";
 
 function UserCard({ id }: { id: string }) {
   const { status, data, error, run } = useAsync(async (signal, userId: string) => {

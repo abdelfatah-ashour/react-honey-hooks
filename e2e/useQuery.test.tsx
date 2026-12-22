@@ -1,4 +1,4 @@
-import { useQuery } from "react-honey-hooks";
+import { useQuery } from "@luffyts/react-honey-hooks";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";
 

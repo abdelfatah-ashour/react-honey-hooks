@@ -44,7 +44,7 @@ To poll with arguments, or to start only when asked, use [`useAsync`](./useAsync
 ## Example
 
 ```tsx
-import { usePolling } from "react-honey-hooks";
+import { usePolling } from "@luffyts/react-honey-hooks";
 
 interface Build {
   state: "queued" | "running" | "passed" | "failed";

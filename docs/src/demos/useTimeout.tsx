@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useTimeout } from "react-honey-hooks";
+import { useTimeout } from "@luffyts/react-honey-hooks";
 import { Button, Hint } from "../components/demo";
 
 /** A toast that hides itself a second after it appears. */

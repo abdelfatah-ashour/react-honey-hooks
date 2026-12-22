@@ -1,4 +1,4 @@
-import { useServiceWorker } from "react-honey-hooks";
+import { useServiceWorker } from "@luffyts/react-honey-hooks";
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";
 

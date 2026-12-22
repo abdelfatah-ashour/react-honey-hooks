@@ -58,7 +58,7 @@ server ignore a payload it already has. During server rendering the queue is emp
 ## Example
 
 ```tsx
-import { useOfflineQueue } from "react-honey-hooks";
+import { useOfflineQueue } from "@luffyts/react-honey-hooks";
 
 interface Sale {
   sku: string;

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { type EventEmitter, useEventEmitter } from "react-honey-hooks";
+import { type EventEmitter, useEventEmitter } from "@luffyts/react-honey-hooks";
 import { describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";

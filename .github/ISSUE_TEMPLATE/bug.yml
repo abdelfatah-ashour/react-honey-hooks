@@ -26,7 +26,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: react-honey-hooks version
+      label: "@luffyts/react-honey-hooks version"
       placeholder: "3.3.0"
     validations:
       required: true

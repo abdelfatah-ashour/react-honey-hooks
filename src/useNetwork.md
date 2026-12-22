@@ -25,7 +25,7 @@ and while hydrating it reports online, with no details. If you only need `online
 ## Example
 
 ```tsx
-import { useNetwork } from "react-honey-hooks";
+import { useNetwork } from "@luffyts/react-honey-hooks";
 
 function VideoPlayer({ src }: { src: string }) {
   const { effectiveType, saveData } = useNetwork();

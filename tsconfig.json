@@ -24,7 +24,7 @@
     // Files under docs/ would otherwise get the docs site's copy of React's types, which JSX
     // here doesn't accept, so every file uses the root copy.
     "paths": {
-      "react-honey-hooks": ["./src/index.ts"],
+      "@luffyts/react-honey-hooks": ["./src/index.ts"],
       "react": ["./node_modules/@types/react"],
       "react/*": ["./node_modules/@types/react/*"]
     }

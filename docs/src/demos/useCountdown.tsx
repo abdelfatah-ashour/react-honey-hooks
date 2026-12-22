@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useCountdown } from "react-honey-hooks";
+import { useCountdown } from "@luffyts/react-honey-hooks";
 import { Button, Readout } from "../components/demo";
 
 /** A two-second flash sale that counts down to its end once started. */

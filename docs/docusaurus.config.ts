@@ -8,7 +8,7 @@ const resolveFrom = createRequire(import.meta.url);
 const repo = "https://github.com/abdelfatah-ashour/react-honey-hooks";
 
 /**
- * Lets demos import "react-honey-hooks" straight from the library's `src/`, so the docs always
+ * Lets demos import "@luffyts/react-honey-hooks" straight from the library's `src/`, so the docs always
  * show the current code. `react` and `react-dom` are pinned to the site's own copies: `src/`
  * would otherwise find the library's dev copy of React in the root `node_modules`, and two
  * Reacts on one page break hooks.
@@ -20,7 +20,7 @@ function libraryFromSource(): Plugin {
       return {
         resolve: {
           alias: {
-            "react-honey-hooks$": resolveFrom.resolve("../src/index.ts"),
+            "@luffyts/react-honey-hooks$": resolveFrom.resolve("../src/index.ts"),
             react: dirname(resolveFrom.resolve("react/package.json")),
             "react-dom": dirname(resolveFrom.resolve("react-dom/package.json")),
           },
@@ -85,7 +85,7 @@ const config: Config = {
       items: [
         { type: "docSidebar", sidebarId: "docs", position: "left", label: "Docs" },
         {
-          href: "https://www.npmjs.com/package/react-honey-hooks",
+          href: "https://www.npmjs.com/package/@luffyts/react-honey-hooks",
           label: "npm",
           position: "right",
         },
@@ -106,7 +106,7 @@ const config: Config = {
           title: "More",
           items: [
             { label: "GitHub", href: repo },
-            { label: "npm", href: "https://www.npmjs.com/package/react-honey-hooks" },
+            { label: "npm", href: "https://www.npmjs.com/package/@luffyts/react-honey-hooks" },
           ],
         },
       ],

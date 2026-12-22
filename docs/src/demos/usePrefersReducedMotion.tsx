@@ -1,4 +1,4 @@
-import { usePrefersReducedMotion } from "react-honey-hooks";
+import { usePrefersReducedMotion } from "@luffyts/react-honey-hooks";
 import { Hint, Readout } from "../components/demo";
 
 /** A sale banner whose delivery truck drives back and forth, and parks while you reduce motion. */

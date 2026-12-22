@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { usePersistentStorage } from "react-honey-hooks";
+import { usePersistentStorage } from "@luffyts/react-honey-hooks";
 import { describe, expect, it } from "vitest";
 import { server } from "vitest/browser";
 import { render } from "vitest-browser-react";

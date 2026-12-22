@@ -1,4 +1,4 @@
-import { useQueryState } from "react-honey-hooks";
+import { useQueryState } from "@luffyts/react-honey-hooks";
 import { Button, Hint, List, Readout } from "../components/demo";
 
 const diets = [

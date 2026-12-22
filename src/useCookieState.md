@@ -40,7 +40,7 @@ writes do nothing. `setValue` never changes and always uses the latest name and 
 ## Example
 
 ```tsx
-import { useCookieState } from "react-honey-hooks";
+import { useCookieState } from "@luffyts/react-honey-hooks";
 
 function CookieBanner() {
   const [consent, setConsent] = useCookieState("consent", {

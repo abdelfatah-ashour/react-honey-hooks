@@ -31,7 +31,7 @@ priority, use [`usePriorityQueue`](./usePriorityQueue.md).
 ## Example
 
 ```tsx
-import { useQueue } from "react-honey-hooks";
+import { useQueue } from "@luffyts/react-honey-hooks";
 
 function Toasts() {
   const { first, size, enqueue, dequeue } = useQueue<string>();

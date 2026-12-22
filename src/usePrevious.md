@@ -11,7 +11,7 @@ state updates don't lose the previous value. Objects are compared by identity.
 ## Example
 
 ```tsx
-import { usePrevious } from "react-honey-hooks";
+import { usePrevious } from "@luffyts/react-honey-hooks";
 
 function Price({ amount }: { amount: number }) {
   const previousAmount = usePrevious(amount);

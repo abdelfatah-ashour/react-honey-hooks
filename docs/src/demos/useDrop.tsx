@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { useDrop } from "react-honey-hooks";
+import { useDrop } from "@luffyts/react-honey-hooks";
 import { List, Panel, Surface } from "../components/demo";
 
 /** A drop zone that bookmarks dropped links and keeps dropped text as notes. */

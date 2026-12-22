@@ -32,7 +32,7 @@ example a menu button.
 
 ```tsx
 import { useRef } from "react";
-import { useLongPress } from "react-honey-hooks";
+import { useLongPress } from "@luffyts/react-honey-hooks";
 
 function MessageBubble({ onOpen, onShowActions }: MessageBubbleProps) {
   const ref = useRef<HTMLButtonElement>(null);

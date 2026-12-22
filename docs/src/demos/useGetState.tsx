@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useGetState } from "react-honey-hooks";
+import { useGetState } from "@luffyts/react-honey-hooks";
 import { Button, Hint, Readout } from "../components/demo";
 
 const items = (count: number) => `${String(count)} ${count === 1 ? "item" : "items"}`;

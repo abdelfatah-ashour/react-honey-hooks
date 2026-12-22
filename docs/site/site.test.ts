@@ -295,7 +295,9 @@ describe.concurrent("the built docs site", () => {
     const examples = page.locator("article .demo ~ h2#example ~ * pre");
 
     // The hook may come after a type in the braces, as in `import { type EventEmitter, useEventEmitter }`.
-    const importsHook = new RegExp(`import \\{[^}]*\\b${hook}\\b[^}]*\\} from "react-honey-hooks"`);
+    const importsHook = new RegExp(
+      `import \\{[^}]*\\b${hook}\\b[^}]*\\} from "@luffyts/react-honey-hooks"`,
+    );
     expect(await examples.filter({ hasText: importsHook }).count()).toBeGreaterThan(0);
     await page.close();
   });

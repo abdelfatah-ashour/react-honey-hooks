@@ -1,4 +1,4 @@
-import { useUndoState } from "react-honey-hooks";
+import { useUndoState } from "@luffyts/react-honey-hooks";
 import { Button, Field, Hint } from "../components/demo";
 
 /** A title field with undo and redo, one step per keystroke. */

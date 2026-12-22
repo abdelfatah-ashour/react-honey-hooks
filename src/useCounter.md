@@ -26,7 +26,7 @@ actions object and its functions never change and always use the latest limits.
 ## Example
 
 ```tsx
-import { useCounter } from "react-honey-hooks";
+import { useCounter } from "@luffyts/react-honey-hooks";
 
 function Quantity() {
   const [quantity, { inc, dec }] = useCounter(1, { min: 1, max: 10 });

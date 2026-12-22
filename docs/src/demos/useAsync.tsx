@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useAsync } from "react-honey-hooks";
+import { useAsync } from "@luffyts/react-honey-hooks";
 import { Button, Field, Pill, Readout } from "../components/demo";
 
 const WEATHER: Record<string, string> = { cairo: "24°C and sunny", london: "12°C and rainy" };

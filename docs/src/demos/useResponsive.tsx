@@ -1,4 +1,4 @@
-import { useResponsive } from "react-honey-hooks";
+import { useResponsive } from "@luffyts/react-honey-hooks";
 import { Hint, List, Pill, Readout } from "../components/demo";
 
 const breakpoints = [

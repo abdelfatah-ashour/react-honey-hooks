@@ -1,4 +1,4 @@
-import { useThrottledCallback } from "react-honey-hooks";
+import { useThrottledCallback } from "@luffyts/react-honey-hooks";
 import { describe, expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";

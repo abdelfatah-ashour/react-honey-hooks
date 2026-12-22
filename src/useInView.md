@@ -22,7 +22,7 @@ browser without `IntersectionObserver` it returns `true`, so content is never hi
 
 ```tsx
 import { useRef } from "react";
-import { useInView } from "react-honey-hooks";
+import { useInView } from "@luffyts/react-honey-hooks";
 
 function LazyChart({ data }: { data: readonly number[] }) {
   const ref = useRef<HTMLDivElement>(null);

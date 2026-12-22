@@ -1,4 +1,4 @@
-import { useSessionStorage } from "react-honey-hooks";
+import { useSessionStorage } from "@luffyts/react-honey-hooks";
 import { Button, Hint, Readout } from "../components/demo";
 
 const steps = ["Cart", "Shipping", "Payment"];

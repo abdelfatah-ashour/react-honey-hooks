@@ -16,7 +16,7 @@ open. Scrolling inside an element with its own overflow, such as the modal, stil
 ## Example
 
 ```tsx
-import { useScrollLock } from "react-honey-hooks";
+import { useScrollLock } from "@luffyts/react-honey-hooks";
 
 function Drawer({ open, children }: { open: boolean; children: React.ReactNode }) {
   useScrollLock(open);

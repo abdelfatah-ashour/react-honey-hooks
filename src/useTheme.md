@@ -28,7 +28,7 @@ class on `<html>`. On the server and while hydrating it is `{ mode: "system", th
 
 ```tsx
 import { useEffect } from "react";
-import { useTheme } from "react-honey-hooks";
+import { useTheme } from "@luffyts/react-honey-hooks";
 
 function ThemeSwitch() {
   const { theme, mode, setMode } = useTheme();

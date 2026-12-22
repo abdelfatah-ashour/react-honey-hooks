@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { useMouse } from "react-honey-hooks";
+import { useMouse } from "@luffyts/react-honey-hooks";
 import { Hint, Readout, Surface } from "../components/demo";
 
 /** A card with a spotlight that follows the mouse while it is over the card. */

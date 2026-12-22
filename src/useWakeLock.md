@@ -26,7 +26,7 @@ pass or a presentation.
 ## Example
 
 ```tsx
-import { useWakeLock } from "react-honey-hooks";
+import { useWakeLock } from "@luffyts/react-honey-hooks";
 
 function RecipeSteps() {
   const { active, supported, request, release } = useWakeLock();

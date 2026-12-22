@@ -1,4 +1,4 @@
-import { useLocalStorage } from "react-honey-hooks";
+import { useLocalStorage } from "@luffyts/react-honey-hooks";
 import { Button, Field, Hint, Readout } from "../components/demo";
 
 /** A greeting that remembers your name after a reload, and in other tabs, until you clear it. */

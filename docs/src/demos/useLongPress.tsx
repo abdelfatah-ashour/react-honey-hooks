@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { useLongPress } from "react-honey-hooks";
+import { useLongPress } from "@luffyts/react-honey-hooks";
 import { Button, Hint, Readout } from "../components/demo";
 
 type Status = "idle" | "tooSoon" | "deleted";

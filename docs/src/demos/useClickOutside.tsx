@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { useClickOutside } from "react-honey-hooks";
+import { useClickOutside } from "@luffyts/react-honey-hooks";
 import { Button, Hint } from "../components/demo";
 
 /** A dropdown menu that closes when you click or tap anywhere outside it. */

@@ -45,7 +45,7 @@ loading with no items.
 
 ```tsx
 import { useRef } from "react";
-import { useInfiniteScroll } from "react-honey-hooks";
+import { useInfiniteScroll } from "@luffyts/react-honey-hooks";
 
 function Feed({ query }: { query: string }) {
   const sentinel = useRef<HTMLDivElement>(null);

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useDocumentTitle } from "react-honey-hooks";
+import { useDocumentTitle } from "@luffyts/react-honey-hooks";
 import { Button, Hint, Readout } from "../components/demo";
 
 /** Puts the unread count in the tab title, putting the old title back when it unmounts. */

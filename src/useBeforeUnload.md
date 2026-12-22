@@ -17,7 +17,7 @@ reloaded or left for another site, so unsaved work isn't lost by accident.
 
 ```tsx
 import { useState } from "react";
-import { useBeforeUnload } from "react-honey-hooks";
+import { useBeforeUnload } from "@luffyts/react-honey-hooks";
 
 function CommentBox() {
   const [draft, setDraft] = useState("");

@@ -29,7 +29,7 @@ To undo and redo changes to a value, use [`useUndoState`](./useUndoState.md).
 ## Example
 
 ```tsx
-import { useStack } from "react-honey-hooks";
+import { useStack } from "@luffyts/react-honey-hooks";
 
 function Drilldown() {
   const { items, top, push, pop } = useStack(["All regions"]);

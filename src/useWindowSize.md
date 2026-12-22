@@ -20,7 +20,7 @@ breakpoint is crossed.
 ## Example
 
 ```tsx
-import { useWindowSize } from "react-honey-hooks";
+import { useWindowSize } from "@luffyts/react-honey-hooks";
 
 function Confetti() {
   const { width, height } = useWindowSize();

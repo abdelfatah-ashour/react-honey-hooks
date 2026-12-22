@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { useInfiniteScroll } from "react-honey-hooks";
+import { useInfiniteScroll } from "@luffyts/react-honey-hooks";
 import { Button, Hint, List, Readout } from "../components/demo";
 
 const PAGE_SIZE = 10;

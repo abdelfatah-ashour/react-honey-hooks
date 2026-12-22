@@ -15,7 +15,7 @@ change and then no more.
 ## Example
 
 ```tsx
-import { useThrottledEffect, useWindowScroll } from "react-honey-hooks";
+import { useThrottledEffect, useWindowScroll } from "@luffyts/react-honey-hooks";
 
 function Article({ id }: { id: string }) {
   const { y } = useWindowScroll();

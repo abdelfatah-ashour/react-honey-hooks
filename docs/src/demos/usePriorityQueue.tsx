@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { usePriorityQueue } from "react-honey-hooks";
+import { usePriorityQueue } from "@luffyts/react-honey-hooks";
 import { Button, Field, List, Pill, Readout } from "../components/demo";
 
 const levels = {

@@ -1,4 +1,4 @@
-import { useVisualViewport } from "react-honey-hooks";
+import { useVisualViewport } from "@luffyts/react-honey-hooks";
 import { Field, Hint, Pill, Readout } from "../components/demo";
 
 /** Shows the part of the page in view; pinch-zoom on a phone, or resize the window, to watch. */

@@ -15,7 +15,7 @@ component's lifetime and always calls the latest `fn`.
 ## Example
 
 ```tsx
-import { useLockFn } from "react-honey-hooks";
+import { useLockFn } from "@luffyts/react-honey-hooks";
 
 function PayButton({ orderId }: { orderId: string }) {
   const pay = useLockFn(async () => {

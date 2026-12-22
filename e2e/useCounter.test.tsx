@@ -1,4 +1,4 @@
-import { useCounter } from "react-honey-hooks";
+import { useCounter } from "@luffyts/react-honey-hooks";
 import { describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";

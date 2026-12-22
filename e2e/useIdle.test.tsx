@@ -1,4 +1,4 @@
-import { useIdle } from "react-honey-hooks";
+import { useIdle } from "@luffyts/react-honey-hooks";
 import { describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";

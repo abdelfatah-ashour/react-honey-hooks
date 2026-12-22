@@ -19,11 +19,11 @@ sets `error`. A later successful copy clears `error`. `copy` keeps its identity.
 ## Example
 
 ```tsx
-import { useCopyToClipboard } from "react-honey-hooks";
+import { useCopyToClipboard } from "@luffyts/react-honey-hooks";
 
 function InstallCommand() {
   const { copy, copied, error } = useCopyToClipboard();
-  const command = "npm install react-honey-hooks";
+  const command = "npm install @luffyts/react-honey-hooks";
 
   return (
     <p>

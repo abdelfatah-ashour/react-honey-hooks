@@ -16,7 +16,7 @@ effects and event handlers rather than while rendering.
 
 ```tsx
 import { memo, useState } from "react";
-import { useStableCallback } from "react-honey-hooks";
+import { useStableCallback } from "@luffyts/react-honey-hooks";
 
 const Row = memo(function Row({ onPick }: { onPick: () => void }) {
   return <button onClick={onPick}>Pick</button>;

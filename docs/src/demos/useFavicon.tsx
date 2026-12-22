@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useFavicon } from "react-honey-hooks";
+import { useFavicon } from "@luffyts/react-honey-hooks";
 import { Button, Hint, Readout } from "../components/demo";
 
 /** Creates a favicon with the current unread message count. */

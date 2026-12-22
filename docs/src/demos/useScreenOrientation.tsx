@@ -1,4 +1,4 @@
-import { useScreenOrientation } from "react-honey-hooks";
+import { useScreenOrientation } from "@luffyts/react-honey-hooks";
 import { Hint, Pill, Readout } from "../components/demo";
 
 /** Shows the screen's orientation type and angle; turn a phone to watch them change. */

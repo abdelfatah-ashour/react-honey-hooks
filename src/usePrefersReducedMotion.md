@@ -11,7 +11,7 @@ during server rendering and hydration, then the real setting.
 ## Example
 
 ```tsx
-import { usePrefersReducedMotion } from "react-honey-hooks";
+import { usePrefersReducedMotion } from "@luffyts/react-honey-hooks";
 
 function Carousel({ slides }: { slides: Slide[] }) {
   const reduceMotion = usePrefersReducedMotion();
