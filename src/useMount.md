@@ -12,7 +12,7 @@ server, and React's development Strict Mode runs it twice.
 ## Example
 
 ```tsx
-import { useMount } from "react-honey-hooks";
+import { useMount } from "@luffyts/react-honey-hooks";
 
 function Dashboard() {
   useMount(() => {

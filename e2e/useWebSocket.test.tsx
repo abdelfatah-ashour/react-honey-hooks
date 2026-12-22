@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useWebSocket } from "react-honey-hooks";
+import { useWebSocket } from "@luffyts/react-honey-hooks";
 import { describe, expect, it, onTestFinished } from "vitest";
 import { commands, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";

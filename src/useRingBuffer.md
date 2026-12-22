@@ -30,7 +30,7 @@ to the current capacity. The functions never change.
 
 ```tsx
 import { useEffect } from "react";
-import { useRingBuffer } from "react-honey-hooks";
+import { useRingBuffer } from "@luffyts/react-honey-hooks";
 
 function PriceTicker({ socket }: { socket: WebSocket }) {
   const { items: prices, push } = useRingBuffer<number>(20);

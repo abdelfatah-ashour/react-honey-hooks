@@ -10,7 +10,7 @@ with the `"use client"` directive. Server Components can import that component a
 ```tsx
 "use client";
 
-import { useWindowScroll } from "react-honey-hooks";
+import { useWindowScroll } from "@luffyts/react-honey-hooks";
 
 export function BackToTop() {
   const { y } = useWindowScroll();

@@ -12,7 +12,7 @@ render while hydrating, it returns `defaultValue` (`false` unless given).
 ## Example
 
 ```tsx
-import { useMediaQuery } from "react-honey-hooks";
+import { useMediaQuery } from "@luffyts/react-honey-hooks";
 
 function Navigation() {
   const isWide = useMediaQuery("(min-width: 768px)");

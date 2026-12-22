@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useInterval } from "react-honey-hooks";
+import { useInterval } from "@luffyts/react-honey-hooks";
 import { Button, Readout } from "../components/demo";
 
 /** A stopwatch that ticks every tenth of a second while running. */

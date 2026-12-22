@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { useFocusTrap, useHotkey } from "react-honey-hooks";
+import { useFocusTrap, useHotkey } from "@luffyts/react-honey-hooks";
 import { Button, Field, Hint, Readout } from "../components/demo";
 
 /** A rename dialog that keeps Tab inside it while open, then hands focus back to its opener. */

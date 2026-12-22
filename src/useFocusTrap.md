@@ -35,7 +35,7 @@ itself.
 
 ```tsx
 import { useRef } from "react";
-import { useFocusTrap, useHotkey } from "react-honey-hooks";
+import { useFocusTrap, useHotkey } from "@luffyts/react-honey-hooks";
 
 function Modal({ onClose, children }: { onClose: () => void; children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);

@@ -12,7 +12,7 @@
     "skipLibCheck": true,
     "paths": {
       "@site/*": ["./*"],
-      "react-honey-hooks": ["../src/index.ts"]
+      "@luffyts/react-honey-hooks": ["../src/index.ts"]
     }
   },
   "include": ["docusaurus.config.ts", "sidebars.ts", "src"],

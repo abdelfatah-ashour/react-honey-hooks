@@ -1,4 +1,4 @@
-import { useNetwork } from "react-honey-hooks";
+import { useNetwork } from "@luffyts/react-honey-hooks";
 import { describe, expect, it } from "vitest";
 import { commands } from "vitest/browser";
 import { render } from "vitest-browser-react";

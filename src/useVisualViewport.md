@@ -40,7 +40,7 @@ window and shrinks only the visual viewport.
 ## Example
 
 ```tsx
-import { useVisualViewport, useWindowSize } from "react-honey-hooks";
+import { useVisualViewport, useWindowSize } from "@luffyts/react-honey-hooks";
 
 /** A toolbar that stays just above the on-screen keyboard while the user types. */
 function KeyboardToolbar() {

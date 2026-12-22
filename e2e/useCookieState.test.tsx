@@ -1,5 +1,5 @@
 import { commands, userEvent } from "vitest/browser";
-import { useCookieState } from "react-honey-hooks";
+import { useCookieState } from "@luffyts/react-honey-hooks";
 import { afterEach, describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";
 

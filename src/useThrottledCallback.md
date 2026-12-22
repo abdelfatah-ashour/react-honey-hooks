@@ -37,7 +37,7 @@ while someone types.
 ## Example
 
 ```tsx
-import { useThrottledCallback } from "react-honey-hooks";
+import { useThrottledCallback } from "@luffyts/react-honey-hooks";
 
 function ScrollSpy({ onProgress }: { onProgress: (percent: number) => void }) {
   const report = useThrottledCallback(onProgress, 100);

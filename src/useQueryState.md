@@ -23,7 +23,7 @@ router:
 ## Example
 
 ```tsx
-import { useQueryState } from "react-honey-hooks";
+import { useQueryState } from "@luffyts/react-honey-hooks";
 
 // https://example.com/products?category=books&page=3
 function Pagination() {

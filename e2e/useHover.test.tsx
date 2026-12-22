@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { useHover } from "react-honey-hooks";
+import { useHover } from "@luffyts/react-honey-hooks";
 import { describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";

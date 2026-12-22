@@ -1,11 +1,11 @@
 # 🍯 React Honey Hooks
 
 [![CI](https://github.com/abdelfatah-ashour/react-honey-hooks/actions/workflows/ci.yml/badge.svg)](https://github.com/abdelfatah-ashour/react-honey-hooks/actions/workflows/ci.yml)
-[![npm version](https://img.shields.io/npm/v/react-honey-hooks)](https://www.npmjs.com/package/react-honey-hooks)
-[![npm downloads](https://img.shields.io/npm/dm/react-honey-hooks)](https://www.npmjs.com/package/react-honey-hooks)
-[![minzipped size](https://img.shields.io/bundlephobia/minzip/react-honey-hooks)](https://bundlephobia.com/package/react-honey-hooks)
-[![types: TypeScript](https://img.shields.io/npm/types/react-honey-hooks)](https://www.npmjs.com/package/react-honey-hooks)
-[![license: MIT](https://img.shields.io/npm/l/react-honey-hooks)](./LICENSE)
+[![npm version](https://img.shields.io/npm/v/@luffyts/react-honey-hooks)](https://www.npmjs.com/package/@luffyts/react-honey-hooks)
+[![npm downloads](https://img.shields.io/npm/dm/@luffyts/react-honey-hooks)](https://www.npmjs.com/package/@luffyts/react-honey-hooks)
+[![minzipped size](https://img.shields.io/bundlephobia/minzip/@luffyts/react-honey-hooks)](https://bundlephobia.com/package/@luffyts/react-honey-hooks)
+[![types: TypeScript](https://img.shields.io/npm/types/@luffyts/react-honey-hooks)](https://www.npmjs.com/package/@luffyts/react-honey-hooks)
+[![license: MIT](https://img.shields.io/npm/l/@luffyts/react-honey-hooks)](./LICENSE)
 
 📖 **[Documentation with live examples](https://abdelfatah-ashour.github.io/react-honey-hooks/)**
 
@@ -33,16 +33,19 @@ server-rendered React app, as well as in single-page apps built with Vite.
 ## Installation
 
 ```bash
-npm install react-honey-hooks
+npm install @luffyts/react-honey-hooks
 ```
 
 ```bash
-pnpm add react-honey-hooks
+pnpm add @luffyts/react-honey-hooks
 ```
 
 ```bash
-yarn add react-honey-hooks
+yarn add @luffyts/react-honey-hooks
 ```
+
+This package was called `react-honey-hooks` up to version 3.3.0. To move, change the name in your
+`package.json` and imports.
 
 Requires React 18 or newer. See the
 [support policy](https://abdelfatah-ashour.github.io/react-honey-hooks/docs/support) for the
@@ -54,7 +57,7 @@ Import the hooks you need by name:
 
 ```tsx
 import { useState } from "react";
-import { useDebouncedValue, useLocalStorage, useMediaQuery } from "react-honey-hooks";
+import { useDebouncedValue, useLocalStorage, useMediaQuery } from "@luffyts/react-honey-hooks";
 
 function Search() {
   const [query, setQuery] = useState("");

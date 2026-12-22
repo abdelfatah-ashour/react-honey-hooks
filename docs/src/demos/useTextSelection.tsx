@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { useTextSelection } from "react-honey-hooks";
+import { useTextSelection } from "@luffyts/react-honey-hooks";
 import { Button, Hint, Panel } from "../components/demo";
 
 /** A "Quote" button that pops up under text you select in the article. */

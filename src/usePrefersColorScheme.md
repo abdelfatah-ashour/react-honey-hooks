@@ -14,7 +14,7 @@ server rendering and hydration, then the real setting.
 
 ```tsx
 import { useEffect, type ReactNode } from "react";
-import { usePrefersColorScheme } from "react-honey-hooks";
+import { usePrefersColorScheme } from "@luffyts/react-honey-hooks";
 
 function ThemeRoot({ children }: { children: ReactNode }) {
   const scheme = usePrefersColorScheme();

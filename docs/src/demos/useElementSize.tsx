@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { useElementSize } from "react-honey-hooks";
+import { useElementSize } from "@luffyts/react-honey-hooks";
 import { Button, Hint, Readout, Surface } from "../components/demo";
 
 /** A box that reports its own size; drag its corner or use the buttons to resize it. */

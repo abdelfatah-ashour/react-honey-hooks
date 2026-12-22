@@ -15,7 +15,7 @@ it runs on every change with no delay, and with `Infinity` it never runs.
 
 ```tsx
 import { useState } from "react";
-import { useDebouncedEffect } from "react-honey-hooks";
+import { useDebouncedEffect } from "@luffyts/react-honey-hooks";
 
 function Search() {
   const [query, setQuery] = useState("");

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { useEventListener } from "react-honey-hooks";
+import { useEventListener } from "@luffyts/react-honey-hooks";
 import { describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";

@@ -1,4 +1,4 @@
-import { useWakeLock } from "react-honey-hooks";
+import { useWakeLock } from "@luffyts/react-honey-hooks";
 import { describe, expect, it } from "vitest";
 import { commands, server, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";

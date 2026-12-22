@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { usePrevious } from "react-honey-hooks";
+import { usePrevious } from "@luffyts/react-honey-hooks";
 import { Button, Pill, Readout } from "../components/demo";
 
 /** A price tag that also shows what the price was before its last change. */

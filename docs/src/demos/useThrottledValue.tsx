@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useThrottledValue } from "react-honey-hooks";
+import { useThrottledValue } from "@luffyts/react-honey-hooks";
 import { Field, Hint, Readout } from "../components/demo";
 
 /** A live preview that redraws at most twice a second, however fast you type. */

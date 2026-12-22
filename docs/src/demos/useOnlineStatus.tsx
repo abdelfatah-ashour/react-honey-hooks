@@ -1,4 +1,4 @@
-import { useOnlineStatus } from "react-honey-hooks";
+import { useOnlineStatus } from "@luffyts/react-honey-hooks";
 import { Button, Hint, Pill, Readout } from "../components/demo";
 
 /** An editor toolbar that warns you and holds off saving while the connection is down. */

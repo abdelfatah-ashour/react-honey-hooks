@@ -36,7 +36,7 @@ the other. `partiallySelected` is the select-all box's indeterminate state. With
 ## Example
 
 ```tsx
-import { useSelections } from "react-honey-hooks";
+import { useSelections } from "@luffyts/react-honey-hooks";
 
 function Inbox({ emails }: { emails: Email[] }) {
   const { isSelected, toggle, toggleAll, allSelected, partiallySelected } = useSelections(emails, {

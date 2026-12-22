@@ -22,7 +22,7 @@ twice, and each unsubscribe removes one subscription.
 ## Example
 
 ```tsx
-import { type EventEmitter, useEventEmitter } from "react-honey-hooks";
+import { type EventEmitter, useEventEmitter } from "@luffyts/react-honey-hooks";
 
 function Page() {
   const refresh = useEventEmitter();

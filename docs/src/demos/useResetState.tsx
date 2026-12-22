@@ -1,4 +1,4 @@
-import { useResetState } from "react-honey-hooks";
+import { useResetState } from "@luffyts/react-honey-hooks";
 import { Button, Field, Pill } from "../components/demo";
 
 const saved = "Buy milk";

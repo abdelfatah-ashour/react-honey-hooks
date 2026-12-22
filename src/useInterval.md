@@ -13,7 +13,7 @@ without restarting it, so inline functions are fine.
 
 ```tsx
 import { useState } from "react";
-import { useInterval } from "react-honey-hooks";
+import { useInterval } from "@luffyts/react-honey-hooks";
 
 function Stopwatch() {
   const [seconds, setSeconds] = useState(0);

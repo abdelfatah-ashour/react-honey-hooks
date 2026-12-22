@@ -1,4 +1,4 @@
-import { useWindowScroll } from "react-honey-hooks";
+import { useWindowScroll } from "@luffyts/react-honey-hooks";
 import { Button, Hint, Readout } from "../components/demo";
 
 /** A back-to-top button that appears once you scroll this page down. */

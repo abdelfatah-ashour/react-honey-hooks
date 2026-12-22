@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useRafTimeout } from "react-honey-hooks";
+import { useRafTimeout } from "@luffyts/react-honey-hooks";
 import { Button, Hint, Pill } from "../components/demo";
 
 /** Waits a second of animation frames, then shows the hint. */

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { useFocusWithin, useHotkey } from "react-honey-hooks";
+import { useFocusWithin, useHotkey } from "@luffyts/react-honey-hooks";
 import { Hint, List, Pill, Surface } from "../components/demo";
 
 /** Press ? for a list of shortcuts, Escape to close it; only while this box has focus. */

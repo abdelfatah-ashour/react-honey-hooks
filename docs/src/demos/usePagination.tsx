@@ -1,4 +1,4 @@
-import { usePagination } from "react-honey-hooks";
+import { usePagination } from "@luffyts/react-honey-hooks";
 import { Button, Field, List, Readout } from "../components/demo";
 
 const books = Array.from({ length: 42 }, (_, index) => `Book ${String(index + 1)}`);

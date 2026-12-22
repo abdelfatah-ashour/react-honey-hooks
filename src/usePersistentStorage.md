@@ -26,7 +26,7 @@ and hydration `supported` is `true` and the rest unknown.
 ## Example
 
 ```tsx
-import { usePersistentStorage } from "react-honey-hooks";
+import { usePersistentStorage } from "@luffyts/react-honey-hooks";
 
 function OfflineModeSetting() {
   const { supported, persisted, request } = usePersistentStorage();

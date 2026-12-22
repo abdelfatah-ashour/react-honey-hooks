@@ -13,7 +13,7 @@ Use it to derive expensive work (a fetch, a filter over a big list) from fast-ch
 
 ```tsx
 import { useState } from "react";
-import { useDebouncedValue } from "react-honey-hooks";
+import { useDebouncedValue } from "@luffyts/react-honey-hooks";
 
 function ProductSearch() {
   const [query, setQuery] = useState("");

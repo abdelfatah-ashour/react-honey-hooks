@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useOnReconnect } from "react-honey-hooks";
+import { useOnReconnect } from "@luffyts/react-honey-hooks";
 import { describe, expect, it } from "vitest";
 import { commands } from "vitest/browser";
 import { render } from "vitest-browser-react";

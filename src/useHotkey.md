@@ -30,7 +30,7 @@ Calls `handler` when a keyboard shortcut is pressed anywhere on the page.
 
 ```tsx
 import { useState } from "react";
-import { useHotkey } from "react-honey-hooks";
+import { useHotkey } from "@luffyts/react-honey-hooks";
 
 function Editor({ save }: { save: () => void }) {
   const [paletteOpen, setPaletteOpen] = useState(false);

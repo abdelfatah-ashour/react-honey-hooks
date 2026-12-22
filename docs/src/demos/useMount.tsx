@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useMount } from "react-honey-hooks";
+import { useMount } from "@luffyts/react-honey-hooks";
 import { Button, Hint, Panel, Readout } from "../components/demo";
 
 const TIPS = ["Press / to search.", "Drag cards to reorder them.", "Press ? for shortcuts."];

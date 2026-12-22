@@ -29,7 +29,7 @@ in progress. To accept only some file types, use
 
 ```tsx
 import { useRef } from "react";
-import { useDrop } from "react-honey-hooks";
+import { useDrop } from "@luffyts/react-honey-hooks";
 
 function Bookmarks({ onAdd }: { onAdd: (url: string) => void }) {
   const zone = useRef<HTMLDivElement>(null);

@@ -1,4 +1,4 @@
-import { useMediaQuery } from "react-honey-hooks";
+import { useMediaQuery } from "@luffyts/react-honey-hooks";
 import { Button, Hint, Readout } from "../components/demo";
 
 /** A navigation bar that shows its links on wide windows and a menu button on narrow ones. */

@@ -1,4 +1,4 @@
-import { useGeolocation } from "react-honey-hooks";
+import { useGeolocation } from "@luffyts/react-honey-hooks";
 import { beforeAll, describe, expect, it } from "vitest";
 import { commands } from "vitest/browser";
 import { render } from "vitest-browser-react";

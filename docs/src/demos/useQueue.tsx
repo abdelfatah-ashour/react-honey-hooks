@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useQueue } from "react-honey-hooks";
+import { useQueue } from "@luffyts/react-honey-hooks";
 import { Button, List, Readout } from "../components/demo";
 
 /** A print queue: jobs wait in line and print in the order they were sent. */

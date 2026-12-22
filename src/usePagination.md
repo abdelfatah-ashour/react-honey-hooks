@@ -47,7 +47,7 @@ same page, pair it with [`useQueryState`](./useQueryState.md), as in the second 
 ## Example
 
 ```tsx
-import { usePagination } from "react-honey-hooks";
+import { usePagination } from "@luffyts/react-honey-hooks";
 
 function ProductList({ products }: { products: Product[] }) {
   const { page, pageCount, offset, pageSize, next, prev, setPageSize, isFirst, isLast } =
@@ -89,7 +89,7 @@ also picks up:
 
 ```tsx
 import { useEffect } from "react";
-import { usePagination, useQueryState } from "react-honey-hooks";
+import { usePagination, useQueryState } from "@luffyts/react-honey-hooks";
 
 // https://example.com/products?page=3
 function ProductList({ products }: { products: Product[] }) {

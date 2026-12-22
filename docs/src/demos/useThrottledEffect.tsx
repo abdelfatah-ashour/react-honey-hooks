@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useThrottledEffect } from "react-honey-hooks";
+import { useThrottledEffect } from "@luffyts/react-honey-hooks";
 import { Field, Hint, Readout } from "../components/demo";
 
 /** A volume setting saved at most once a second while you move the slider. */

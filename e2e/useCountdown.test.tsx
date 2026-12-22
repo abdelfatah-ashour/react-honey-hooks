@@ -1,4 +1,4 @@
-import { useCountdown } from "react-honey-hooks";
+import { useCountdown } from "@luffyts/react-honey-hooks";
 import { describe, expect, it, vi } from "vitest";
 import { render } from "vitest-browser-react";
 

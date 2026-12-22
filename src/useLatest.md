@@ -13,7 +13,7 @@ rather than while rendering.
 
 ```tsx
 import { useEffect } from "react";
-import { useLatest } from "react-honey-hooks";
+import { useLatest } from "@luffyts/react-honey-hooks";
 
 function Autosave({ draft }: { draft: string }) {
   const latestDraft = useLatest(draft);

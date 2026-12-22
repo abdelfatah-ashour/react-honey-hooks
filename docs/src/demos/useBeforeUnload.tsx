@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useBeforeUnload } from "react-honey-hooks";
+import { useBeforeUnload } from "@luffyts/react-honey-hooks";
 import { Button, Field, Hint, Pill, Readout } from "../components/demo";
 
 /** A comment box that asks before the page is left while the comment has unsaved changes. */

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useOfflineQueue } from "react-honey-hooks";
+import { useOfflineQueue } from "@luffyts/react-honey-hooks";
 import { Button, Hint, List, Panel, Pill, Readout } from "../components/demo";
 
 interface Sale {

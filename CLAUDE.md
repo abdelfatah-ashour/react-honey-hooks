@@ -33,7 +33,7 @@ A bug fix starts with a failing test that reproduces the bug.
 - One hook per file in `src/`, with its unit tests next to it in `src/<hookName>.test.ts` and
   its docs in `src/<hookName>.md`.
 - Real-browser e2e tests live in `e2e/<hookName>.test.tsx`. They import from
-  `"react-honey-hooks"`, which resolves to the built `dist/` bundle, and run in Chromium,
+  `"@luffyts/react-honey-hooks"`, which resolves to the built `dist/` bundle, and run in Chromium,
   Firefox and WebKit. Cover each hook's main flows there with real user events.
 - Server-rendering unit tests use `renderOnServer` from `src/testing/renderOnServer.ts`, which
   removes `window` and `document` while it renders, as on a real server.

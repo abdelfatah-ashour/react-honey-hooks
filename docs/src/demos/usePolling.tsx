@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { usePolling } from "react-honey-hooks";
+import { usePolling } from "@luffyts/react-honey-hooks";
 import { Button, Hint, Readout } from "../components/demo";
 
 const steps = ["Placed", "Packed", "Shipped", "Delivered"] as const;

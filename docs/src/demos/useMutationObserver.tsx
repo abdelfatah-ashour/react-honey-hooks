@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { useMutationObserver } from "react-honey-hooks";
+import { useMutationObserver } from "@luffyts/react-honey-hooks";
 import { Button, Hint, Panel, Readout } from "../components/demo";
 
 /**

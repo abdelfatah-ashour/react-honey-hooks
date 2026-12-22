@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useAsyncEffect } from "react-honey-hooks";
+import { useAsyncEffect } from "@luffyts/react-honey-hooks";
 import { Field, Hint, List, Readout } from "../components/demo";
 
 const PROFILES: Record<string, string> = {

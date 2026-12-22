@@ -28,7 +28,7 @@ changes, whether from the window resizing, its content changing or its styles ch
 
 ```tsx
 import { useRef } from "react";
-import { useElementSize } from "react-honey-hooks";
+import { useElementSize } from "@luffyts/react-honey-hooks";
 
 function ResponsiveCard() {
   const ref = useRef<HTMLDivElement>(null);

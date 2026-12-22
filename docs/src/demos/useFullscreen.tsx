@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { useFullscreen } from "react-honey-hooks";
+import { useFullscreen } from "@luffyts/react-honey-hooks";
 import { Button, Hint, Panel, Pill, Readout } from "../components/demo";
 
 /** A slide you can present fullscreen; press Escape or the button to leave. */

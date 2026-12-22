@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useWebSocket } from "react-honey-hooks";
+import { useWebSocket } from "@luffyts/react-honey-hooks";
 import { Button, Field, Hint, List, Readout } from "../components/demo";
 
 /** A chat with an echo server over a WebSocket, connected only when you ask. */

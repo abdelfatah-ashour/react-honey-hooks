@@ -28,7 +28,7 @@ current time at once, then ticks on the boundaries.
 ## Example
 
 ```tsx
-import { useNow } from "react-honey-hooks";
+import { useNow } from "@luffyts/react-honey-hooks";
 
 function Clock() {
   const now = useNow();

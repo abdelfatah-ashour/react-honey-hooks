@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from "react";
-import { useScroll } from "react-honey-hooks";
+import { useScroll } from "@luffyts/react-honey-hooks";
 import { Hint, Readout } from "../components/demo";
 
 const paragraphs = [
