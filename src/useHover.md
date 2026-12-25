@@ -18,7 +18,7 @@ renders, for example to load a preview.
 
 ```tsx
 import { useRef } from "react";
-import { useHover } from "@luffyts/react-honey-hooks";
+import { useHover } from "react-honey-hooks";
 
 function UserLink({ user }: { user: User }) {
   const ref = useRef<HTMLAnchorElement>(null);

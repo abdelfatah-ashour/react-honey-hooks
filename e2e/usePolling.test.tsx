@@ -1,4 +1,4 @@
-import { useOnlineStatus, usePolling } from "@luffyts/react-honey-hooks";
+import { useOnlineStatus, usePolling } from "react-honey-hooks";
 import { describe, expect, it } from "vitest";
 import { commands, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";

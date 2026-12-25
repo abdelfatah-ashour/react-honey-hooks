@@ -21,7 +21,7 @@ such as showing a search box's suggestions only while you're in it.
 
 ```tsx
 import { useRef } from "react";
-import { useFocusWithin } from "@luffyts/react-honey-hooks";
+import { useFocusWithin } from "react-honey-hooks";
 
 function SearchBox() {
   const ref = useRef<HTMLDivElement>(null);

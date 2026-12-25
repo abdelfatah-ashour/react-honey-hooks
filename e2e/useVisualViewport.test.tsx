@@ -1,4 +1,4 @@
-import { useVisualViewport } from "@luffyts/react-honey-hooks";
+import { useVisualViewport } from "react-honey-hooks";
 import { afterEach, describe, expect, it } from "vitest";
 import { page } from "vitest/browser";
 import { render } from "vitest-browser-react";

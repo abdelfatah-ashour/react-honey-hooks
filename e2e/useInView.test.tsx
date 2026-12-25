@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { useInView } from "@luffyts/react-honey-hooks";
+import { useInView } from "react-honey-hooks";
 import { afterEach, describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";
 

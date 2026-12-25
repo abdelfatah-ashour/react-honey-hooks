@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useDebouncedValue } from "@luffyts/react-honey-hooks";
+import { useDebouncedValue } from "react-honey-hooks";
 import { Field, Hint, Readout } from "../components/demo";
 
 const quoted = (text: string) => (text ? `“${text}”` : "Nothing yet");

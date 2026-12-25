@@ -27,7 +27,7 @@ Values must survive `JSON.stringify`: no functions, `Date`s come back as strings
 ## Example
 
 ```tsx
-import { useLocalStorage } from "@luffyts/react-honey-hooks";
+import { useLocalStorage } from "react-honey-hooks";
 
 function ThemeToggle() {
   const [theme, setTheme] = useLocalStorage<"light" | "dark">("theme", "light");

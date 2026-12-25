@@ -19,7 +19,7 @@ and while hydrating, so there is no hydration mismatch. For a single query, use
 ## Example
 
 ```tsx
-import { useResponsive } from "@luffyts/react-honey-hooks";
+import { useResponsive } from "react-honey-hooks";
 
 function Gallery() {
   const { md, lg } = useResponsive();

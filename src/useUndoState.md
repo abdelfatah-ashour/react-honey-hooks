@@ -34,7 +34,7 @@ Works like `useState`, and remembers earlier values so they can be undone and re
 ## Example
 
 ```tsx
-import { useUndoState } from "@luffyts/react-honey-hooks";
+import { useUndoState } from "react-honey-hooks";
 
 function TitleEditor() {
   const [title, setTitle, { undo, redo, canUndo, canRedo }] = useUndoState("Untitled");

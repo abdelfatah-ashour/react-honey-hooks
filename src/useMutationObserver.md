@@ -22,7 +22,7 @@ react to DOM that React doesn't control, such as a third-party widget or an edit
 
 ```tsx
 import { useRef, useState } from "react";
-import { useMutationObserver } from "@luffyts/react-honey-hooks";
+import { useMutationObserver } from "react-honey-hooks";
 
 function ChatWidget() {
   const ref = useRef<HTMLDivElement>(null);

@@ -26,7 +26,7 @@ and `setValue` never changes.
 ## Example
 
 ```tsx
-import { type ControllableValueProps, useControllableValue } from "@luffyts/react-honey-hooks";
+import { type ControllableValueProps, useControllableValue } from "react-honey-hooks";
 
 function Rating(props: ControllableValueProps<number>) {
   const [stars = 0, setStars] = useControllableValue(props);

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { useEventListener } from "@luffyts/react-honey-hooks";
+import { useEventListener } from "react-honey-hooks";
 import { Button, Hint, Pill } from "../components/demo";
 
 const sections = ["Using the hooks", "Your content", "Honey", "Changes to these terms", "Contact"];

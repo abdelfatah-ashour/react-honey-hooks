@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { usePermission } from "@luffyts/react-honey-hooks";
+import { usePermission } from "react-honey-hooks";
 import { Field, Hint, Pill, Readout } from "../components/demo";
 
 const TONES = {

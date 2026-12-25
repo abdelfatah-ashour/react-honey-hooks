@@ -12,7 +12,7 @@ unmounts and mounts again, doesn't count as an update.
 ## Example
 
 ```tsx
-import { useUpdateEffect } from "@luffyts/react-honey-hooks";
+import { useUpdateEffect } from "react-honey-hooks";
 
 function Settings({ volume }: { volume: number }) {
   // Not on load: only once the user changes the volume.

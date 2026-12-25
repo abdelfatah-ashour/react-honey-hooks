@@ -19,7 +19,7 @@ Frequent events such as `pointermove` only record the time, so listening is chea
 ## Example
 
 ```tsx
-import { useIdle } from "@luffyts/react-honey-hooks";
+import { useIdle } from "react-honey-hooks";
 
 function Presence() {
   const idle = useIdle(5 * 60_000);

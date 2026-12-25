@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { type ControllableValueProps, useControllableValue } from "@luffyts/react-honey-hooks";
+import { type ControllableValueProps, useControllableValue } from "react-honey-hooks";
 import { Button, Hint, Panel, Readout } from "../components/demo";
 
 /** A star rating that its parent can control, or that keeps its own value. */

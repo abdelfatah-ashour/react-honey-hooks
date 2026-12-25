@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useOnReconnect } from "@luffyts/react-honey-hooks";
+import { useOnReconnect } from "react-honey-hooks";
 import { Hint, List, Readout } from "../components/demo";
 
 /** A point-of-sale screen that re-syncs its price list each time the connection comes back. */

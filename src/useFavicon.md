@@ -13,7 +13,7 @@ they were and an added link is removed. Nothing happens on the server.
 ## Example
 
 ```tsx
-import { useFavicon } from "@luffyts/react-honey-hooks";
+import { useFavicon } from "react-honey-hooks";
 
 function Inbox({ unread }: { unread: number }) {
   useFavicon(unread > 0 ? "/favicon-unread.svg" : null);

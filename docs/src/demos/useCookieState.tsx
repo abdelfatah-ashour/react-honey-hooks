@@ -1,4 +1,4 @@
-import { useCookieState } from "@luffyts/react-honey-hooks";
+import { useCookieState } from "react-honey-hooks";
 import { Button, Hint, Panel, Readout } from "../components/demo";
 
 /** A cookie banner that remembers the choice in a cookie for a day, so it survives a reload. */

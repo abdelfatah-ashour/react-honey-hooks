@@ -1,4 +1,4 @@
-import { useStack } from "@luffyts/react-honey-hooks";
+import { useStack } from "react-honey-hooks";
 import { Button, Readout } from "../components/demo";
 
 const pages = ["Products", "Shoes", "Running"];

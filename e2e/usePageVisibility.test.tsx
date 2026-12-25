@@ -1,4 +1,4 @@
-import { usePageVisibility } from "@luffyts/react-honey-hooks";
+import { usePageVisibility } from "react-honey-hooks";
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";
 

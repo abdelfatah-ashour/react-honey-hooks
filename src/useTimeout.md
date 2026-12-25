@@ -12,7 +12,7 @@ called, and nothing runs after the component unmounts.
 ## Example
 
 ```tsx
-import { useTimeout } from "@luffyts/react-honey-hooks";
+import { useTimeout } from "react-honey-hooks";
 
 function Toast({ message, onDismiss }: { message: string; onDismiss: () => void }) {
   useTimeout(onDismiss, 4000);

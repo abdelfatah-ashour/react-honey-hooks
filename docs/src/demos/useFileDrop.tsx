@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { useFileDrop } from "@luffyts/react-honey-hooks";
+import { useFileDrop } from "react-honey-hooks";
 import { Field, List, Panel, Surface } from "../components/demo";
 
 /** A drop zone that takes photos and turns away other files, with a file picker as well. */

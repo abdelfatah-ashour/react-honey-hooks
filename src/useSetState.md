@@ -17,7 +17,7 @@ function, called once. `setState` never changes.
 ## Example
 
 ```tsx
-import { useSetState } from "@luffyts/react-honey-hooks";
+import { useSetState } from "react-honey-hooks";
 
 function SignUp() {
   const [form, setForm] = useSetState({ name: "", email: "" });

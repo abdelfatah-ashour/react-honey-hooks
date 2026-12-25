@@ -25,7 +25,7 @@ change, and the latest `transform` is always used.
 ## Example
 
 ```tsx
-import { useEventTarget } from "@luffyts/react-honey-hooks";
+import { useEventTarget } from "react-honey-hooks";
 
 function Order() {
   const [name, nameField] = useEventTarget({ initialValue: "" });

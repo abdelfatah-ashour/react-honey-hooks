@@ -57,7 +57,7 @@ modules a hook should use instead of writing its own copy, and how each hook is 
 Most docs pages have a live demo. To add one for `useX`:
 
 1. Create `docs/src/demos/useX.tsx`: a small, realistic component that uses the hook, with a
-   default export. Import the hook from `"@luffyts/react-honey-hooks"` and style it with the site's
+   default export. Import the hook from `"react-honey-hooks"` and style it with the site's
    [Infima](https://infima.dev/) classes, as the other demos do. See
    [`useToggle.tsx`](./docs/src/demos/useToggle.tsx).
 2. Test it in `docs/src/demos/useX.test.tsx` with real user events, as in

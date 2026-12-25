@@ -1,4 +1,4 @@
-import { useCounter } from "@luffyts/react-honey-hooks";
+import { useCounter } from "react-honey-hooks";
 import { Button, Hint, Readout } from "../components/demo";
 
 /** A cart quantity picker that stays between 1 and 5. */

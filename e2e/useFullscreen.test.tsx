@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { useFullscreen } from "@luffyts/react-honey-hooks";
+import { useFullscreen } from "react-honey-hooks";
 import { afterEach, describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";

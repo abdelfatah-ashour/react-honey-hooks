@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useThrottledCallback } from "@luffyts/react-honey-hooks";
+import { useThrottledCallback } from "react-honey-hooks";
 import { Field, Hint, Readout } from "../components/demo";
 
 /** A draft saved at most once a second while you type, without waiting for you to stop. */

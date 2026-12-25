@@ -12,7 +12,7 @@ returns `true`.
 ## Example
 
 ```tsx
-import { useOnlineStatus } from "@luffyts/react-honey-hooks";
+import { useOnlineStatus } from "react-honey-hooks";
 
 function SaveButton({ onSave }: { onSave: () => void }) {
   const online = useOnlineStatus();

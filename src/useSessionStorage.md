@@ -15,7 +15,7 @@ separate value.
 ## Example
 
 ```tsx
-import { useSessionStorage } from "@luffyts/react-honey-hooks";
+import { useSessionStorage } from "react-honey-hooks";
 
 function CheckoutSteps() {
   const [step, setStep] = useSessionStorage("checkout-step", 1);

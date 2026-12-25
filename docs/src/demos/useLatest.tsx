@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useLatest } from "@luffyts/react-honey-hooks";
+import { useLatest } from "react-honey-hooks";
 import { Button, Field, Hint, Pill, Readout } from "../components/demo";
 
 const phases = {

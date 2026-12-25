@@ -36,7 +36,7 @@ files too.
 
 ```tsx
 import { useRef } from "react";
-import { useFileDrop } from "@luffyts/react-honey-hooks";
+import { useFileDrop } from "react-honey-hooks";
 
 function AvatarUpload({ upload }: { upload: (file: File) => void }) {
   const ref = useRef<HTMLDivElement>(null);

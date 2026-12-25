@@ -1,4 +1,4 @@
-import { useServiceWorker } from "@luffyts/react-honey-hooks";
+import { useServiceWorker } from "react-honey-hooks";
 import { Button, Hint, Pill, Readout } from "../components/demo";
 
 /** The banner an offline-first app shows about its service worker. */

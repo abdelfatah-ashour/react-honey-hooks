@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useOfflineData } from "@luffyts/react-honey-hooks";
+import { useOfflineData } from "react-honey-hooks";
 import { Button, Hint, Pill, Readout } from "../components/demo";
 
 interface Menu {

@@ -12,7 +12,7 @@ its extra mount.
 ## Example
 
 ```tsx
-import { useUnmount } from "@luffyts/react-honey-hooks";
+import { useUnmount } from "react-honey-hooks";
 
 function Editor({ draft }: { draft: string }) {
   useUnmount(() => {

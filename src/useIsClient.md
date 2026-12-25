@@ -15,7 +15,7 @@ common `useEffect` version it costs no extra render.
 ## Example
 
 ```tsx
-import { useIsClient } from "@luffyts/react-honey-hooks";
+import { useIsClient } from "react-honey-hooks";
 
 function LocalTime({ date }: { date: Date }) {
   const isClient = useIsClient();

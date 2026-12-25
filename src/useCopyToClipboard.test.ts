@@ -26,11 +26,11 @@ describe("useCopyToClipboard", () => {
 
     let ok: boolean | undefined;
     await act(async () => {
-      ok = await result.current.copy("npm install @luffyts/react-honey-hooks");
+      ok = await result.current.copy("npm install react-honey-hooks");
     });
 
     expect(ok).toBe(true);
-    expect(writeText).toHaveBeenCalledWith("npm install @luffyts/react-honey-hooks");
+    expect(writeText).toHaveBeenCalledWith("npm install react-honey-hooks");
     expect(result.current.copied).toBe(true);
     expect(result.current.error).toBeNull();
   });

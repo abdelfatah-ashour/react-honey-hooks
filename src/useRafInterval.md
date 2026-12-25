@@ -16,7 +16,7 @@ need not be memoised. Nothing runs on the server.
 
 ```tsx
 import { useState } from "react";
-import { useRafInterval } from "@luffyts/react-honey-hooks";
+import { useRafInterval } from "react-honey-hooks";
 
 function Slideshow({ slides }: { slides: string[] }) {
   const [index, setIndex] = useState(0);

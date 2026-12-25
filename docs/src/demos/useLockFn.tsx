@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useLockFn } from "@luffyts/react-honey-hooks";
+import { useLockFn } from "react-honey-hooks";
 import { Button, Hint, Pill, Readout } from "../components/demo";
 
 /** Stands in for a request that places an order: takes a second. */

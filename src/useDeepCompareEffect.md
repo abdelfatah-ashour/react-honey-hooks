@@ -15,7 +15,7 @@ so keep them to plain, modest data without cycles.
 ## Example
 
 ```tsx
-import { useDeepCompareEffect } from "@luffyts/react-honey-hooks";
+import { useDeepCompareEffect } from "react-honey-hooks";
 
 function Results({ color, size }: { color: string; size: number }) {
   const filters = { color, size }; // a new object on every render

@@ -14,7 +14,7 @@ change.
 ## Example
 
 ```tsx
-import { useResetState } from "@luffyts/react-honey-hooks";
+import { useResetState } from "react-honey-hooks";
 
 function Note() {
   const [text, setText, reset] = useResetState("Buy milk");

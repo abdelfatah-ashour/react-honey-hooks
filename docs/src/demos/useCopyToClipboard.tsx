@@ -1,4 +1,4 @@
-import { useCopyToClipboard } from "@luffyts/react-honey-hooks";
+import { useCopyToClipboard } from "react-honey-hooks";
 import { Button, Readout } from "../components/demo";
 
 const COUPON = "HONEY20";

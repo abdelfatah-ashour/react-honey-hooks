@@ -18,7 +18,7 @@ during server rendering.
 ## Example
 
 ```tsx
-import { useOnReconnect, useAsync } from "@luffyts/react-honey-hooks";
+import { useOnReconnect, useAsync } from "react-honey-hooks";
 
 function OpenOrders() {
   const { data, run } = useAsync((signal: AbortSignal) =>
@@ -94,7 +94,7 @@ A send that succeeds just as the page closes is sent again next time, so use `id
 server ignore a payload it already has. During server rendering the queue is empty and idle.
 
 ```tsx
-import { useOfflineQueue } from "@luffyts/react-honey-hooks";
+import { useOfflineQueue } from "react-honey-hooks";
 
 interface Sale {
   sku: string;

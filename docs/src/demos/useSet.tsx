@@ -1,4 +1,4 @@
-import { useSet } from "@luffyts/react-honey-hooks";
+import { useSet } from "react-honey-hooks";
 import { Button, Readout } from "../components/demo";
 
 const toppings = ["Cheese", "Mushrooms", "Olives"];

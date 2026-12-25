@@ -20,7 +20,7 @@ listening when the component unmounts.
 
 ```tsx
 import { useRef } from "react";
-import { useScroll } from "@luffyts/react-honey-hooks";
+import { useScroll } from "react-honey-hooks";
 
 function Chat() {
   const messages = useRef<HTMLDivElement>(null);

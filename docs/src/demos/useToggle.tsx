@@ -1,4 +1,4 @@
-import { useToggle } from "@luffyts/react-honey-hooks";
+import { useToggle } from "react-honey-hooks";
 import { Button } from "../components/demo";
 
 /** A FAQ answer that opens with its question and closes with a button. */

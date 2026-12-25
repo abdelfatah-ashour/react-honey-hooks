@@ -1,4 +1,4 @@
-import { type ThemeMode, useTheme } from "@luffyts/react-honey-hooks";
+import { type ThemeMode, useTheme } from "react-honey-hooks";
 import { Button, Hint, Readout } from "../components/demo";
 
 const modes: { mode: ThemeMode; name: string }[] = [

@@ -28,7 +28,7 @@ Tracks which of `count` steps is shown, for wizards, onboarding tours and carous
 ## Example
 
 ```tsx
-import { useStep } from "@luffyts/react-honey-hooks";
+import { useStep } from "react-honey-hooks";
 
 const pages = [<Account />, <Profile />, <Confirm />];
 

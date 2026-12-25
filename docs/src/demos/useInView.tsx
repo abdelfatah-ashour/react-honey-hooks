@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { useInView } from "@luffyts/react-honey-hooks";
+import { useInView } from "react-honey-hooks";
 import { Pill, Readout, Surface } from "../components/demo";
 
 /** A picture that fades in as it scrolls into view, and out again as it leaves. */

@@ -1,4 +1,4 @@
-import { useWindowSize } from "@luffyts/react-honey-hooks";
+import { useWindowSize } from "react-honey-hooks";
 import { Hint, Pill, Readout } from "../components/demo";
 
 /** Shows the window's size and orientation; resize the window to watch them change. */

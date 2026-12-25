@@ -1,4 +1,4 @@
-import { useSelections } from "@luffyts/react-honey-hooks";
+import { useSelections } from "react-honey-hooks";
 import { List, Readout } from "../components/demo";
 
 const emails = [

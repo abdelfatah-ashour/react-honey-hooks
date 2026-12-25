@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { usePageVisibility } from "@luffyts/react-honey-hooks";
+import { usePageVisibility } from "react-honey-hooks";
 import { Hint, Pill, Readout } from "../components/demo";
 
 /** A video that pauses while you're on another tab, so its watch time only counts while seen. */

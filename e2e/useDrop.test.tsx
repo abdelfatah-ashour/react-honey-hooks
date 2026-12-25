@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { useDrop } from "@luffyts/react-honey-hooks";
+import { useDrop } from "react-honey-hooks";
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";
 import { drag } from "./testing/drag";

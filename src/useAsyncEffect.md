@@ -20,7 +20,7 @@ ignored, since it is expected after cancelling. With no `deps` it runs after eve
 
 ```tsx
 import { useState } from "react";
-import { useAsyncEffect } from "@luffyts/react-honey-hooks";
+import { useAsyncEffect } from "react-honey-hooks";
 
 function Profile({ userId }: { userId: string }) {
   const [user, setUser] = useState<User | null>(null);

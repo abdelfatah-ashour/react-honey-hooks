@@ -1,5 +1,5 @@
 import { useId, useRef } from "react";
-import { useHover } from "@luffyts/react-honey-hooks";
+import { useHover } from "react-honey-hooks";
 import { Hint, Pill } from "../components/demo";
 
 /** A badge that shows delivery details in a tooltip while the pointer is over it. */

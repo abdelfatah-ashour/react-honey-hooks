@@ -23,7 +23,7 @@ memoised.
 
 ```tsx
 import { useState } from "react";
-import { useBroadcastChannel } from "@luffyts/react-honey-hooks";
+import { useBroadcastChannel } from "react-honey-hooks";
 
 function CartBadge() {
   const [count, setCount] = useState(0);

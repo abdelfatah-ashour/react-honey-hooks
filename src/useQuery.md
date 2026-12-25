@@ -20,7 +20,7 @@ For repeated keys (`?tag=a&tag=b`) `params` holds the last value; `getAll` retur
 ## Example
 
 ```tsx
-import { useQuery } from "@luffyts/react-honey-hooks";
+import { useQuery } from "react-honey-hooks";
 
 // https://example.com/products?category=books&tag=new&tag=sale
 function Products() {

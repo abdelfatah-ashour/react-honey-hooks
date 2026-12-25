@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useGeolocation } from "@luffyts/react-honey-hooks";
+import { useGeolocation } from "react-honey-hooks";
 import { Button, Hint, Readout } from "../components/demo";
 
 /** A "near me" search that asks for your position only when you click. */

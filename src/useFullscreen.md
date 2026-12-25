@@ -25,7 +25,7 @@ Shows an element, such as a video player, slideshow or chart, fullscreen.
 
 ```tsx
 import { useRef } from "react";
-import { useFullscreen } from "@luffyts/react-honey-hooks";
+import { useFullscreen } from "react-honey-hooks";
 
 function Slideshow({ slides }: { slides: Slide[] }) {
   const ref = useRef<HTMLDivElement>(null);

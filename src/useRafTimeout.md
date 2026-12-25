@@ -15,7 +15,7 @@ called, so it need not be memoised. Nothing runs on the server.
 
 ```tsx
 import { useState } from "react";
-import { useRafTimeout } from "@luffyts/react-honey-hooks";
+import { useRafTimeout } from "react-honey-hooks";
 
 function SavedToast() {
   const [visible, setVisible] = useState(true);

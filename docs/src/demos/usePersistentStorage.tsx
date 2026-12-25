@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { usePersistentStorage } from "@luffyts/react-honey-hooks";
+import { usePersistentStorage } from "react-honey-hooks";
 import { Button, Pill, Readout } from "../components/demo";
 
 function megabytes(bytes: number): string {

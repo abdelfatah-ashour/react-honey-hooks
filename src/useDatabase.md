@@ -62,7 +62,7 @@ inline object each render is fine. During server rendering `status` is `"opening
 
 ```tsx
 import { useEffect, useState } from "react";
-import { useDatabase } from "@luffyts/react-honey-hooks";
+import { useDatabase } from "react-honey-hooks";
 
 interface Job {
   id: number;
