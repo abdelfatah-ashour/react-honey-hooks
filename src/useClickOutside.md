@@ -23,7 +23,7 @@ so inline arrays and functions are fine and no `useMemo`/`useCallback` is needed
 ```tsx
 import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useClickOutside } from "@luffyts/react-honey-hooks";
+import { useClickOutside } from "react-honey-hooks";
 
 function Dropdown() {
   const [open, setOpen] = useState(false);

@@ -1,4 +1,4 @@
-import { useIsClient } from "@luffyts/react-honey-hooks";
+import { useIsClient } from "react-honey-hooks";
 import { Hint, Pill, Readout } from "../components/demo";
 
 /**

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useRingBuffer } from "@luffyts/react-honey-hooks";
+import { useRingBuffer } from "react-honey-hooks";
 import { Button, Field, Hint, List, Pill, Readout } from "../components/demo";
 
 /** Recent searches: only the newest few are kept, and the limit can change. */

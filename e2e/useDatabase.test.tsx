@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useDatabase } from "@luffyts/react-honey-hooks";
+import { useDatabase } from "react-honey-hooks";
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render } from "vitest-browser-react";
 

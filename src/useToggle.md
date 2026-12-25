@@ -19,7 +19,7 @@ and calling it several times in one event flips the value once per call.
 ## Example
 
 ```tsx
-import { useToggle } from "@luffyts/react-honey-hooks";
+import { useToggle } from "react-honey-hooks";
 
 function Faq() {
   const [open, { toggle, setFalse }] = useToggle();

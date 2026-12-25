@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useUpdateEffect } from "@luffyts/react-honey-hooks";
+import { useUpdateEffect } from "react-honey-hooks";
 import { Field, List, Readout } from "../components/demo";
 
 /** How many of the latest changes the log shows, newest first. */

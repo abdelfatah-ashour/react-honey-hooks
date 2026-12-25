@@ -251,7 +251,7 @@ function e2eProject(test: {
     // e2e tests import the published bundle, so `npm run test:e2e` builds it first.
     resolve: {
       alias: {
-        "@luffyts/react-honey-hooks": fileURLToPath(new URL("dist/index.js", import.meta.url)),
+        "react-honey-hooks": fileURLToPath(new URL("dist/index.js", import.meta.url)),
       },
     },
     test: {

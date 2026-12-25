@@ -1,4 +1,4 @@
-import { useCopyToClipboard } from "@luffyts/react-honey-hooks";
+import { useCopyToClipboard } from "react-honey-hooks";
 import { beforeAll, describe, expect, it } from "vitest";
 import { commands, server, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
@@ -28,7 +28,7 @@ beforeAll(async () => {
 
 describe("useCopyToClipboard in a real browser", () => {
   it("shows Copied! after a real click, then resets", async () => {
-    const screen = await render(<CopyButton text="npm install @luffyts/react-honey-hooks" />);
+    const screen = await render(<CopyButton text="npm install react-honey-hooks" />);
 
     await userEvent.click(screen.getByRole("button", { name: "Copy" }));
     await expect.element(screen.getByRole("button", { name: "Copied!" })).toBeVisible();

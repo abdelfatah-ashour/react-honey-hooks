@@ -62,8 +62,8 @@ function llmsTxt(readme: string): string {
     "",
     `> ${summaryOf(readme)}`,
     "",
-    "Install it with `npm install @luffyts/react-honey-hooks` and import each hook by name from",
-    '`"@luffyts/react-honey-hooks"`. Every hook\'s full documentation, with its signature and an',
+    "Install it with `npm install react-honey-hooks` and import each hook by name from",
+    '`"react-honey-hooks"`. Every hook\'s full documentation, with its signature and an',
     `example, is in [llms-full.txt](${site}/llms-full.txt).`,
   ];
   for (const category of listedCategories(readme)) {
@@ -84,8 +84,8 @@ function llmsFullTxt(readme: string, hookFiles: ReadonlyMap<string, string>): st
     "",
     `> ${summaryOf(readme)}`,
     "",
-    "Install it with `npm install @luffyts/react-honey-hooks` and import each hook by name from",
-    '`"@luffyts/react-honey-hooks"`. This file has every hook\'s documentation, in the order of',
+    "Install it with `npm install react-honey-hooks` and import each hook by name from",
+    '`"react-honey-hooks"`. This file has every hook\'s documentation, in the order of',
     `[llms.txt](${site}/llms.txt).`,
     "",
     ...files,

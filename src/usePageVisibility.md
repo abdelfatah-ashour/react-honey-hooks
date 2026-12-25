@@ -13,7 +13,7 @@ hydrating, it returns `true`.
 
 ```tsx
 import { useEffect } from "react";
-import { usePageVisibility } from "@luffyts/react-honey-hooks";
+import { usePageVisibility } from "react-honey-hooks";
 
 function LivePrices({ refresh }: { refresh: () => void }) {
   const visible = usePageVisibility();

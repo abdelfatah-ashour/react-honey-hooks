@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { type ScriptStatus, useScript } from "@luffyts/react-honey-hooks";
+import { type ScriptStatus, useScript } from "react-honey-hooks";
 import { Button, Hint, Panel, Pill, Readout } from "../components/demo";
 
 declare global {

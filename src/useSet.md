@@ -21,7 +21,7 @@ object and its functions never change.
 ## Example
 
 ```tsx
-import { useSet } from "@luffyts/react-honey-hooks";
+import { useSet } from "react-honey-hooks";
 
 function Toppings({ toppings }: { toppings: string[] }) {
   const [chosen, { toggle }] = useSet<string>();

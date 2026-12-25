@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { type TreeNode, useTree } from "@luffyts/react-honey-hooks";
+import { type TreeNode, useTree } from "react-honey-hooks";
 import { Button, Readout } from "../components/demo";
 
 /** A file explorer: select a folder to add files to it, and move or delete what you select. */

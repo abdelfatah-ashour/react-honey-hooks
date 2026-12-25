@@ -40,7 +40,7 @@ rendering there is no data and `status` is `"fetching"`.
 ## Example
 
 ```tsx
-import { useOfflineData } from "@luffyts/react-honey-hooks";
+import { useOfflineData } from "react-honey-hooks";
 
 interface Price {
   sku: string;

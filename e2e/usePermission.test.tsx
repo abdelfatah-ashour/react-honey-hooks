@@ -1,4 +1,4 @@
-import { usePermission } from "@luffyts/react-honey-hooks";
+import { usePermission } from "react-honey-hooks";
 import { describe, expect, it } from "vitest";
 import { commands, server } from "vitest/browser";
 import { render } from "vitest-browser-react";

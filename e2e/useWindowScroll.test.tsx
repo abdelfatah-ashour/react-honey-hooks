@@ -1,4 +1,4 @@
-import { useWindowScroll } from "@luffyts/react-honey-hooks";
+import { useWindowScroll } from "react-honey-hooks";
 import { afterEach, describe, expect, it } from "vitest";
 import { commands, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";

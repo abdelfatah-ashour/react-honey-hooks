@@ -14,7 +14,7 @@ never change.
 
 ```tsx
 import { useEffect } from "react";
-import { useGetState } from "@luffyts/react-honey-hooks";
+import { useGetState } from "react-honey-hooks";
 
 function Clicks() {
   const [count, setCount, getCount] = useGetState(0);

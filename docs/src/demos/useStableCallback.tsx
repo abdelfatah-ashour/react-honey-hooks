@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef, useState } from "react";
-import { useStableCallback } from "@luffyts/react-honey-hooks";
+import { useStableCallback } from "react-honey-hooks";
 import { Button, Field, Hint, Panel, Readout } from "../components/demo";
 
 /** A memoised button, like an expensive child: it re-renders only when its props change. */

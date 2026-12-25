@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useDebouncedCallback } from "@luffyts/react-honey-hooks";
+import { useDebouncedCallback } from "react-honey-hooks";
 import { Button, Field, Hint, Pill, Readout } from "../components/demo";
 
 /** A note that autosaves once typing pauses for a second, or at once with Save now. */

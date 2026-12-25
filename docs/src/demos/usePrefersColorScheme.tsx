@@ -1,4 +1,4 @@
-import { usePrefersColorScheme } from "@luffyts/react-honey-hooks";
+import { usePrefersColorScheme } from "react-honey-hooks";
 import { Hint, Readout } from "../components/demo";
 
 const themes = {

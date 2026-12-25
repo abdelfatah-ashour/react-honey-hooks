@@ -1,4 +1,4 @@
-import { useWakeLock } from "@luffyts/react-honey-hooks";
+import { useWakeLock } from "react-honey-hooks";
 import { Hint, List, Panel, Pill, Readout } from "../components/demo";
 
 const steps = [

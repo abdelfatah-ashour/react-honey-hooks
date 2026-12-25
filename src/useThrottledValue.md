@@ -14,7 +14,7 @@ into one update with the latest value when it ends. With `ms` of 0 or less (or `
 ## Example
 
 ```tsx
-import { useThrottledValue, useWindowScroll } from "@luffyts/react-honey-hooks";
+import { useThrottledValue, useWindowScroll } from "react-honey-hooks";
 
 function ReadingProgress() {
   const { y } = useWindowScroll();

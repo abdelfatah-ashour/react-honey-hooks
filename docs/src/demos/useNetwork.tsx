@@ -1,4 +1,4 @@
-import { useNetwork } from "@luffyts/react-honey-hooks";
+import { useNetwork } from "react-honey-hooks";
 import { Hint, Pill, Readout } from "../components/demo";
 
 /** A connection panel, such as an app could show before uploading a large video. */

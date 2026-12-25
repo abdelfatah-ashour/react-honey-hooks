@@ -31,7 +31,7 @@ To lay a page out by the shape of the viewport rather than the device, use
 ## Example
 
 ```tsx
-import { useScreenOrientation } from "@luffyts/react-honey-hooks";
+import { useScreenOrientation } from "react-honey-hooks";
 
 function RotateHint() {
   const { type } = useScreenOrientation();

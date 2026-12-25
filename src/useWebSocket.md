@@ -36,7 +36,7 @@ nothing.
 
 ```tsx
 import { useState } from "react";
-import { useWebSocket } from "@luffyts/react-honey-hooks";
+import { useWebSocket } from "react-honey-hooks";
 
 function LivePrices() {
   const [prices, setPrices] = useState<Record<string, number>>({});

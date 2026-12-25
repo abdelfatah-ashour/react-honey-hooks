@@ -36,7 +36,7 @@ and not restored.
 ## Example
 
 ```tsx
-import { useDraft } from "@luffyts/react-honey-hooks";
+import { useDraft } from "react-honey-hooks";
 
 function VisitReport({ visitId, onSend }: { visitId: string; onSend: (report: string) => void }) {
   const [report, setReport, { restored, clear }] = useDraft(`visit-report:${visitId}`, "");

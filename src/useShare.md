@@ -32,7 +32,7 @@ the browser's answer. `share` and `canShare` keep their identity.
 ## Example
 
 ```tsx
-import { useCopyToClipboard, useShare } from "@luffyts/react-honey-hooks";
+import { useCopyToClipboard, useShare } from "react-honey-hooks";
 
 function ShareArticle({ title, url }: { title: string; url: string }) {
   const { share, isSupported, error } = useShare();

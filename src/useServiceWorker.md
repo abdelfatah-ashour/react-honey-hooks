@@ -31,7 +31,7 @@ removed on unmount. During server rendering and hydration `supported` is `true` 
 ## Example
 
 ```tsx
-import { useServiceWorker } from "@luffyts/react-honey-hooks";
+import { useServiceWorker } from "react-honey-hooks";
 
 function AppStatus() {
   const { offlineReady, updateAvailable, update } = useServiceWorker();

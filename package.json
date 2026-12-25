@@ -1,6 +1,6 @@
 {
-  "name": "@luffyts/react-honey-hooks",
-  "version": "3.4.1",
+  "name": "react-honey-hooks",
+  "version": "3.4.2",
   "description": "React hooks library: 95+ typed, SSR-safe hooks for React and Next.js, from useLocalStorage and useMediaQuery to useClickOutside. Zero dependencies, tree-shakeable.",
   "license": "MIT",
   "author": "Abdelfatah Ashour",

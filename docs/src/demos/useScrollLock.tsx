@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useScrollLock } from "@luffyts/react-honey-hooks";
+import { useScrollLock } from "react-honey-hooks";
 import { Button, Hint, List, Readout } from "../components/demo";
 
 /** A cart drawer that stops the page behind it scrolling while it is open. */

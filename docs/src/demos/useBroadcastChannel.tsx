@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useBroadcastChannel } from "@luffyts/react-honey-hooks";
+import { useBroadcastChannel } from "react-honey-hooks";
 import { Button, Hint, Panel, Readout } from "../components/demo";
 
 interface CartMessage {

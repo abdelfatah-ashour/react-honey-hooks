@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useDatabase } from "@luffyts/react-honey-hooks";
+import { useDatabase } from "react-honey-hooks";
 import { Button, Field, Hint, List, Readout } from "../components/demo";
 
 interface Job {

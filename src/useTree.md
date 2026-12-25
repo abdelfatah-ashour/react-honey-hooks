@@ -48,7 +48,7 @@ actions never change, while `find` and `pathTo` read the tree from the render th
 ## Example
 
 ```tsx
-import { type TreeNode, useTree } from "@luffyts/react-honey-hooks";
+import { type TreeNode, useTree } from "react-honey-hooks";
 
 function Folder({ node, onAdd }: { node: TreeNode<string>; onAdd: (id: string) => void }) {
   return (

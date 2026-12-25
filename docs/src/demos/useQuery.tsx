@@ -1,4 +1,4 @@
-import { useQuery } from "@luffyts/react-honey-hooks";
+import { useQuery } from "react-honey-hooks";
 import { Hint, List, Readout } from "../components/demo";
 
 const products = [

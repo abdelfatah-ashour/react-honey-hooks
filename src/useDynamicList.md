@@ -32,7 +32,7 @@ stays the same array. Several updates in one event apply in turn. The functions 
 ## Example
 
 ```tsx
-import { useDynamicList } from "@luffyts/react-honey-hooks";
+import { useDynamicList } from "react-honey-hooks";
 
 function Guests() {
   const { list, getKey, push, remove, replace } = useDynamicList([""]);

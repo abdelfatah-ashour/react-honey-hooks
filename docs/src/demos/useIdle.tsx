@@ -1,4 +1,4 @@
-import { useIdle } from "@luffyts/react-honey-hooks";
+import { useIdle } from "react-honey-hooks";
 import { Hint, Pill, Readout } from "../components/demo";
 
 /** Asks "are you still there?" after 3 seconds without any mouse, keyboard or touch activity. */

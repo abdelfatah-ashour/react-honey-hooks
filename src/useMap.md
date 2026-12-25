@@ -23,7 +23,7 @@ entries from the first render. The actions object and its functions never change
 ## Example
 
 ```tsx
-import { useMap } from "@luffyts/react-honey-hooks";
+import { useMap } from "react-honey-hooks";
 
 function Basket({ fruits }: { fruits: string[] }) {
   const [basket, { set, remove }] = useMap<string, number>();

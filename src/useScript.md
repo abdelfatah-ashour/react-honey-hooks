@@ -20,7 +20,7 @@ ready to use.
 ## Example
 
 ```tsx
-import { useScript } from "@luffyts/react-honey-hooks";
+import { useScript } from "react-honey-hooks";
 
 function Map({ center }: { center: LatLng }) {
   const status = useScript("https://maps.example.com/sdk.js");

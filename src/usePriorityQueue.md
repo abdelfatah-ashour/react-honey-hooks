@@ -37,7 +37,7 @@ For first-in, first-out order, use [`useQueue`](./useQueue.md).
 ## Example
 
 ```tsx
-import { usePriorityQueue } from "@luffyts/react-honey-hooks";
+import { usePriorityQueue } from "react-honey-hooks";
 
 interface Ticket {
   title: string;

@@ -36,7 +36,7 @@ re-subscribing, so inline functions are fine. The listener moves when the ref's 
 
 ```tsx
 import { useRef, useState } from "react";
-import { useEventListener } from "@luffyts/react-honey-hooks";
+import { useEventListener } from "react-honey-hooks";
 
 function Gallery({ onClose }: { onClose: () => void }) {
   const [scrolled, setScrolled] = useState(false);

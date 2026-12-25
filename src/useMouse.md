@@ -31,7 +31,7 @@ and until the mouse first moves over the page, and stops listening on unmount.
 
 ```tsx
 import { useRef } from "react";
-import { useMouse } from "@luffyts/react-honey-hooks";
+import { useMouse } from "react-honey-hooks";
 
 function Spotlight() {
   const card = useRef<HTMLDivElement>(null);

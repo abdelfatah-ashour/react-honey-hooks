@@ -22,7 +22,7 @@ scheduled with, and is dropped when the component unmounts.
 ## Example
 
 ```tsx
-import { useDebouncedCallback } from "@luffyts/react-honey-hooks";
+import { useDebouncedCallback } from "react-honey-hooks";
 
 function NoteEditor({ save }: { save: (text: string) => void }) {
   const saveSoon = useDebouncedCallback(save, 1000);

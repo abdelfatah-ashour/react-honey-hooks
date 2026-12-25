@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useCopyToClipboard, useShare } from "@luffyts/react-honey-hooks";
+import { useCopyToClipboard, useShare } from "react-honey-hooks";
 import { Button, Hint, Panel } from "../components/demo";
 
 const RECIPE = {

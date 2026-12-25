@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useDeepCompareEffect } from "@luffyts/react-honey-hooks";
+import { useDeepCompareEffect } from "react-honey-hooks";
 import { Button, Field, Hint, Readout } from "../components/demo";
 
 /**

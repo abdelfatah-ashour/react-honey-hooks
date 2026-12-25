@@ -1,4 +1,4 @@
-import { useDynamicList } from "@luffyts/react-honey-hooks";
+import { useDynamicList } from "react-honey-hooks";
 import { Button, List, Readout } from "../components/demo";
 
 /** A guest list whose rows can be added and removed, each keeping a stable key. */

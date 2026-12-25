@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { useFocusWithin } from "@luffyts/react-honey-hooks";
+import { useFocusWithin } from "react-honey-hooks";
 import { Field, Hint, List, Panel } from "../components/demo";
 
 /** A sign-up form that shows the password rules only while you are in a password field. */

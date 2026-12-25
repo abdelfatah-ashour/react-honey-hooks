@@ -35,7 +35,7 @@ who already refused.
 
 ```tsx
 import { useState } from "react";
-import { useGeolocation } from "@luffyts/react-honey-hooks";
+import { useGeolocation } from "react-honey-hooks";
 
 function NearbyStores() {
   const [asked, setAsked] = useState(false);

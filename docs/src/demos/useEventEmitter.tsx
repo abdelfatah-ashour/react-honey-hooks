@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { type EventEmitter, useEventEmitter } from "@luffyts/react-honey-hooks";
+import { type EventEmitter, useEventEmitter } from "react-honey-hooks";
 import { Button, Panel, Readout } from "../components/demo";
 
 /** A dashboard widget that refreshes whenever the toolbar asks, while it is shown. */

@@ -43,7 +43,7 @@ browser's first render always match, so there's no hydration error:
 ```tsx
 "use client";
 
-import { useLocalStorage } from "@luffyts/react-honey-hooks";
+import { useLocalStorage } from "react-honey-hooks";
 
 export function ThemeLabel() {
   const [theme] = useLocalStorage<"light" | "dark">("theme", "light");
@@ -80,7 +80,7 @@ until the hook has it. [`useIsClient`](/docs/hooks/useIsClient) is `false` until
 ```tsx
 "use client";
 
-import { useIsClient, useLocalStorage, useNow } from "@luffyts/react-honey-hooks";
+import { useIsClient, useLocalStorage, useNow } from "react-honey-hooks";
 
 export function DraftStatus() {
   const isClient = useIsClient();
@@ -120,7 +120,7 @@ export default async function SettingsPage() {
 // app/settings/ThemeSwitch.tsx
 "use client";
 
-import { useCookieState } from "@luffyts/react-honey-hooks";
+import { useCookieState } from "react-honey-hooks";
 
 export function ThemeSwitch({ initialTheme }: { initialTheme: string }) {
   const [theme, setTheme] = useCookieState("theme", {

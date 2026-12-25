@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useRafTimeout } from "@luffyts/react-honey-hooks";
+import { useRafTimeout } from "react-honey-hooks";
 import { describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";

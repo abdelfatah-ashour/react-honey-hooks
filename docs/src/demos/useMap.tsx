@@ -1,4 +1,4 @@
-import { useMap } from "@luffyts/react-honey-hooks";
+import { useMap } from "react-honey-hooks";
 import { Button, List, Readout } from "../components/demo";
 
 const fruits = ["Apples", "Pears"];

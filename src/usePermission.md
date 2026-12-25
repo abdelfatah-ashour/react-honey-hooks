@@ -23,7 +23,7 @@ This hook only reads the state. To ask for a permission, use the feature itself,
 ## Example
 
 ```tsx
-import { usePermission } from "@luffyts/react-honey-hooks";
+import { usePermission } from "react-honey-hooks";
 
 function LocationButton({ onLocate }: { onLocate: () => void }) {
   const permission = usePermission("geolocation");

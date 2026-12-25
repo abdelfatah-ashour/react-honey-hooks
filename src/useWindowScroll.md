@@ -23,7 +23,7 @@ only re-renders when the element enters or leaves.
 ## Example
 
 ```tsx
-import { useWindowScroll } from "@luffyts/react-honey-hooks";
+import { useWindowScroll } from "react-honey-hooks";
 
 function BackToTop() {
   const { y } = useWindowScroll();

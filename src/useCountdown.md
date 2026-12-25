@@ -28,7 +28,7 @@ memoised.
 ## Example
 
 ```tsx
-import { useCountdown } from "@luffyts/react-honey-hooks";
+import { useCountdown } from "react-honey-hooks";
 
 const LAUNCH = new Date("2027-01-01T00:00:00Z");
 

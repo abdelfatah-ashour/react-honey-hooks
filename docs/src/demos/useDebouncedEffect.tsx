@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useDebouncedEffect } from "@luffyts/react-honey-hooks";
+import { useDebouncedEffect } from "react-honey-hooks";
 import { Field, Hint, Pill, Readout } from "../components/demo";
 
 const TAKEN = ["admin", "root", "support"];

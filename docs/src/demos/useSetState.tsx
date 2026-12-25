@@ -1,4 +1,4 @@
-import { useSetState } from "@luffyts/react-honey-hooks";
+import { useSetState } from "react-honey-hooks";
 import { Button, Field, Readout } from "../components/demo";
 
 /** A contact form whose fields each update their own key and leave the rest alone. */

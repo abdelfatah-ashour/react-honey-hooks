@@ -1,4 +1,4 @@
-import { useEventTarget } from "@luffyts/react-honey-hooks";
+import { useEventTarget } from "react-honey-hooks";
 import { Button, Field, Readout } from "../components/demo";
 
 /** An order form whose text, number and checkbox fields each keep their own state. */

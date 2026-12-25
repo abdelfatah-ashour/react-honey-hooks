@@ -4,6 +4,14 @@ All notable changes to react-honey-hooks are recorded here. The project follows
 [Semantic Versioning](https://semver.org/). Releases before 3.2.0 are described on the
 [GitHub releases page](https://github.com/abdelfatah-ashour/react-honey-hooks/releases).
 
+## 3.4.2 - 2026-12-25
+
+### Changed
+
+- **The package is `react-honey-hooks` again.** Versions 3.4.0 and 3.4.1 were published as
+  `@luffyts/react-honey-hooks`, which gets no new versions. To move, install `react-honey-hooks`,
+  remove the old package and change the name in your imports. The hooks don't change.
+
 ## 3.4.1 - 2026-12-22
 
 ### Changed

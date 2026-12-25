@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useUnmount } from "@luffyts/react-honey-hooks";
+import { useUnmount } from "react-honey-hooks";
 import { Button, Field, Hint, List, Panel } from "../components/demo";
 
 /** A comment box that saves its draft as it closes, whatever was typed last. */
