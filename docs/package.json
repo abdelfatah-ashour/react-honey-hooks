@@ -26,7 +26,7 @@
     "@docusaurus/tsconfig": "^3.10.2",
     "@docusaurus/types": "^3.10.2",
     "axe-core": "^4.14.1",
-    "typescript": "~7.0"
+    "typescript": "~7.1"
   },
   "overrides": {
     "serialize-javascript": "^7.1.3",
